@@ -10,6 +10,7 @@ import { syncReminders } from '../native/reminders';
 import { preserveBeforeWrite } from './recovery';
 import { migrateTutoringSourceName } from '../domain/tutoringSources';
 import { version } from '../../package.json';
+import { migrateRhythm } from '../domain/rhythm';
 
 const DATA_KEY = 'daylist.database.v1';
 // Only the JS write pipeline edits this key on Android. Browser tabs keep reading it afresh.
@@ -26,11 +27,16 @@ export async function loadDatabase(): Promise<Database> {
       if (typeof window !== 'undefined') window.dispatchEvent(new Event('daylist:backup-failed'));
     }
   }
-  if (value === null) return { ...emptyDatabase(), tutoringSourceNameUpdated: true };
+  if (value === null) return migrateRhythm({ ...emptyDatabase(), tutoringSourceNameUpdated: true });
   const db = databaseSchema.parse(JSON.parse(value));
-  const migrated = migrateTutoringSourceName(db);
+  const sourceMigrated = migrateTutoringSourceName(db);
+  const migrated = migrateRhythm(sourceMigrated);
   if (migrated !== db) {
-    await preserveBeforeWrite(value, '接单来源更名前备份', true);
+    await preserveBeforeWrite(
+      value,
+      sourceMigrated !== db ? '接单来源更名前备份' : '生活节律迁移前备份',
+      true,
+    );
     const migratedText = JSON.stringify(migrated);
     await Preferences.set({ key: DATA_KEY, value: migratedText });
     nativeStored = migratedText;

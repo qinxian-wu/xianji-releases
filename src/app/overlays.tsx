@@ -173,6 +173,9 @@ export function ImportSheet({ data }: { data: Database }) {
           <span>{data.exerciseCatalog.length} 个个人运动项目</span>
           <span>{data.focusSessions.length} 次专注</span>
           <span>{data.focusTemplates.length} 个专注模板</span>
+          <span>{data.diaries?.length ?? 0} 篇日记（含关联对话）</span>
+          <span>{data.rhythm?.days.length ?? 0} 天自定义节律</span>
+          <span>{data.rhythm?.anchors.length ?? 0} 张醒目纸条</span>
         </div>
         <p className="field-hint">建议先导出当前数据；恢复后可在设置的操作记录里撤销这次恢复。</p>
         <button

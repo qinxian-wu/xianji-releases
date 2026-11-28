@@ -17,6 +17,12 @@ public class MainActivity extends BridgeActivity {
     /** Matches the immersive layer's backdrop so no light band shows around a cutout. */
     private static final int IMMERSIVE_BACKGROUND = Color.parseColor("#0d1412");
     private boolean immersive;
+    private boolean focusAwake, meditationAwake;
+    void setMeditationAwake(boolean enabled) { meditationAwake=enabled; applyAwake(); }
+    private void applyAwake() {
+        if(focusAwake||meditationAwake)getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+    }
     private Integer normalCutoutMode;
     private String immersiveInsets;
 
@@ -42,6 +48,8 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(DeviceClipboardPlugin.class);
         registerPlugin(DocumentExportPlugin.class);
         registerPlugin(DocumentStorePlugin.class);
+        registerPlugin(AiStreamPlugin.class);
+        registerPlugin(MeditationPlugin.class);
         super.onCreate(savedInstanceState);
         WeeklyBackupManager.schedule(this);
     }
@@ -67,8 +75,8 @@ public class MainActivity extends BridgeActivity {
                 return ViewCompat.onApplyWindowInsets(view, full);
             });
         }
-        if (enabled && keepAwake) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        focusAwake = enabled && keepAwake;
+        applyAwake();
         applyFocusImmersive();
         if (leaving) {
             immersiveInsets = null;

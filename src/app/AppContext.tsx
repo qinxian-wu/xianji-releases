@@ -31,6 +31,7 @@ import { loadRememberedKey, persistRememberedKey } from '../native/secretVault';
 import { syncReminders } from '../native/reminders';
 import { pruneUnreferencedAttachments } from '../assistant/attachments';
 import { referencedAttachmentIds } from '../assistant/chatHistory';
+import { rhythmOf, updateRhythm } from '../domain/rhythm';
 
 /** Cross-cutting events; the assistant session listens instead of App owning chat state. */
 export type AppEvent = { type: 'reset-conversation' } | { type: 'operations-undone'; db: Database };
@@ -57,6 +58,7 @@ export type AppData = {
   mutate: (operation: () => Promise<unknown>) => Promise<void>;
   /** Persists `next`; unless already journaled, records it as one undoable operation. */
   commit: (next: Database, label: string, journaled?: boolean) => Promise<string[]>;
+  editDatabase: (edit: (current: Database) => Database, label: string) => Promise<Database>;
   commitAssistant: (
     base: Database,
     next: Database,
@@ -228,6 +230,20 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [mutate, commit],
   );
 
+  // Async diary replies and background timer receipts always merge against the latest data.
+  const editDatabase = useCallback(
+    async (edit: (current: Database) => Database, label: string) => {
+      while (lock.current) await idle.current;
+      let next = latest.current.db;
+      await mutate(async () => {
+        next = edit(latest.current.db);
+        await commit(next, label);
+      });
+      return next;
+    },
+    [mutate, commit],
+  );
+
   const undoOperation = useCallback(
     async (id: string, feedback: 'global' | 'chat' = 'global') => {
       await mutate(async () => {
@@ -245,13 +261,21 @@ export function AppProvider({ children }: { children: ReactNode }) {
       await mutate(async () => {
         await persistModules(next);
         setModules(next);
+        if (!next.rhythm && rhythmOf(latest.current.db).meditation.session?.status === 'active') {
+          await commit(
+            updateRhythm(latest.current.db, r => {
+              r.meditation.session!.status = 'cancelled';
+            }),
+            '关闭节律，结束冥想',
+          );
+        }
         emit({ type: 'reset-conversation' });
         await syncReminders(realDbRef.current, next).catch(() =>
           setNotice('模块设置已保存，提醒同步失败，请重新打开应用'),
         );
       });
     },
-    [emit, mutate],
+    [emit, mutate, commit],
   );
   const saveAssistantSettings = useCallback(
     async (config: AiConfig, key: string, remember: boolean) => {
@@ -298,6 +322,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       isLocked: () => lock.current,
       mutate,
       commit,
+      editDatabase,
       commitAssistant,
       undoOperation,
       changeModules,
@@ -333,6 +358,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       rates,
       mutate,
       commit,
+      editDatabase,
       commitAssistant,
       undoOperation,
       changeModules,

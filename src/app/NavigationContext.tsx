@@ -15,6 +15,8 @@ export const tabLabels: Record<Tab, string> = {
   tutoring: '辅导',
   fitness: '健身',
   focus: '专注',
+  rhythm: '节律',
+  diary: '日记',
 };
 
 export type Overlay =

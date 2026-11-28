@@ -5,10 +5,15 @@ import { Sheet } from '../../ui/Sheet';
 import { localDay, money, parseYuan, tableNames } from '../../domain/domain';
 import type { Database } from '../../domain/domain';
 import type { Modules } from '../../domain/modules';
-import { kindModule, moduleIds, moduleLabels } from '../../domain/modules';
+import { kindModule, moduleLabels } from '../../domain/modules';
 import { draftError } from '../../assistant/assistantDrafts';
 import type { DraftPlan, DraftRow } from '../../assistant/assistantDrafts';
-import { makeReviewReport, reviewPng, reviewSvg } from '../../assistant/reviewReport';
+import {
+  makeReviewReport,
+  reviewPng,
+  reviewSvg,
+  reviewModuleIds as moduleIds,
+} from '../../assistant/reviewReport';
 import type { ReviewReport } from '../../assistant/reviewReport';
 import { savePngDocument } from '../../data/backup';
 import {

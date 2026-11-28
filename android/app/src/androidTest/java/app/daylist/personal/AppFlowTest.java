@@ -48,6 +48,11 @@ public class AppFlowTest {
             context.getSharedPreferences("XianjiEncryptedKeys",Context.MODE_PRIVATE).edit().clear().commit();
             context.getSharedPreferences("XianjiReminders",Context.MODE_PRIVATE).edit().clear().commit();
             assertTrue(preferences.edit().clear().commit());
+            // Legacy regression scenarios deliberately keep their original module layout.
+            // Rhythm090FlowTest enables and exercises the newly added modules separately.
+            assertTrue(preferences.edit().putString("daylist.modules.v1", "{\"tasks\":true,\"calendar\":true,\"ledger\":true,\"tutoring\":false,\"fitness\":false,\"focus\":false,\"rhythm\":false,\"diary\":false}").commit());
+            MeditationClock.sync(context,null,false);
+            MeditationClock.prefs(context).edit().clear().commit();
             clearTestDocuments(new File(context.getFilesDir(), "documents"));
             ReminderScheduler.setEnabled(context,false);
             context.getSharedPreferences("XianjiReminders",Context.MODE_PRIVATE).edit().clear().commit();
@@ -193,8 +198,10 @@ public class AppFlowTest {
             @Override public void onComplete(long requestId) { rendered.countDown(); }
         }));
         assertTrue("WebView frame not rendered", rendered.await(5, TimeUnit.SECONDS));
-        InstrumentationRegistry.getInstrumentation().waitForIdleSync();
-        InstrumentationRegistry.getInstrumentation().getUiAutomation().waitForIdle(300, 5000);
+        // A running clock/music animation need not ever make the whole Android message queue idle.
+        // The bounded WebView visual callback above already confirms the requested frame.
+        try { InstrumentationRegistry.getInstrumentation().getUiAutomation().waitForIdle(300, 3000); }
+        catch (java.util.concurrent.TimeoutException continuousAnimation) { }
         // Allow Android's compositor to present the WebView frame before capturing.
         SystemClock.sleep(500);
         Bitmap shot = InstrumentationRegistry.getInstrumentation().getUiAutomation().takeScreenshot();
@@ -346,7 +353,9 @@ public class AppFlowTest {
         newTransaction("午餐", "28", false); newTransaction("收入", "100", true); page("记账");
         choose("筛选账目分类","餐饮"); waitFor("document.querySelectorAll('.transaction-row').length===1");
         assertTrue(js("return document.querySelector('.category-summary').innerText;").toString().contains("28.00"));
-        assertFalse(js("return document.querySelector('.ledger-bottom').innerText;").toString().contains("100.00"));
+        // Since 0.8.0 the overview deliberately retains all categories; only detail totals are filtered.
+        assertTrue(js("return document.querySelector('.ledger-bottom').innerText;").toString().contains("100.00"));
+        assertFalse(js("return document.querySelector('.ledger-subtotal').innerText;").toString().contains("100.00"));
         screenshot("ledger-category-passed");
         page("日程"); button("添加日程"); form(); fill("input[name=title]","跑步"); fill("input[name=category]","运动"); fill("input[name=start]",today+"T19:00");fill("input[name=end]",today+"T20:00");submit();saved();
         button("添加日程"); form(); fill("input[name=title]","开会"); fill("input[name=category]","工作");fill("input[name=start]",today+"T09:00");fill("input[name=end]",today+"T10:00");submit();saved();

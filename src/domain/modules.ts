@@ -2,7 +2,16 @@ import { toolPolicies, toolPolicy } from '../assistant/toolRegistry';
 import { Preferences } from '@capacitor/preferences';
 import { z } from 'zod';
 
-export const moduleIds = ['tasks', 'calendar', 'ledger', 'tutoring', 'fitness', 'focus'] as const;
+export const moduleIds = [
+  'tasks',
+  'calendar',
+  'ledger',
+  'tutoring',
+  'fitness',
+  'focus',
+  'rhythm',
+  'diary',
+] as const;
 export type ModuleId = (typeof moduleIds)[number];
 export const moduleLabels: Record<ModuleId, string> = {
   tasks: '任务',
@@ -11,6 +20,8 @@ export const moduleLabels: Record<ModuleId, string> = {
   tutoring: '家教辅导',
   fitness: '健身',
   focus: '专注',
+  rhythm: '生活节律',
+  diary: '日记',
 };
 export const moduleSchema = z
   .object({
@@ -20,10 +31,14 @@ export const moduleSchema = z
     tutoring: z.boolean(),
     fitness: z.boolean().default(false),
     focus: z.boolean().default(false),
+    rhythm: z.boolean().optional(),
+    diary: z.boolean().optional(),
   })
   .strict();
 export type Modules = z.infer<typeof moduleSchema>;
 export const defaultModules: Modules = {
+  rhythm: true,
+  diary: true,
   tasks: true,
   calendar: true,
   ledger: true,
@@ -32,6 +47,8 @@ export const defaultModules: Modules = {
   focus: false,
 };
 export const allModules: Modules = {
+  rhythm: true,
+  diary: true,
   tasks: true,
   calendar: true,
   ledger: true,
@@ -62,7 +79,9 @@ export const kindModule = (kind: string): ModuleId | undefined =>
 const key = 'daylist.modules.v1';
 export async function loadModules(): Promise<Modules> {
   const { value } = await Preferences.get({ key });
-  return value === null ? { ...defaultModules } : moduleSchema.parse(JSON.parse(value));
+  return value === null
+    ? { ...defaultModules }
+    : moduleSchema.parse({ ...defaultModules, ...JSON.parse(value) });
 }
 export async function persistModules(value: Modules) {
   await Preferences.set({ key, value: JSON.stringify(moduleSchema.parse(value)) });
@@ -104,6 +123,8 @@ export function assertToolEnabled(name: string, args: unknown, modules: Modules)
 // This prevents a model from rerouting a disabled business operation into another table.
 export function requestedDisabledModule(text: string, modules: Modules): ModuleId | undefined {
   const names: Record<ModuleId, RegExp> = {
+    rhythm: /生活节律|醒目纸条|回血打卡/,
+    diary: /日记/,
     tasks: /任务|待办清单/,
     calendar: /日程/,
     ledger: /记账|账单|账本/,

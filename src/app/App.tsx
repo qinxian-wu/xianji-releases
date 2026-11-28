@@ -3,6 +3,7 @@ import { NavigationProvider } from './NavigationContext';
 import { AppShell } from './AppShell';
 import { FocusProvider } from '../features/focus/FocusController';
 import { AssistantSessionProvider } from '../features/assistant/AssistantSession';
+import { MeditationProvider } from '../features/rhythm/MeditationController';
 
 /**
  * Composition root. State lives in four providers instead of one component:
@@ -15,7 +16,9 @@ export default function App() {
       <NavigationProvider>
         <FocusProvider>
           <AssistantSessionProvider>
-            <AppShell />
+            <MeditationProvider>
+              <AppShell />
+            </MeditationProvider>
           </AssistantSessionProvider>
         </FocusProvider>
       </NavigationProvider>

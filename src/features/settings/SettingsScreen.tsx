@@ -21,6 +21,7 @@ import { RecoverySettings } from './RecoverySettings';
 import { WeeklyBackupSettings } from './WeeklyBackupSettings';
 import { AboutSettings } from './AboutSettings';
 import './settings.css';
+import { AnchorFrequency } from '../rhythm/Anchors';
 
 export function SettingsScreen() {
   const app = useApp();
@@ -37,7 +38,7 @@ export function SettingsScreen() {
   async function importFile(file?: File) {
     if (!file) return;
     try {
-      if (file.size > 15000000) throw new Error('文件超过 15MB，请选择弦记导出的 JSON 备份');
+      if (file.size > 100000000) throw new Error('文件超过 100MB，请选择弦记导出的 JSON 备份');
       const data = databaseSchema.parse(JSON.parse(await file.text()));
       nav.open({ type: 'import', data });
     } catch {
@@ -56,6 +57,7 @@ export function SettingsScreen() {
 
         <section className="settings-group">
           <AppearanceSettings />
+          <AnchorFrequency />
         </section>
 
         <section className="settings-group">
@@ -87,7 +89,8 @@ export function SettingsScreen() {
           </div>
           <p className="settings-description">
             记录只保存在这台设备。换机或卸载前请先导出备份。备份包含全部模块的记录、分类和常用模板，不含
-            Key、对话、背景图片和通知设置。
+            Key、通用助手对话、背景图片和通知设置。生活节律、日记、快照及日记内 AI
+            对话包含在数据备份中。
           </p>
           <div className="settings-stack">
             <CategorySettings

@@ -1,6 +1,8 @@
 import { z } from 'zod';
 
 export const operationArea = z.enum([
+  'rhythm',
+  'diaries',
   'tasks',
   'events',
   'transactions',

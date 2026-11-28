@@ -22,3 +22,9 @@ React + TypeScript + Vite构建网页层，Capacitor承载Android插件。数据
 0.8.0个人规则实现位于src/assistant/personalRules.ts，由设置入口管理，在请求前读取当前值；这属于功能源码，真实保存的规则不在仓库中。账本分类和返回导航对应src/features/ledger及src/app/NavigationContext.tsx。
 
 专注图片和音乐使用第三方授权素材，来源与编码记录见[focus-media-credits.md](focus-media-credits.md)，许可全文见根目录THIRD_PARTY_NOTICES.md。
+
+0.9.0 在原 `daylist.database.v1` 增加可选 `rhythm` 单例和 `diaries` 集合；旧库通过幂等迁移初始化，写入前保留原文备份。生活节律按日期记录计划和打卡，日记关联对话也属于业务库；原助手的聊天/问题文件存储保持原范围。
+
+`src/features/rhythm`、`src/features/diary` 复用导航、主题、Sheet、草稿保护与统一写入/撤销。异步回复和冥想完成通过 `editDatabase` 串行合并最新库，避免覆盖用户同时进行的其他操作。
+
+`src/assistant/diaryMemory.ts` 在本地按七天原文、八周摘要及更早相关片段召回；`diaryAi.ts` 复用现有模型配置与摘要传输。`AiStreamPlugin` 是 Android SSE 传输伴随插件，不提供业务工具。`MeditationClock` 与原专注计时独立，单调时钟与持久化回执保证后台完成和幂等打卡。详细边界见 [0.9.0 实现说明](development-0.9.0.md)。

@@ -191,6 +191,22 @@ export function TodayPage() {
           }}
         />
       )}
+      {(modules.rhythm || modules.diary) && (
+        <div className="rhythm-entrypoints">
+          {modules.rhythm && (
+            <button onClick={() => nav.setTab('rhythm')}>
+              <strong>生活节律</strong>
+              <small>纸条、收支与温和回血</small>
+            </button>
+          )}
+          {modules.diary && (
+            <button onClick={() => nav.setTab('diary')}>
+              <strong>写下今天</strong>
+              <small>日记与 AI 记忆梳理</small>
+            </button>
+          )}
+        </div>
+      )}
       {activeModules.length > 0 ? (
         <div className="today-tiles stats-strip module-stats" data-count={activeModules.length}>
           {modules.tasks && (

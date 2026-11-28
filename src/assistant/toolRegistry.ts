@@ -139,6 +139,8 @@ export function resultRecordIds(name: string, args: Args, result: unknown): stri
 }
 
 const moduleAreas: Record<ModuleId, OperationArea[]> = {
+  rhythm: [],
+  diary: [],
   tasks: ['tasks', 'taskCategories'],
   calendar: ['events', 'eventCategories'],
   ledger: ['transactions', 'expenseCategories', 'incomeCategories'],

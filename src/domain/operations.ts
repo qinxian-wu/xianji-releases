@@ -4,6 +4,8 @@ import type { Database } from './domain';
 import type { Change, Operation, OperationArea } from './operationSchema';
 
 export const operationLabels: Record<OperationArea, string> = {
+  rhythm: '生活节律',
+  diaries: '日记',
   tasks: '任务',
   events: '日程',
   transactions: '账目',
@@ -30,6 +32,8 @@ const categoryAreas = {
 } as const;
 type Value = Exclude<Change['before'], null>;
 function rows(db: Database, area: OperationArea): Value[] {
+  if (area === 'rhythm') return db.rhythm ? [db.rhythm] : [];
+  if (area === 'diaries') return db.diaries ?? [];
   if (area in categoryAreas)
     return db.categoryCatalog[categoryAreas[area as keyof typeof categoryAreas]];
   if (area === 'projects' || area === 'sessions' || area === 'payments' || area === 'sources')
@@ -47,6 +51,10 @@ function rows(db: Database, area: OperationArea): Value[] {
   ];
 }
 function replaceRows(db: Database, area: OperationArea, values: Value[]) {
+  if (area === 'rhythm') {
+    db.rhythm = values[0] as Database['rhythm'];
+    return;
+  }
   // Schema validation after the complete inverse checks row types and all links.
   const target: Record<string, unknown> =
     area in categoryAreas

@@ -6,6 +6,8 @@ import type { Database } from '../domain/domain';
 import type { Modules } from '../domain/modules';
 import { ledgerRange } from '../domain/ledger';
 import { distribution, eventMinutes, expenseDistribution } from '../domain/statistics';
+// General productivity reports do not silently include private diary or rhythm records.
+export const reviewModuleIds = moduleIds.filter(id => id !== 'rhythm' && id !== 'diary');
 
 const barSchema = z.object({
   label: z.string().max(160),
@@ -266,7 +268,7 @@ export function makeReviewReport(
       },
     );
   }
-  const scope = moduleIds.filter(id => modules[id]);
+  const scope = reviewModuleIds.filter(id => modules[id]);
   if (!metrics.length) notes.push('当前所有业务模块均关闭，本报告没有统计业务内容。');
   const summary = `${start === end ? start : `${start} 至 ${end}`}复盘\n范围：${scope.map(id => moduleLabels[id]).join('、') || '无'}\n${metrics.map(row => `${row.label}：${row.value}`).join('\n')}\n统计口径：${notes.join(' ')}`;
   return reviewReportSchema.parse({

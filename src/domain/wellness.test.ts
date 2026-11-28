@@ -38,9 +38,10 @@ it('旧备份与四模块偏好补全新字段，原数据保留', () => {
   expect(migrated.tasks).toEqual(old.tasks);
   expect(migrated.focusCategories).toContain('背单词');
   expect(migrated.workouts).toEqual([]);
+  const { rhythm: _rhythm, diary: _diary, ...legacyModules } = defaultModules;
   expect(
     moduleSchema.parse({ tasks: true, calendar: true, ledger: true, tutoring: false }),
-  ).toEqual(defaultModules);
+  ).toEqual(legacyModules);
   expect(defaultFocusConfig.autoImmersive).toBe(false);
 });
 it('运动库涵盖常见类别，训练未知指标不虚构', () => {

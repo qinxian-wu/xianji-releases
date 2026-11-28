@@ -27,6 +27,9 @@ import { FocusPage } from '../features/focus/FocusPage';
 import { FocusImmersive } from '../features/focus/FocusExperience';
 import { useFocus } from '../features/focus/FocusController';
 import { useFocusNavigation } from '../features/focus/useFocusNavigation';
+import { RhythmPage } from '../features/rhythm/RhythmPage';
+import { DiaryPage } from '../features/diary/DiaryPage';
+import { AnchorPopup } from '../features/rhythm/Anchors';
 
 export function AppShell() {
   const app = useApp();
@@ -248,6 +251,8 @@ export function AppShell() {
           {tab === 'tutoring' && modules.tutoring && <TutoringPage />}
           {tab === 'fitness' && modules.fitness && <FitnessPage />}
           {tab === 'focus' && modules.focus && <FocusPage />}
+          {tab === 'rhythm' && modules.rhythm && <RhythmPage />}
+          {tab === 'diary' && modules.diary && <DiaryPage />}
           <p className="page-end">日子有条理，心里有余地。</p>
         </main>
         <div className="floating-bars">
@@ -305,6 +310,7 @@ export function AppShell() {
       {overlay?.type === 'settings' && <SettingsScreen />}
       {overlay?.type === 'assistant' && <AssistantScreen />}
       {focus.immersive && modules.focus && <FocusImmersive />}
+      <AnchorPopup />
     </div>
   );
 }

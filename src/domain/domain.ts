@@ -11,6 +11,7 @@ import {
   defaultFocusCategories,
 } from './wellnessSchema';
 import { operationSchema } from './operationSchema';
+import { diarySchema, rhythmSchema } from './rhythmSchema';
 
 export function localDay(date = new Date()): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
@@ -97,6 +98,8 @@ export type Transaction = z.infer<typeof transactionSchema>;
 export const databaseSchema = z
   .object({
     version: z.literal(1),
+    rhythm: rhythmSchema.optional(),
+    diaries: z.array(diarySchema).max(20000).optional(),
     tasks: z.array(taskSchema).max(50000),
     events: z.array(eventSchema).max(50000),
     transactions: z.array(transactionSchema).max(50000),
@@ -131,6 +134,7 @@ export const databaseSchema = z
       ...value.exerciseCatalog,
       ...value.focusSessions,
       ...value.focusTemplates,
+      ...(value.diaries ?? []),
     ].map(r => r.id);
     if (new Set(ids).size !== ids.length)
       context.addIssue({ code: 'custom', message: '记录编号重复' });

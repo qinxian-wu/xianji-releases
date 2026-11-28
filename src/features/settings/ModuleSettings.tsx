@@ -4,6 +4,8 @@ import { moduleIds, moduleLabels } from '../../domain/modules';
 import type { Modules } from '../../domain/modules';
 
 const descriptions = {
+  rhythm: '纸条、财务进度、一周节律与温和回血',
+  diary: '本地日记、节律快照与 AI 记忆梳理',
   tasks: '待办清单、分类与重复任务',
   calendar: '时间安排、日历与日程提醒',
   ledger: '收支记录、分类与周期统计',
