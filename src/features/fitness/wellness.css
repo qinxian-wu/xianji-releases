@@ -1,0 +1,336 @@
+/* Shared by the fitness and focus pages. */
+.wellness-metrics {
+  margin: 4px 0 4px;
+}
+.wellness-records,
+.exercise-library {
+  display: grid;
+}
+.wellness-records > * + *:not(.wellness-day),
+.wellness-day > .record-actions-wrap + .record-actions-wrap,
+.exercise-library > * + * {
+  border-top: 1px solid var(--line);
+}
+.wellness-day + .wellness-day,
+.exercise-section + .exercise-section {
+  margin-top: 8px;
+}
+.wellness-record {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 0;
+  text-align: left;
+}
+.wellness-record > span {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.wellness-record strong {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.wellness-record small {
+  color: var(--text-3);
+  font-size: var(--fs-caption);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wellness-record > b,
+.wellness-record > small {
+  flex-shrink: 0;
+  color: var(--text-3);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+}
+.wellness-record > b.is-planned {
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+.wellness-empty {
+  padding: 20px 0;
+  color: var(--text-3);
+  font-size: var(--fs-footnote);
+  text-align: center;
+}
+.feed-section + .primary-button,
+.distribution-card + .primary-button {
+  margin-top: 4px;
+}
+
+/* Fitness: my exercises */
+.exercise-library-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+.exercise-library-heading > p {
+  color: var(--text-2);
+  font-size: var(--fs-footnote);
+}
+.exercise-library-heading .black-button {
+  min-height: 40px;
+  padding: 8px 14px;
+  font-size: var(--fs-footnote);
+  flex-shrink: 0;
+}
+.exercise-library .record-actions-content > button,
+.exercise-add-panel .exercise-library > button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 58px;
+  padding: 10px 0;
+  text-align: left;
+}
+.exercise-library .record-actions-content > button > span:first-child,
+.exercise-add-panel .exercise-library > button > span {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.exercise-library strong {
+  font-weight: 500;
+}
+.exercise-library small {
+  color: var(--text-3);
+  font-size: var(--fs-caption);
+}
+.exercise-log {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  padding: 5px 10px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+}
+.exercise-library button:active .exercise-log {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.exercise-chips {
+  margin: 10px 0 2px;
+}
+.exercise-add-panel .exercise-library > button > small {
+  flex-shrink: 0;
+}
+.exercise-add-panel .search-field {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.exercise-add-panel {
+  display: grid;
+  gap: 12px;
+  padding-bottom: 8px;
+}
+.exercise-add-panel .exercise-library > button:disabled {
+  opacity: 0.55;
+  color: var(--text-3);
+}
+.exercise-editor {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 14px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+.exercise-editor legend {
+  float: left;
+  width: 100%;
+  font-size: var(--fs-footnote);
+  font-weight: 650;
+}
+.exercise-editor input,
+.exercise-editor .choice-trigger {
+  background: var(--surface) !important;
+}
+.exercise-editor .text-button {
+  justify-self: start;
+  padding-left: 0;
+  color: var(--text-2);
+}
+.exercise-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.exercise-suggestions button {
+  min-height: 34px;
+  padding: 4px 12px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  font-size: var(--fs-footnote);
+}
+
+/* Focus */
+.focus-clock-card {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 20px 16px 16px;
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  text-align: center;
+}
+.focus-clock-card .label-pill {
+  background: var(--surface);
+}
+.focus-clock-card h2 {
+  max-width: 100%;
+  font-size: var(--fs-headline);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.focus-clock {
+  position: relative;
+  width: min(232px, 66vw);
+  aspect-ratio: 1;
+  margin: 4px 0;
+}
+.focus-clock svg {
+  width: 100%;
+  height: 100%;
+}
+.focus-clock > div {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.focus-clock strong {
+  font-size: clamp(30px, 10vw, 40px);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.focus-clock small {
+  max-width: 78%;
+  color: var(--text-3);
+  font-size: var(--fs-caption);
+}
+.focus-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+.focus-controls .black-button,
+.focus-controls .secondary-button {
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: var(--fs-footnote);
+}
+.focus-controls .secondary-button {
+  background: var(--surface);
+}
+.focus-controls .focus-start {
+  min-height: 48px;
+  color: var(--on-ink);
+  font-weight: 600;
+  justify-content: center;
+}
+.focus-controls .focus-start svg {
+  width: auto;
+  height: auto;
+  padding: 0;
+  background: none;
+  color: inherit;
+}
+.focus-timer-notes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 8px 0;
+}
+.focus-timer-notes .text-button {
+  color: var(--text-2);
+  font-weight: 500;
+}
+.focus-template {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 10px 0;
+}
+.focus-template > span {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.focus-template strong {
+  font-weight: 500;
+}
+.focus-template small {
+  color: var(--text-3);
+  font-size: var(--fs-caption);
+}
+.focus-history-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.focus-history-actions .black-button {
+  min-height: 38px;
+  padding: 6px 16px;
+  font-size: var(--fs-footnote);
+}
+.focus-options {
+  display: grid;
+  gap: 12px;
+}
+.focus-options h3 {
+  margin-top: 12px;
+  font-size: var(--fs-footnote);
+  font-weight: 650;
+  color: var(--text-2);
+}
+.focus-options h3:first-child {
+  margin-top: 0;
+}
+.focus-options .setting-action + .setting-action {
+  margin-top: 0;
+}
+.focus-category-edit {
+  display: flex;
+  gap: 8px;
+}
+.focus-category-edit input {
+  flex: 1;
+}
+.focus-category-edit .black-button {
+  min-height: 46px;
+  flex-shrink: 0;
+}
+.focus-record-detail {
+  display: grid;
+  gap: 8px;
+  padding-bottom: 8px;
+}
+.focus-record-detail h2 {
+  font-size: var(--fs-title3);
+}

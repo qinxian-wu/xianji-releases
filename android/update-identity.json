@@ -1,0 +1,7 @@
+{
+  "applicationId": "app.daylist.personal",
+  "signingCertificateSha256": "1a492fdae0f564004f70250a30297b8ab1e30054bb5eb742184eaf9c963e1ffa",
+  "releasedVersionCode": 18,
+  "releasedVersionName": "0.7.0",
+  "releasedBuildType": "release"
+}

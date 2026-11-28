@@ -1,0 +1,9 @@
+node_modules
+dist
+android
+releases
+artifacts
+video
+.tools
+*.md
+package-lock.json

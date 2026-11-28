@@ -1,0 +1,2234 @@
+{
+  "snapshot_date": "2026-11-28",
+  "source_version": "0.8.0",
+  "scope": "Complete current application sources, native project, resources, tests and scripts; generated and private files excluded.",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "0dadae137a17c4e96c343938dcf0940b6c67a9d4f9cf91a4201e1be171e1be11",
+      "bytes": 95,
+      "source_sha256": "0dadae137a17c4e96c343938dcf0940b6c67a9d4f9cf91a4201e1be171e1be11",
+      "source_bytes": 95
+    },
+    {
+      "path": ".prettierignore",
+      "sha256": "dd49e43366289d37878168267b00592ad113a5ad6683a7f9b64484b05769c19b",
+      "bytes": 81,
+      "source_sha256": "dd49e43366289d37878168267b00592ad113a5ad6683a7f9b64484b05769c19b",
+      "source_bytes": 81
+    },
+    {
+      "path": ".prettierrc.json",
+      "sha256": "c9d1fd6742b31ff66bced1927ad358f855563dbeaaaa54daf789c717b9b79ae1",
+      "bytes": 164,
+      "source_sha256": "c9d1fd6742b31ff66bced1927ad358f855563dbeaaaa54daf789c717b9b79ae1",
+      "source_bytes": 164
+    },
+    {
+      "path": "android/.gitignore",
+      "sha256": "065e4a92a240fe11a0ea230491ad9dabef143f5fd5a3e6884ad6f0395666a971",
+      "bytes": 1824,
+      "source_sha256": "065e4a92a240fe11a0ea230491ad9dabef143f5fd5a3e6884ad6f0395666a971",
+      "source_bytes": 1824
+    },
+    {
+      "path": "android/app/.gitignore",
+      "sha256": "99c54e51ee601a60fbde8016b2cbf717483bc2e92773be86c9247d02a7fa6ea4",
+      "bytes": 26,
+      "source_sha256": "99c54e51ee601a60fbde8016b2cbf717483bc2e92773be86c9247d02a7fa6ea4",
+      "source_bytes": 26
+    },
+    {
+      "path": "android/app/build.gradle",
+      "sha256": "a1bf5a419c1cbce370109155d7eb6bf5a539339c714cac2fd0b55741179950ba",
+      "bytes": 4485,
+      "source_sha256": "a1bf5a419c1cbce370109155d7eb6bf5a539339c714cac2fd0b55741179950ba",
+      "source_bytes": 4485
+    },
+    {
+      "path": "android/app/capacitor.build.gradle",
+      "sha256": "da99bf2c0c4e36ad386a73e0453263f9847772cdf0a2f7e1547c1ab49f261d3b",
+      "bytes": 566,
+      "source_sha256": "da99bf2c0c4e36ad386a73e0453263f9847772cdf0a2f7e1547c1ab49f261d3b",
+      "source_bytes": 566
+    },
+    {
+      "path": "android/app/proguard-rules.pro",
+      "sha256": "1cf8c57e8f79c250b0af9c1a5a4edad71a5c348a79ab70243b6bae086c150ad2",
+      "bytes": 751,
+      "source_sha256": "1cf8c57e8f79c250b0af9c1a5a4edad71a5c348a79ab70243b6bae086c150ad2",
+      "source_bytes": 751
+    },
+    {
+      "path": "android/app/src/androidTest/assets/maintenance-045.json",
+      "sha256": "a96436e01f9b4534c037fa4624a93aebed71c7e0166c488caeb0d2abfc9e3f00",
+      "bytes": 2095,
+      "source_sha256": "a96436e01f9b4534c037fa4624a93aebed71c7e0166c488caeb0d2abfc9e3f00",
+      "source_bytes": 2095
+    },
+    {
+      "path": "android/app/src/androidTest/assets/tutoring-service.js",
+      "sha256": "b4861561098c6a779e58cc37fb705186d2c4b2c2b81823dedec72b647ab0870e",
+      "bytes": 3917,
+      "source_sha256": "d2b15eedec0103cad618c90188b536e3fbe5da8b2419364016ad769286064bf9",
+      "source_bytes": 3955
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/AppFlowTest.java",
+      "sha256": "6fb021eae2a89618c4495041b9743bfaa887b3aefdff8c8275f40659164753b7",
+      "bytes": 60479,
+      "source_sha256": "6fb021eae2a89618c4495041b9743bfaa887b3aefdff8c8275f40659164753b7",
+      "source_bytes": 60479
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/Assistant046LiveTest.java",
+      "sha256": "65aec6a156aff6a8720eac15fc75b0067d9067c486aa2cf375ca7c303536d740",
+      "bytes": 11300,
+      "source_sha256": "988a2a8d34679af9cbf964a6c673e731693885f69be111fb9c56a0aec3efaa2c",
+      "source_bytes": 11375
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/AssistantEdgeFlowTest.java",
+      "sha256": "1569e634913955c8336d7c43b499805e8ef7c3f2b61607d65f4e739a67b8bccb",
+      "bytes": 3441,
+      "source_sha256": "8d384a8497684fa1df694e4b7248c81aca2bf2422c4e7bbe5205b41c41111cde",
+      "source_bytes": 3462
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/AssistantFlowTest.java",
+      "sha256": "97782b40c97d31d3cf19ecdfb3323b545e8f1e810df363c2f776422b3c4e24c0",
+      "bytes": 12166,
+      "source_sha256": "97782b40c97d31d3cf19ecdfb3323b545e8f1e810df363c2f776422b3c4e24c0",
+      "source_bytes": 12166
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/AssistantToolsFlowTest.java",
+      "sha256": "f9697d075b46568ab7ea6e4322cdade7768157b4bd65164d6e1df348cda79937",
+      "bytes": 8028,
+      "source_sha256": "f9697d075b46568ab7ea6e4322cdade7768157b4bd65164d6e1df348cda79937",
+      "source_bytes": 8028
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/AttachmentsFlowTest.java",
+      "sha256": "0754bad1ee05b3216efa6eac737cfd6ab9e1c0d9137be5ecd6ef149425135fa6",
+      "bytes": 9978,
+      "source_sha256": "0754bad1ee05b3216efa6eac737cfd6ab9e1c0d9137be5ecd6ef149425135fa6",
+      "source_bytes": 9978
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/CalendarWeeksFlowTest.java",
+      "sha256": "2bdd51412ed3c43faa714fc40e6cad0b957c7d262324b2c4d4320637fb243433",
+      "bytes": 3511,
+      "source_sha256": "2bdd51412ed3c43faa714fc40e6cad0b957c7d262324b2c4d4320637fb243433",
+      "source_bytes": 3511
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/Completion070FlowTest.java",
+      "sha256": "11db2f2f03fd0698e9e1d4c2dc9064e50e4d0ce414607504d8df7fda0042af95",
+      "bytes": 19371,
+      "source_sha256": "11db2f2f03fd0698e9e1d4c2dc9064e50e4d0ce414607504d8df7fda0042af95",
+      "source_bytes": 19371
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/DeletionFlowTest.java",
+      "sha256": "a7745bfef3ccd43fdada9ea9cec6a9c067ce45a111baac9edfabc7003e1ad6ef",
+      "bytes": 7523,
+      "source_sha256": "a7745bfef3ccd43fdada9ea9cec6a9c067ce45a111baac9edfabc7003e1ad6ef",
+      "source_bytes": 7523
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/DeletionUpgradeTest.java",
+      "sha256": "2cf403eaade12de4b9cbcfc3a204827aeb048f7791fd40d18366e6795e9594fb",
+      "bytes": 3195,
+      "source_sha256": "29019f54642beafed07a5466d3d4b4adc87d3dbe44762052d789327058907a85",
+      "source_bytes": 3226
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/FocusWakeTest.java",
+      "sha256": "98e18a7fe9ce46d20f6237b3d47bb0cb5684ee9506a3326a0671216f954c7614",
+      "bytes": 1394,
+      "source_sha256": "7a83986084c19bcee3a5464f1c9488fbf10dcad3f98be86cb7711393a136c952",
+      "source_bytes": 1395
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/IssueReportsFlowTest.java",
+      "sha256": "c9831ca4e29b74071652c7d7b82e3a0d9954a8612e981eafb2ae12804284b6d1",
+      "bytes": 8720,
+      "source_sha256": "78a6bfa241287125c672d69b176f28a6d612c09af5c28e0f06795a589b944d62",
+      "source_bytes": 8783
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/IssueUpgradeTest.java",
+      "sha256": "d135ac7f4dcd8d27c3203eaedadb26424b2b7c863652a519f4bf93861248d391",
+      "bytes": 12129,
+      "source_sha256": "b031ff4d49e462f5e2729f010041a867e6692056d0d0e3c218d7af2a21d19ad4",
+      "source_bytes": 12232
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/Maintenance045FlowTest.java",
+      "sha256": "262808570a305250f27f1f1745ee06c361beae75a25389104b055370eb49caa4",
+      "bytes": 13415,
+      "source_sha256": "615cbfddc33059a28cf07b4083b40c38cfaa77a7b78354df30669bb1e9a89cdf",
+      "source_bytes": 13498
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/Maintenance045LiveTest.java",
+      "sha256": "9f15bd5972258958110cb426672cfae225009f75a5fc1f74d7c422b7eeaf240a",
+      "bytes": 3345,
+      "source_sha256": "9f15bd5972258958110cb426672cfae225009f75a5fc1f74d7c422b7eeaf240a",
+      "source_bytes": 3345
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/Maintenance045UpgradeTest.java",
+      "sha256": "55712ffc8de59903ca1a2257185324c01d86b78753e9b80913b5f911b852cbf2",
+      "bytes": 5197,
+      "source_sha256": "55712ffc8de59903ca1a2257185324c01d86b78753e9b80913b5f911b852cbf2",
+      "source_bytes": 5197
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/Maintenance046UpgradeTest.java",
+      "sha256": "ad24ffe9498d0cd30a6d5ea1e30c321420ecfb9902e137d367afa2a6ea45be4a",
+      "bytes": 3674,
+      "source_sha256": "ad24ffe9498d0cd30a6d5ea1e30c321420ecfb9902e137d367afa2a6ea45be4a",
+      "source_bytes": 3674
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/Maintenance050UpgradeTest.java",
+      "sha256": "1ad3f0a46ff43343d7ff8cabe9f37003c01f23c11f0e4a30e55df9bd3d67c666",
+      "bytes": 3790,
+      "source_sha256": "1ad3f0a46ff43343d7ff8cabe9f37003c01f23c11f0e4a30e55df9bd3d67c666",
+      "source_bytes": 3790
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/Maintenance060UpgradeTest.java",
+      "sha256": "d2ac4117434ac10099601178c3c02928b74b7302c2c9ba758cab6802a46f9f39",
+      "bytes": 11623,
+      "source_sha256": "4160fe5fc8fcdb1ceecd2cfe905652e4236c417955de0742c4da02e290ee879c",
+      "source_bytes": 11772
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/Maintenance061ReleaseTest.java",
+      "sha256": "3d78fc87f26286d92e0497e58c036e10023c44fecdb367e5fc78ba4d59502ab2",
+      "bytes": 11111,
+      "source_sha256": "a4723afe99ae2aa63f705b0736f05c980f4d451c51056297729b915850ad9a5e",
+      "source_bytes": 11273
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/Maintenance070ReleaseTest.java",
+      "sha256": "0095c43eb9034235912c89ea6c954478636e4bdfe7a4363e4e61b994d221c4f2",
+      "bytes": 8083,
+      "source_sha256": "0095c43eb9034235912c89ea6c954478636e4bdfe7a4363e4e61b994d221c4f2",
+      "source_bytes": 8083
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/MaintenanceUpgradeTest.java",
+      "sha256": "72e38f6af104d87c209176e2e66b33b0bc126b69591bee776a1a1ce64bd5ee52",
+      "bytes": 6076,
+      "source_sha256": "72e38f6af104d87c209176e2e66b33b0bc126b69591bee776a1a1ce64bd5ee52",
+      "source_bytes": 6076
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/Native046AcceptanceTest.java",
+      "sha256": "1fce6d5a737ceb8aa7269e3d77a5891737804f8256fb9ed16636a368d01678d6",
+      "bytes": 15667,
+      "source_sha256": "1beef17c5f0415747d9452753d33fcb5fe39251eed0899f00a77efb8d1f8828f",
+      "source_bytes": 15738
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/Native050AcceptanceTest.java",
+      "sha256": "b8aac51454a566101bd7cab6fba7d2cb55620465d089a604d81673cf75d41adc",
+      "bytes": 7124,
+      "source_sha256": "992a8b3441fa1fffa305ef9783f2008d345dfa2051426da6591e5ba05eaf5b8c",
+      "source_bytes": 7158
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/OperationHistoryFlowTest.java",
+      "sha256": "6d1d09e8c556b7417a6c449f1bca030004e0a76a1c3223d7657e9bf34abfd996",
+      "bytes": 5384,
+      "source_sha256": "6d1d09e8c556b7417a6c449f1bca030004e0a76a1c3223d7657e9bf34abfd996",
+      "source_bytes": 5384
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/PhoneIntegrationFlowTest.java",
+      "sha256": "533a6e4647d2a78ddfc2a5ba2b1ee61eb030e9a8c9bfd276faf9346db5d8a050",
+      "bytes": 8774,
+      "source_sha256": "0d543d7da1d1dc73e13cd6f23ee193d9ef8723c3fb68f8ede28b45e09c22c041",
+      "source_bytes": 8835
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/PolishFlowTest.java",
+      "sha256": "b80c98f56ced03940e90e2897c99d73e074e591fba8d3c5a9f7dc8155fd834ee",
+      "bytes": 7887,
+      "source_sha256": "64663becf646f57dbce776084138d7e79442b8b7220bb806009826dbf8c4745d",
+      "source_bytes": 7967
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/ReadingFlowTest.java",
+      "sha256": "f857d7090fcb420e925f4d77b7571dc888511a5391cbb1ec0ff5836032cff5cb",
+      "bytes": 7125,
+      "source_sha256": "f857d7090fcb420e925f4d77b7571dc888511a5391cbb1ec0ff5836032cff5cb",
+      "source_bytes": 7125
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/RedesignFlowTest.java",
+      "sha256": "07b86cd8ed6e07880662b4be77a2061da57a38529ed02dd8b143f6d556c9dac4",
+      "bytes": 17559,
+      "source_sha256": "c7289b789c1642202910624a4acf3beac1fc69c278b9954921163a71ed09b09a",
+      "source_bytes": 17783
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/RefinementFlowTest.java",
+      "sha256": "a28bfec02df509f8c2f9c7333c3cf3a6d9a7540cffe88b77c16084c43a7ab90a",
+      "bytes": 4053,
+      "source_sha256": "7c74a61764d79c4fa8db8a5362dde86d39b7dc666ca3f2d29242b94f870a1096",
+      "source_bytes": 4098
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/TaskCardsFlowTest.java",
+      "sha256": "6005366865e82ef894045b3c10eb945a50e75a690c2779e1603e3e02d2d0775a",
+      "bytes": 8945,
+      "source_sha256": "9d86f2f8f84f8f0f593028c799da993eaa2d2fe4ac5a59928783812f89a7e996",
+      "source_bytes": 9017
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/UnifiedFlowTest.java",
+      "sha256": "ccf15e5ca4d5ea2354d82c434d99f29af8502febc900423328ff0b8ea9241b3e",
+      "bytes": 15364,
+      "source_sha256": "60a7fa5014c2a15ed261a944e2917bf57f64563c83e323b4a3f95ced277b30c0",
+      "source_bytes": 15483
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/UpgradeFlowTest.java",
+      "sha256": "980f0231dcda860437f1682157af2c4d32ef23879cef95a202d535d768d190b0",
+      "bytes": 6222,
+      "source_sha256": "980f0231dcda860437f1682157af2c4d32ef23879cef95a202d535d768d190b0",
+      "source_bytes": 6222
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/WeeklyBackupFlowTest.java",
+      "sha256": "125c46b03127ffcfea0b80f1ab5814b42dfc974662b2d1bf664292d0cfe117b0",
+      "bytes": 6951,
+      "source_sha256": "80554e06440d359443ffd230c291d3ab8cbf98e0ea37edfd8afc00c05b96c0c9",
+      "source_bytes": 7015
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/WellnessFlowTest.java",
+      "sha256": "3912ee4ef348308177a94e3a8ac131034e11a67053a84f1e597e7a6ea640c068",
+      "bytes": 9886,
+      "source_sha256": "606678569c152ee1917b7491cb926708c0ddf442d4da2af14f5bd6f3a82dc3d5",
+      "source_bytes": 9929
+    },
+    {
+      "path": "android/app/src/androidTest/java/app/daylist/personal/WellnessLiveTest.java",
+      "sha256": "495fbd67fa9bba1e77efe5453f26815a818498d1084a5e1721d0a9f0ce2c536e",
+      "bytes": 6740,
+      "source_sha256": "495fbd67fa9bba1e77efe5453f26815a818498d1084a5e1721d0a9f0ce2c536e",
+      "source_bytes": 6740
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/getcapacitor/myapp/ExampleInstrumentedTest.java",
+      "sha256": "6b80038ba19755a1f2898e67a06d30fd4be45dfd8f67980d789e0604a1f573e7",
+      "bytes": 783,
+      "source_sha256": "6b80038ba19755a1f2898e67a06d30fd4be45dfd8f67980d789e0604a1f573e7",
+      "source_bytes": 783
+    },
+    {
+      "path": "android/app/src/main/AndroidManifest.xml",
+      "sha256": "b5a46aaddb601395de633c5b72a264e203d89427a85d68ca4c24f035babb8d7e",
+      "bytes": 3592,
+      "source_sha256": "823e605cf4e3f10160c21c5a0aebf53572c370dd13e34f62e5d8734f43cba1c2",
+      "source_bytes": 3661
+    },
+    {
+      "path": "android/app/src/main/java/app/daylist/personal/AppearancePlugin.java",
+      "sha256": "91c1e3f4629ebb2dc83da6ccc2541ed353a30365c4fa5e7e56b7f75304a47da1",
+      "bytes": 2885,
+      "source_sha256": "91c1e3f4629ebb2dc83da6ccc2541ed353a30365c4fa5e7e56b7f75304a47da1",
+      "source_bytes": 2885
+    },
+    {
+      "path": "android/app/src/main/java/app/daylist/personal/CalendarCards.java",
+      "sha256": "19ca0101ae18e2538d84911d512cc766ad72a6af260bff215b4f71ddc7108093",
+      "bytes": 8224,
+      "source_sha256": "2956d99866f9168785eb81e005312db3b3d5754542a848780dc77f955144b6d4",
+      "source_bytes": 8303
+    },
+    {
+      "path": "android/app/src/main/java/app/daylist/personal/DeviceClipboardPlugin.java",
+      "sha256": "014c32bea4fdc98d1895b92c81194c9ebdc935f0ab9cdfceffa8794d0106ed82",
+      "bytes": 758,
+      "source_sha256": "014c32bea4fdc98d1895b92c81194c9ebdc935f0ab9cdfceffa8794d0106ed82",
+      "source_bytes": 758
+    },
+    {
+      "path": "android/app/src/main/java/app/daylist/personal/DocumentExportPlugin.java",
+      "sha256": "e42d148518d269a36e3d3dab5f30bb3ace50e342b0d4c1889558e6019e598e19",
+      "bytes": 4487,
+      "source_sha256": "e42d148518d269a36e3d3dab5f30bb3ace50e342b0d4c1889558e6019e598e19",
+      "source_bytes": 4487
+    },
+    {
+      "path": "android/app/src/main/java/app/daylist/personal/DocumentStorePlugin.java",
+      "sha256": "eb03ebd7ec55cd84ed95a2cd39a89394085d2cc7c88b1f8836954c7a74060cc5",
+      "bytes": 3622,
+      "source_sha256": "042eb54c7eb786432f1d2887b79381f9b04200e0c64eb090dffa48373d53eede",
+      "source_bytes": 3713
+    },
+    {
+      "path": "android/app/src/main/java/app/daylist/personal/FocusAlarmActivity.java",
+      "sha256": "a90860262b68be3fba032f2fb7cb09678745207ea127f56bc0a35b9280b3119f",
+      "bytes": 1230,
+      "source_sha256": "a90860262b68be3fba032f2fb7cb09678745207ea127f56bc0a35b9280b3119f",
+      "source_bytes": 1230
+    },
+    {
+      "path": "android/app/src/main/java/app/daylist/personal/FocusMusicService.java",
+      "sha256": "3bd1ef99764981957fb508b96450581748eb9512a2717e607a5769093aca34c1",
+      "bytes": 5273,
+      "source_sha256": "624c6faf3bca0df84d403e1b5a12513f0a3f5aac6aac1140677cd444b9ef32cd",
+      "source_bytes": 5310
+    },
+    {
+      "path": "android/app/src/main/java/app/daylist/personal/FocusPlugin.java",
+      "sha256": "5cc8852369c732f7f688aa5127e111b4481aafeecb9f047a3132dabbd11aa527",
+      "bytes": 4311,
+      "source_sha256": "728d70a8c6642c952bae09484741a82862480953089b3c98fd902c294fd96061",
+      "source_bytes": 4350
+    },
+    {
+      "path": "android/app/src/main/java/app/daylist/personal/FocusReceiver.java",
+      "sha256": "3c71bf014b5974d1d6a6b57c3aa5c8753a6dd53270a408b97d534b215f0fd87f",
+      "bytes": 210,
+      "source_sha256": "3c71bf014b5974d1d6a6b57c3aa5c8753a6dd53270a408b97d534b215f0fd87f",
+      "source_bytes": 210
+    },
+    {
+      "path": "android/app/src/main/java/app/daylist/personal/FocusTimer.java",
+      "sha256": "8b1a26de330cdd188cab89ae476042fbf6d5671b11a000ee7f48af0336336f62",
+      "bytes": 7074,
+      "source_sha256": "3ad8a4c074509659db7192166dfed648b33b3050464e648f9824479ddee85acb",
+      "source_bytes": 7136
+    },
+    {
+      "path": "android/app/src/main/java/app/daylist/personal/MainActivity.java",
+      "sha256": "470e8953ac9671d69526364028e2d8e6ff9b9a44e10970597abfecf011c5f952",
+      "bytes": 8578,
+      "source_sha256": "470e8953ac9671d69526364028e2d8e6ff9b9a44e10970597abfecf011c5f952",
+      "source_bytes": 8578
+    },
+    {
+      "path": "android/app/src/main/java/app/daylist/personal/PhoneActionsPlugin.java",
+      "sha256": "75071874cbaf49283d7901aa5fcf13ac1906018a1305cd0be75f31b41829019e",
+      "bytes": 4210,
+      "source_sha256": "33c92df2d4906b98f9c1ad4e974ae5d9cd3b8b737476024890a36a2cbe9c4896",
+      "source_bytes": 4250
+    },
+    {
+      "path": "android/app/src/main/java/app/daylist/personal/ReminderReceiver.java",
+      "sha256": "523d4ac989d008e08bd3fef6c5f3d666257653fecfa45b63bfe7cd0d9a58c6f9",
+      "bytes": 723,
+      "source_sha256": "e61b849ed157d2e8fdbd4143c8e8deeae346953525a3991244d2ff5d06828dd4",
+      "source_bytes": 735
+    },
+    {
+      "path": "android/app/src/main/java/app/daylist/personal/ReminderScheduler.java",
+      "sha256": "4ef9ca36747bd9a126d94433c3ed50ead59c74a6eed27520977db710acfbd1fd",
+      "bytes": 6091,
+      "source_sha256": "78b2ff88e1740a772a440a027fe752b6712373dfb22ee1c0eec1876d4ee9db89",
+      "source_bytes": 6155
+    },
+    {
+      "path": "android/app/src/main/java/app/daylist/personal/RemindersPlugin.java",
+      "sha256": "a4c577be7f98cde591e658ae6337ec0ea816fc476d4c344a5e6d3213ec9ee9f7",
+      "bytes": 5453,
+      "source_sha256": "6c86d3ea85302264fc5af8485895d586a78562281a9e3f73eed929e4b8d8168c",
+      "source_bytes": 5517
+    },
+    {
+      "path": "android/app/src/main/java/app/daylist/personal/SecretVaultPlugin.java",
+      "sha256": "87a1eb922a821ce2425fba3027ee6d9bf0e78e5fac9f9d74bed8ac9c68ff2034",
+      "bytes": 3704,
+      "source_sha256": "87a1eb922a821ce2425fba3027ee6d9bf0e78e5fac9f9d74bed8ac9c68ff2034",
+      "source_bytes": 3704
+    },
+    {
+      "path": "android/app/src/main/java/app/daylist/personal/TaskCards.java",
+      "sha256": "91f55a5bac5981de7c607dad2dd6428bbe418416abbf188cc12459e717a89c17",
+      "bytes": 7526,
+      "source_sha256": "91f55a5bac5981de7c607dad2dd6428bbe418416abbf188cc12459e717a89c17",
+      "source_bytes": 7526
+    },
+    {
+      "path": "android/app/src/main/java/app/daylist/personal/WeeklyBackupManager.java",
+      "sha256": "c4d315d515cd9f28fecae6e6948e82a27509fba1651554aaebc56fb2c9647969",
+      "bytes": 6259,
+      "source_sha256": "c4d315d515cd9f28fecae6e6948e82a27509fba1651554aaebc56fb2c9647969",
+      "source_bytes": 6259
+    },
+    {
+      "path": "android/app/src/main/java/app/daylist/personal/WeeklyBackupPlugin.java",
+      "sha256": "36f81ef1b01cf0012bd19bf500e51643bc071e50fd3424b878655ec114c58e7a",
+      "bytes": 3541,
+      "source_sha256": "b90fd09c1a6e0947e25002e096ad97c588ce767e3f0553b1b6df565ab61cbed1",
+      "source_bytes": 3583
+    },
+    {
+      "path": "android/app/src/main/java/app/daylist/personal/WeeklyBackupWorker.java",
+      "sha256": "40b394d2ffa3c3f87428b388df3813c5de437f50e0bb8036ee7a08a71372c770",
+      "bytes": 537,
+      "source_sha256": "40b394d2ffa3c3f87428b388df3813c5de437f50e0bb8036ee7a08a71372c770",
+      "source_bytes": 537
+    },
+    {
+      "path": "android/app/src/main/res/drawable-land-hdpi/splash.png",
+      "sha256": "08cc34ad7713fe7ed58bceaa37b2387b670c53cd60264b4bd6442db3098e75dc",
+      "bytes": 7705,
+      "source_sha256": "08cc34ad7713fe7ed58bceaa37b2387b670c53cd60264b4bd6442db3098e75dc",
+      "source_bytes": 7705
+    },
+    {
+      "path": "android/app/src/main/res/drawable-land-mdpi/splash.png",
+      "sha256": "5cf98b4451bd99b20df26f9e608a46946118be6b0ae90762f9ca1786a30c76ff",
+      "bytes": 4040,
+      "source_sha256": "5cf98b4451bd99b20df26f9e608a46946118be6b0ae90762f9ca1786a30c76ff",
+      "source_bytes": 4040
+    },
+    {
+      "path": "android/app/src/main/res/drawable-land-xhdpi/splash.png",
+      "sha256": "22f87e1e3bc89aa01a7dbc39c9a4db058cd0bf4ad3fe9f55712bf69eb997f4bf",
+      "bytes": 9251,
+      "source_sha256": "22f87e1e3bc89aa01a7dbc39c9a4db058cd0bf4ad3fe9f55712bf69eb997f4bf",
+      "source_bytes": 9251
+    },
+    {
+      "path": "android/app/src/main/res/drawable-land-xxhdpi/splash.png",
+      "sha256": "42aa26392546fcdee1b8d3ac6d4b41bfcceb41dc6a4f3a3c30c24a8a8f4db862",
+      "bytes": 13984,
+      "source_sha256": "42aa26392546fcdee1b8d3ac6d4b41bfcceb41dc6a4f3a3c30c24a8a8f4db862",
+      "source_bytes": 13984
+    },
+    {
+      "path": "android/app/src/main/res/drawable-land-xxxhdpi/splash.png",
+      "sha256": "60393ce8636fd263e4e1fea3fd4ab2de948c6295e898fda9b50ac4e5283be809",
+      "bytes": 17683,
+      "source_sha256": "60393ce8636fd263e4e1fea3fd4ab2de948c6295e898fda9b50ac4e5283be809",
+      "source_bytes": 17683
+    },
+    {
+      "path": "android/app/src/main/res/drawable-port-hdpi/splash.png",
+      "sha256": "c5015f4ba3628392b538386c5e210f0b94f352a3160adab934fd0311972137ca",
+      "bytes": 7934,
+      "source_sha256": "c5015f4ba3628392b538386c5e210f0b94f352a3160adab934fd0311972137ca",
+      "source_bytes": 7934
+    },
+    {
+      "path": "android/app/src/main/res/drawable-port-mdpi/splash.png",
+      "sha256": "07fa579e1c83e04ba7f9cbcbfcf41b68e15fe3638f2c44a04e58b809103e6b69",
+      "bytes": 4096,
+      "source_sha256": "07fa579e1c83e04ba7f9cbcbfcf41b68e15fe3638f2c44a04e58b809103e6b69",
+      "source_bytes": 4096
+    },
+    {
+      "path": "android/app/src/main/res/drawable-port-xhdpi/splash.png",
+      "sha256": "b73049cb37fe76d6c11b87a796766bf6af0c85483b31eb6a921657b0d764a4b9",
+      "bytes": 9875,
+      "source_sha256": "b73049cb37fe76d6c11b87a796766bf6af0c85483b31eb6a921657b0d764a4b9",
+      "source_bytes": 9875
+    },
+    {
+      "path": "android/app/src/main/res/drawable-port-xxhdpi/splash.png",
+      "sha256": "0c7f1212f25b7b90e9a6e1d320013e4ff3d3e03e634cbb07b7b7981cac51627f",
+      "bytes": 13346,
+      "source_sha256": "0c7f1212f25b7b90e9a6e1d320013e4ff3d3e03e634cbb07b7b7981cac51627f",
+      "source_bytes": 13346
+    },
+    {
+      "path": "android/app/src/main/res/drawable-port-xxxhdpi/splash.png",
+      "sha256": "3db071a03b2f8ffe0dfd4170fc59842d53cd15bba5e88af59401d58efabf7827",
+      "bytes": 17489,
+      "source_sha256": "3db071a03b2f8ffe0dfd4170fc59842d53cd15bba5e88af59401d58efabf7827",
+      "source_bytes": 17489
+    },
+    {
+      "path": "android/app/src/main/res/drawable-v24/ic_launcher_foreground.xml",
+      "sha256": "a8514094f754b099d3e55ce1d6e0b2de79db418b2eeacb0fc2a6bb0bfadef221",
+      "bytes": 1880,
+      "source_sha256": "a8514094f754b099d3e55ce1d6e0b2de79db418b2eeacb0fc2a6bb0bfadef221",
+      "source_bytes": 1880
+    },
+    {
+      "path": "android/app/src/main/res/drawable/daylist_icon.xml",
+      "sha256": "c0305b4c3744e9d7dd85a3d62d4ad12fb4f207fd3b4c81a348776894f967463e",
+      "bytes": 2590,
+      "source_sha256": "dae778f0b0c809804ac1ed0b3ff315d25c8d327d0f96edf5b26bf277273379c2",
+      "source_bytes": 2591
+    },
+    {
+      "path": "android/app/src/main/res/drawable/daylist_notification.xml",
+      "sha256": "d8ae0332730bf6b8a2dfb15e5b3e1c2d0394222a2a7a4d4ad251836ae8e87cc8",
+      "bytes": 311,
+      "source_sha256": "d8ae0332730bf6b8a2dfb15e5b3e1c2d0394222a2a7a4d4ad251836ae8e87cc8",
+      "source_bytes": 311
+    },
+    {
+      "path": "android/app/src/main/res/drawable/ic_launcher_background.xml",
+      "sha256": "718ba51adf166bb55c3e9936bb8199a0148457f7f0191aaa2f37a94f3159d6ec",
+      "bytes": 5606,
+      "source_sha256": "718ba51adf166bb55c3e9936bb8199a0148457f7f0191aaa2f37a94f3159d6ec",
+      "source_bytes": 5606
+    },
+    {
+      "path": "android/app/src/main/res/drawable/splash.png",
+      "sha256": "5cf98b4451bd99b20df26f9e608a46946118be6b0ae90762f9ca1786a30c76ff",
+      "bytes": 4040,
+      "source_sha256": "5cf98b4451bd99b20df26f9e608a46946118be6b0ae90762f9ca1786a30c76ff",
+      "source_bytes": 4040
+    },
+    {
+      "path": "android/app/src/main/res/layout/activity_main.xml",
+      "sha256": "5d770feb791313b947020cbfc57e5c733c556dac5e9e49261a1190e527073253",
+      "bytes": 535,
+      "source_sha256": "5d770feb791313b947020cbfc57e5c733c556dac5e9e49261a1190e527073253",
+      "source_bytes": 535
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+      "sha256": "9c3a7e0a6515c6e1a7ae834a9ae430311ebc3241f7b2e5e7f0460aa690709a7c",
+      "bytes": 265,
+      "source_sha256": "9c3a7e0a6515c6e1a7ae834a9ae430311ebc3241f7b2e5e7f0460aa690709a7c",
+      "source_bytes": 265
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml",
+      "sha256": "9c3a7e0a6515c6e1a7ae834a9ae430311ebc3241f7b2e5e7f0460aa690709a7c",
+      "bytes": 265,
+      "source_sha256": "9c3a7e0a6515c6e1a7ae834a9ae430311ebc3241f7b2e5e7f0460aa690709a7c",
+      "source_bytes": 265
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+      "sha256": "72b71c3581ca3b5a23b1c168d69b9d855b3f184fa079902a01f088eb4f0607d5",
+      "bytes": 2786,
+      "source_sha256": "72b71c3581ca3b5a23b1c168d69b9d855b3f184fa079902a01f088eb4f0607d5",
+      "source_bytes": 2786
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png",
+      "sha256": "32baa10d2632a4417454a579f992bd640e0a3cec79321423559b2c9940de58a9",
+      "bytes": 3450,
+      "source_sha256": "32baa10d2632a4417454a579f992bd640e0a3cec79321423559b2c9940de58a9",
+      "source_bytes": 3450
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-hdpi/ic_launcher_round.png",
+      "sha256": "bfcc1b0fa931b14bb241372c76ab4f04374b67d02363c98d9cb12edfdacdf5f3",
+      "bytes": 4341,
+      "source_sha256": "bfcc1b0fa931b14bb241372c76ab4f04374b67d02363c98d9cb12edfdacdf5f3",
+      "source_bytes": 4341
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+      "sha256": "27ed3603010ebc278f64f8645741ab132ff517abb5308eb9df6c8e42a48956b2",
+      "bytes": 1869,
+      "source_sha256": "27ed3603010ebc278f64f8645741ab132ff517abb5308eb9df6c8e42a48956b2",
+      "source_bytes": 1869
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png",
+      "sha256": "58e78a618778926b1f6d9472a6468de878de8530970934e94aab5ba4ba08cc00",
+      "bytes": 2110,
+      "source_sha256": "58e78a618778926b1f6d9472a6468de878de8530970934e94aab5ba4ba08cc00",
+      "source_bytes": 2110
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-mdpi/ic_launcher_round.png",
+      "sha256": "0166fc333074c373fbd0ce6b5defd71552166165ac778121ca9c9dff6b83f0fc",
+      "bytes": 2725,
+      "source_sha256": "0166fc333074c373fbd0ce6b5defd71552166165ac778121ca9c9dff6b83f0fc",
+      "source_bytes": 2725
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+      "sha256": "d35dbfff175b83c13ef59cf924abfc810f7b6a158595d7417c5498ea8c7c7ed1",
+      "bytes": 3981,
+      "source_sha256": "d35dbfff175b83c13ef59cf924abfc810f7b6a158595d7417c5498ea8c7c7ed1",
+      "source_bytes": 3981
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png",
+      "sha256": "6f88083b8166cc559102f7044688de7525287632ebe09ac45d001ac8bf4b3eae",
+      "bytes": 5036,
+      "source_sha256": "6f88083b8166cc559102f7044688de7525287632ebe09ac45d001ac8bf4b3eae",
+      "source_bytes": 5036
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png",
+      "sha256": "40911a00922868686854a4804b93fd6e56b503664696de03f450bff690affb6d",
+      "bytes": 6593,
+      "source_sha256": "40911a00922868686854a4804b93fd6e56b503664696de03f450bff690affb6d",
+      "source_bytes": 6593
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+      "sha256": "ed346eb1e3f0280f15709393705899b3ff55c20b88f4e0308006b3c33cf5fe14",
+      "bytes": 6644,
+      "source_sha256": "ed346eb1e3f0280f15709393705899b3ff55c20b88f4e0308006b3c33cf5fe14",
+      "source_bytes": 6644
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png",
+      "sha256": "4a82bc1e9923576275869998925ce0ae021a79aa18b24a0dd87ad6b61ca85053",
+      "bytes": 9793,
+      "source_sha256": "4a82bc1e9923576275869998925ce0ae021a79aa18b24a0dd87ad6b61ca85053",
+      "source_bytes": 9793
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png",
+      "sha256": "1ee4cd9ff371dcb2e3938097e434f6fb8731688ed7165e61fc63693ad5b2f455",
+      "bytes": 10455,
+      "source_sha256": "1ee4cd9ff371dcb2e3938097e434f6fb8731688ed7165e61fc63693ad5b2f455",
+      "source_bytes": 10455
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "sha256": "87cb2f2ffe992652bb4fa768c73719a37b5852ab17fbf8e170e888f7a42b0761",
+      "bytes": 9441,
+      "source_sha256": "87cb2f2ffe992652bb4fa768c73719a37b5852ab17fbf8e170e888f7a42b0761",
+      "source_bytes": 9441
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png",
+      "sha256": "bd24fd383253bf8d43f0a81f11c071d76d1d555114376dd647cd9fb38fa0a9da",
+      "bytes": 15529,
+      "source_sha256": "bd24fd383253bf8d43f0a81f11c071d76d1d555114376dd647cd9fb38fa0a9da",
+      "source_bytes": 15529
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
+      "sha256": "ab93096331e7cd8ec379f73f1e9adcaaa9ee1115c9f4ff10411a811fb9700174",
+      "bytes": 15916,
+      "source_sha256": "ab93096331e7cd8ec379f73f1e9adcaaa9ee1115c9f4ff10411a811fb9700174",
+      "source_bytes": 15916
+    },
+    {
+      "path": "android/app/src/main/res/raw/focus_bell.wav",
+      "sha256": "b0360207dc5550ca170f5ac69e791d1f1f7d505af1bc8e62246e4b8ee23bacfc",
+      "bytes": 105884,
+      "source_sha256": "b0360207dc5550ca170f5ac69e791d1f1f7d505af1bc8e62246e4b8ee23bacfc",
+      "source_bytes": 105884
+    },
+    {
+      "path": "android/app/src/main/res/raw/focus_digital.wav",
+      "sha256": "3b335ddf6adcc1263d1fed20b01d1da118cf52dcaaa3fd20570314932c301a3c",
+      "bytes": 52964,
+      "source_sha256": "3b335ddf6adcc1263d1fed20b01d1da118cf52dcaaa3fd20570314932c301a3c",
+      "source_bytes": 52964
+    },
+    {
+      "path": "android/app/src/main/res/raw/focus_dream.mp3",
+      "sha256": "6f5d448c6608dfa5f87a5616c834ff838413799dcb18d9882616959feafa3ede",
+      "bytes": 3431109,
+      "source_sha256": "6f5d448c6608dfa5f87a5616c834ff838413799dcb18d9882616959feafa3ede",
+      "source_bytes": 3431109
+    },
+    {
+      "path": "android/app/src/main/res/raw/focus_meditation.mp3",
+      "sha256": "16255dcaeee655bec2783bd51ba0f193782d690d00f03d6f7e6d7784120ef9fb",
+      "bytes": 3986617,
+      "source_sha256": "16255dcaeee655bec2783bd51ba0f193782d690d00f03d6f7e6d7784120ef9fb",
+      "source_bytes": 3986617
+    },
+    {
+      "path": "android/app/src/main/res/raw/focus_perspective.mp3",
+      "sha256": "300da0fc46d349c89e20eeb34748a1b51005a29907768aeee9b11e5aa0dc1894",
+      "bytes": 5522616,
+      "source_sha256": "300da0fc46d349c89e20eeb34748a1b51005a29907768aeee9b11e5aa0dc1894",
+      "source_bytes": 5522616
+    },
+    {
+      "path": "android/app/src/main/res/values/colors.xml",
+      "sha256": "e8fc8a65930277818c36eca76ed242a989d0e26a614d93b93cb5d70adc540359",
+      "bytes": 208,
+      "source_sha256": "e8fc8a65930277818c36eca76ed242a989d0e26a614d93b93cb5d70adc540359",
+      "source_bytes": 208
+    },
+    {
+      "path": "android/app/src/main/res/values/ic_launcher_background.xml",
+      "sha256": "cd40bafe618ff506f4088778b135cb4faa15f25e0c9b475e22d730c74b7be115",
+      "bytes": 120,
+      "source_sha256": "cd40bafe618ff506f4088778b135cb4faa15f25e0c9b475e22d730c74b7be115",
+      "source_bytes": 120
+    },
+    {
+      "path": "android/app/src/main/res/values/strings.xml",
+      "sha256": "5f6d48b29b17bdf466852ad0a1712695e2517a6980dfc71b778f504d538e282f",
+      "bytes": 292,
+      "source_sha256": "735c3fe371721d82bc33c72bee1e08d0f755c839ad5b1d4b002f397eb9fcf9d4",
+      "source_bytes": 299
+    },
+    {
+      "path": "android/app/src/main/res/values/styles.xml",
+      "sha256": "8589641884b049a1ba052477c108b548feb35087cfc44ecbfd4fe9d1659054ca",
+      "bytes": 1878,
+      "source_sha256": "8589641884b049a1ba052477c108b548feb35087cfc44ecbfd4fe9d1659054ca",
+      "source_bytes": 1878
+    },
+    {
+      "path": "android/app/src/main/res/xml/file_paths.xml",
+      "sha256": "a46ed43ef65c90cb6778f4581decf3556e3f0055aad8f36d69dae16f9a0e99aa",
+      "bytes": 213,
+      "source_sha256": "a46ed43ef65c90cb6778f4581decf3556e3f0055aad8f36d69dae16f9a0e99aa",
+      "source_bytes": 213
+    },
+    {
+      "path": "android/app/src/test/java/com/getcapacitor/myapp/ExampleUnitTest.java",
+      "sha256": "d4045ae8fac1f0807e6b24eb34e68409a9a235df9d1a3f896fb8c9a49424363d",
+      "bytes": 402,
+      "source_sha256": "d4045ae8fac1f0807e6b24eb34e68409a9a235df9d1a3f896fb8c9a49424363d",
+      "source_bytes": 402
+    },
+    {
+      "path": "android/build.gradle",
+      "sha256": "46ade7db7afeb8049ccea59fce83095dca736ceb8c9acd79cc944e988c3357d9",
+      "bytes": 637,
+      "source_sha256": "46ade7db7afeb8049ccea59fce83095dca736ceb8c9acd79cc944e988c3357d9",
+      "source_bytes": 637
+    },
+    {
+      "path": "android/capacitor.settings.gradle",
+      "sha256": "2cc3af539ac0c8c26743363757863aef57cbc1bffcbf45dc10bc0e6202395794",
+      "bytes": 722,
+      "source_sha256": "2cc3af539ac0c8c26743363757863aef57cbc1bffcbf45dc10bc0e6202395794",
+      "source_bytes": 722
+    },
+    {
+      "path": "android/gradle.properties",
+      "sha256": "3bab15c5b8bc4c2f4b6cf525497d15ad4abca53a460e6dd2eb0f0135817d31e6",
+      "bytes": 987,
+      "source_sha256": "3bab15c5b8bc4c2f4b6cf525497d15ad4abca53a460e6dd2eb0f0135817d31e6",
+      "source_bytes": 987
+    },
+    {
+      "path": "android/gradle/wrapper/gradle-wrapper.jar",
+      "sha256": "7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172",
+      "bytes": 43764,
+      "source_sha256": "7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172",
+      "source_bytes": 43764
+    },
+    {
+      "path": "android/gradle/wrapper/gradle-wrapper.properties",
+      "sha256": "189d67949ab358e1f4f9bee64afe8ccb2345b20d471b29a6392193ae77bf2782",
+      "bytes": 253,
+      "source_sha256": "189d67949ab358e1f4f9bee64afe8ccb2345b20d471b29a6392193ae77bf2782",
+      "source_bytes": 253
+    },
+    {
+      "path": "android/gradlew",
+      "sha256": "b187b4c52e749f5760afdd6fadc31b2a98ad35fb249bf0dff03b72650f320409",
+      "bytes": 8733,
+      "source_sha256": "b187b4c52e749f5760afdd6fadc31b2a98ad35fb249bf0dff03b72650f320409",
+      "source_bytes": 8733
+    },
+    {
+      "path": "android/gradlew.bat",
+      "sha256": "94102713eb8fb22d032397924c0f38ab2da783ba60d07054339f1190a0c4e2cd",
+      "bytes": 2843,
+      "source_sha256": "1d297e00bd21de3ace22b4d7f2de1f9dfa858883d66bbf7c1ccbecccec8f4f3b",
+      "source_bytes": 2937
+    },
+    {
+      "path": "android/settings.gradle",
+      "sha256": "6ce098d15ebd69b44c4ecd786bca1bdc366340d2459b2af4d7bb0ab317aa9669",
+      "bytes": 208,
+      "source_sha256": "6ce098d15ebd69b44c4ecd786bca1bdc366340d2459b2af4d7bb0ab317aa9669",
+      "source_bytes": 208
+    },
+    {
+      "path": "android/update-identity.json",
+      "sha256": "9ad6b6c13b7f6f693149ea695cea7507d6b03e8cf93a6dadd6c44679aa2ae9a2",
+      "bytes": 241,
+      "source_sha256": "7d6c021434662b8e382b98959b70c23dfcf99b843c2c8194a1374106943ffa29",
+      "source_bytes": 248
+    },
+    {
+      "path": "android/variables.gradle",
+      "sha256": "83d502c9ed8fcf1dd4791482067abeedbebae49fafe9cd14a8a1f5891deb0d88",
+      "bytes": 498,
+      "source_sha256": "83d502c9ed8fcf1dd4791482067abeedbebae49fafe9cd14a8a1f5891deb0d88",
+      "source_bytes": 498
+    },
+    {
+      "path": "capacitor.config.ts",
+      "sha256": "8ac123c3bb6ab846e781c1ace999bf778ebe07f39bb0cb6e2f75baef8cf0ba71",
+      "bytes": 413,
+      "source_sha256": "56a9ac7fbc0440ee20aaec40b73f8589abc1d55460797f24aab5b567e5a12633",
+      "source_bytes": 425
+    },
+    {
+      "path": "index.html",
+      "sha256": "913181c4536be36eab6ead0ef16f7222cec16d06fd30135d2bc19c4f9a3e6a21",
+      "bytes": 522,
+      "source_sha256": "8e75dd41d414967dfaff9b0af3b1ce18666f1ec14bd0fff836a00ed8359187f8",
+      "source_bytes": 534
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "b9bd7431f5fe2955e8ce9a92665c296476781dee3853c975219caf6c0ee56206",
+      "bytes": 157383,
+      "source_sha256": "b9bd7431f5fe2955e8ce9a92665c296476781dee3853c975219caf6c0ee56206",
+      "source_bytes": 157383
+    },
+    {
+      "path": "package.json",
+      "sha256": "ec3665f895fe57c77bc3cb92e542f186909a2db9f8a957a7dbad2ccaf6efbd5a",
+      "bytes": 1384,
+      "source_sha256": "ec3665f895fe57c77bc3cb92e542f186909a2db9f8a957a7dbad2ccaf6efbd5a",
+      "source_bytes": 1384
+    },
+    {
+      "path": "public/THIRD_PARTY_NOTICES.txt",
+      "sha256": "abf4565153ab1a0420b74aafbd3d8350902ac18febd8d1b35a3a803a768001e2",
+      "bytes": 152438,
+      "source_sha256": "40fe8264d0d027b9b77fdd6d5c48d3b1801e2943eb7ff60852c329285d0da1d5",
+      "source_bytes": 156111
+    },
+    {
+      "path": "public/focus-backgrounds/forest.jpg",
+      "sha256": "daebef99e63a83aba9d0b9b5a0db64b06f452d2df53ba48ac69ac4314b7f41fd",
+      "bytes": 900835,
+      "source_sha256": "daebef99e63a83aba9d0b9b5a0db64b06f452d2df53ba48ac69ac4314b7f41fd",
+      "source_bytes": 900835
+    },
+    {
+      "path": "public/focus-backgrounds/mountains.jpg",
+      "sha256": "880e9fbde7a38b71c33061f1d00847517ce67b4154f6c39dbe11aad2b02f4734",
+      "bytes": 235223,
+      "source_sha256": "880e9fbde7a38b71c33061f1d00847517ce67b4154f6c39dbe11aad2b02f4734",
+      "source_bytes": 235223
+    },
+    {
+      "path": "public/icon.svg",
+      "sha256": "a5e87f41f486672da9872d41319662e94b0234b4e569e116181ccfd272226642",
+      "bytes": 2358,
+      "source_sha256": "43f9f76a9b6181f1899f22d4f8f1257f2a6e625194a9f98844ff7b2432e24795",
+      "source_bytes": 2359
+    },
+    {
+      "path": "public/webview-error.html",
+      "sha256": "282a5eae2e3fb067201d4d99066782dd48245f47cce95a27055745e77a1fc167",
+      "bytes": 510,
+      "source_sha256": "f6902f29612afddf14265cc2f5f3f6bea2afc10a00915289ee7a1241750bda12",
+      "source_bytes": 511
+    },
+    {
+      "path": "releases/SHA256SUMS-0.7.0.txt",
+      "sha256": "47b886fedeadb3452a3ed6bfab537b7320cd05fe2b5d5787cd7451b3435f4764",
+      "bytes": 91,
+      "source_sha256": "d7431efbae2316b8e856f76b1f3af29713ef5b8b9f9d0c590560512eba8319de",
+      "source_bytes": 92
+    },
+    {
+      "path": "releases/SHA256SUMS-0.8.0.txt",
+      "sha256": "cd08219d0f2454a0a16c85c058d9186a091b557d1a143bf8c0b2012ac2d178d5",
+      "bytes": 91,
+      "source_sha256": "94f26788bf883d92559d0b9277f581a212a6846c13b0e7bcd2f67c1c42006577",
+      "source_bytes": 92
+    },
+    {
+      "path": "releases/SHA256SUMS.txt",
+      "sha256": "1fbc1911755232a61c50ea6cc9b87cb3909d857e366143f50e0cd9eacf22ae77",
+      "bytes": 1341,
+      "source_sha256": "324320d3dd0987dcd24d57d3994f7292c63b8fbbe214c0330ab40504b575f1dd",
+      "source_bytes": 1356
+    },
+    {
+      "path": "scripts/assert-update-compatible.ps1",
+      "sha256": "a00ca7c0601de82d924e7a3c7ee1803addf2580ba32fe485be3c2f0a81e26f03",
+      "bytes": 2165,
+      "source_sha256": "a00ca7c0601de82d924e7a3c7ee1803addf2580ba32fe485be3c2f0a81e26f03",
+      "source_bytes": 2165
+    },
+    {
+      "path": "scripts/build-android.ps1",
+      "sha256": "b115acee1b25facc281d84be5424419f756604e5583f01ca5820336e5cd327ea",
+      "bytes": 2750,
+      "source_sha256": "27e92748422f6b23cb1e99d9461af520364214793bfbeb951756096cccecbb29",
+      "source_bytes": 2790
+    },
+    {
+      "path": "scripts/deliver-desktop-apk.ps1",
+      "sha256": "63f71cae1d3816fc3733e9c4fedf6dcd676abc8105037b3e872d692e16c0e5e0",
+      "bytes": 3311,
+      "source_sha256": "69d0359816613edf529d71642eee1255da93b75f089a5eb11f159bf8b7afd664",
+      "source_bytes": 3349
+    },
+    {
+      "path": "scripts/generate-focus-audio.py",
+      "sha256": "e5037251bc7fc77cf3b0cc27e1192a01b49ee8f524f7770fa536eb3606267c54",
+      "bytes": 909,
+      "source_sha256": "f78efb4c03a0615c5ea4646a6bfb9744da88dcc10a3c3a1496fdfaca653a9db0",
+      "source_bytes": 924
+    },
+    {
+      "path": "scripts/live-ai-session.mjs",
+      "sha256": "2a3cd6c625212dbbc9622156202a0301f2aafe4153b2728170d0542677251136",
+      "bytes": 2664,
+      "source_sha256": "2a3cd6c625212dbbc9622156202a0301f2aafe4153b2728170d0542677251136",
+      "source_bytes": 2664
+    },
+    {
+      "path": "scripts/test-android.ps1",
+      "sha256": "e1eef7f81f755eaf3f2092eb2e3af363a509226300e145273a155cf4fe963347",
+      "bytes": 12365,
+      "source_sha256": "69877a9ea137b993b8fd12410a3aac22e8402f9cf743e0fdda5bf43e05c4db64",
+      "source_bytes": 12453
+    },
+    {
+      "path": "scripts/verify-apk.ps1",
+      "sha256": "18a419ac93dc1a6b057a24af36dade4dde70d3ca3584e48b453c18d23e02fcd8",
+      "bytes": 4004,
+      "source_sha256": "1d26b93f3afd28bc90c139703fc6565fcf5346ab58d063564da6e217bca9a143",
+      "source_bytes": 4049
+    },
+    {
+      "path": "src/app/App.tsx",
+      "sha256": "9c6c5cd0a56c4f4cfc84a2bd7226f3a0a72a90bd773290e89a4943c6c14db7b6",
+      "bytes": 834,
+      "source_sha256": "9c6c5cd0a56c4f4cfc84a2bd7226f3a0a72a90bd773290e89a4943c6c14db7b6",
+      "source_bytes": 834
+    },
+    {
+      "path": "src/app/AppContext.tsx",
+      "sha256": "bd64216757a33362820e8b69c0763b660aeb697b86a35bbd3dc8ad0ff0fa8f52",
+      "bytes": 11801,
+      "source_sha256": "bd64216757a33362820e8b69c0763b660aeb697b86a35bbd3dc8ad0ff0fa8f52",
+      "source_bytes": 11801
+    },
+    {
+      "path": "src/app/AppShell.tsx",
+      "sha256": "523dfb5260bf1aae5efb2f0bf5feff3782069b4898cb1a030bc7e69e948f2f31",
+      "bytes": 14581,
+      "source_sha256": "523dfb5260bf1aae5efb2f0bf5feff3782069b4898cb1a030bc7e69e948f2f31",
+      "source_bytes": 14581
+    },
+    {
+      "path": "src/app/NavigationContext.tsx",
+      "sha256": "00fc490001c0f6bb8c1b63f28030a2c0536d9e39f577902dd129196ba9ada775",
+      "bytes": 3642,
+      "source_sha256": "00fc490001c0f6bb8c1b63f28030a2c0536d9e39f577902dd129196ba9ada775",
+      "source_bytes": 3642
+    },
+    {
+      "path": "src/app/appearance.ts",
+      "sha256": "74a5dae1997af5b50c2daf195459d926422f86724a7f3a223525af212f702a21",
+      "bytes": 3173,
+      "source_sha256": "74a5dae1997af5b50c2daf195459d926422f86724a7f3a223525af212f702a21",
+      "source_bytes": 3173
+    },
+    {
+      "path": "src/app/navItems.ts",
+      "sha256": "bf831f94f0b3a9b8d1eea690f7b910bdf7718698d76e8854c3340f7f8939b2b8",
+      "bytes": 954,
+      "source_sha256": "bf831f94f0b3a9b8d1eea690f7b910bdf7718698d76e8854c3340f7f8939b2b8",
+      "source_bytes": 954
+    },
+    {
+      "path": "src/app/overlays.tsx",
+      "sha256": "f09696e617d5b18ebd4d68c10936566c15c7f38c614eb0dc8928c8d683d54c2a",
+      "bytes": 6763,
+      "source_sha256": "f09696e617d5b18ebd4d68c10936566c15c7f38c614eb0dc8928c8d683d54c2a",
+      "source_bytes": 6763
+    },
+    {
+      "path": "src/app/shell.css",
+      "sha256": "406446606d235645ce783249e864559a04bb7823723e4a23600bdeb53d91ae96",
+      "bytes": 21511,
+      "source_sha256": "406446606d235645ce783249e864559a04bb7823723e4a23600bdeb53d91ae96",
+      "source_bytes": 21511
+    },
+    {
+      "path": "src/app/useKeyboardInset.ts",
+      "sha256": "7768807ed3cde90c233a92b83fd353a89021e754f1301ef732df2d587c6224e8",
+      "bytes": 1819,
+      "source_sha256": "7768807ed3cde90c233a92b83fd353a89021e754f1301ef732df2d587c6224e8",
+      "source_bytes": 1819
+    },
+    {
+      "path": "src/assistant/agent.test.ts",
+      "sha256": "91b389a3a3ddd30a90625473704b397181319e99221fa891efd6f9566b569fea",
+      "bytes": 8734,
+      "source_sha256": "91b389a3a3ddd30a90625473704b397181319e99221fa891efd6f9566b569fea",
+      "source_bytes": 8734
+    },
+    {
+      "path": "src/assistant/agent.ts",
+      "sha256": "4f84de9144e0f2f7481d67dda0d685d09886bce9499d0001391df3aa6c40d260",
+      "bytes": 43220,
+      "source_sha256": "4f84de9144e0f2f7481d67dda0d685d09886bce9499d0001391df3aa6c40d260",
+      "source_bytes": 43220
+    },
+    {
+      "path": "src/assistant/agentCapabilities.test.ts",
+      "sha256": "0055f850c48cd6f267b935f5aedd4f20ef40a3aa9942c61ef302e3f34a05b415",
+      "bytes": 8909,
+      "source_sha256": "0055f850c48cd6f267b935f5aedd4f20ef40a3aa9942c61ef302e3f34a05b415",
+      "source_bytes": 8909
+    },
+    {
+      "path": "src/assistant/agentFailure.ts",
+      "sha256": "5f1ea8a7ba31aec5fbaa29c6f331ddeb8fd8068242afcc6b5adb0b8ea307eb0a",
+      "bytes": 771,
+      "source_sha256": "5f1ea8a7ba31aec5fbaa29c6f331ddeb8fd8068242afcc6b5adb0b8ea307eb0a",
+      "source_bytes": 771
+    },
+    {
+      "path": "src/assistant/aiTransport.ts",
+      "sha256": "bb2ebaad398be826d722e5d18a9ae4e532271d40e4c932a1609e8922a68d18fe",
+      "bytes": 4257,
+      "source_sha256": "bb2ebaad398be826d722e5d18a9ae4e532271d40e4c932a1609e8922a68d18fe",
+      "source_bytes": 4257
+    },
+    {
+      "path": "src/assistant/assistantDrafts.ts",
+      "sha256": "66ef8f7c69413d44400cfddee21b597a6d7363866315cdb5bc4c296965004fd2",
+      "bytes": 8700,
+      "source_sha256": "66ef8f7c69413d44400cfddee21b597a6d7363866315cdb5bc4c296965004fd2",
+      "source_bytes": 8700
+    },
+    {
+      "path": "src/assistant/assistantMode.ts",
+      "sha256": "d9b90b750439a9d4a8eb748d8eda428da70382b24618c998891c0985cfc7f2ae",
+      "bytes": 310,
+      "source_sha256": "d9b90b750439a9d4a8eb748d8eda428da70382b24618c998891c0985cfc7f2ae",
+      "source_bytes": 310
+    },
+    {
+      "path": "src/assistant/assistantRecovery.test.ts",
+      "sha256": "f99d98b73a7a944061c70bd46680cb3c5e624daaec99e07e9acc90cc884e9b03",
+      "bytes": 5550,
+      "source_sha256": "f99d98b73a7a944061c70bd46680cb3c5e624daaec99e07e9acc90cc884e9b03",
+      "source_bytes": 5550
+    },
+    {
+      "path": "src/assistant/attachmentImport.ts",
+      "sha256": "5c07f9c7d17bf96dca446ca849b71e353433602e8e1f603fbd410fdcc1098efe",
+      "bytes": 8707,
+      "source_sha256": "5c07f9c7d17bf96dca446ca849b71e353433602e8e1f603fbd410fdcc1098efe",
+      "source_bytes": 8707
+    },
+    {
+      "path": "src/assistant/attachments.test.ts",
+      "sha256": "b473d733cc15b282e6548c59fec9ba517d5e2298987d08c3283b16539a6b91c1",
+      "bytes": 11478,
+      "source_sha256": "b473d733cc15b282e6548c59fec9ba517d5e2298987d08c3283b16539a6b91c1",
+      "source_bytes": 11478
+    },
+    {
+      "path": "src/assistant/attachments.ts",
+      "sha256": "99f74852d5ea284502d709adffb8ebc2d105c4e49edba546446d1cfd4286c30d",
+      "bytes": 8945,
+      "source_sha256": "99f74852d5ea284502d709adffb8ebc2d105c4e49edba546446d1cfd4286c30d",
+      "source_bytes": 8945
+    },
+    {
+      "path": "src/assistant/balance.ts",
+      "sha256": "cbdafc16a40b65ea5c8a73ac3d4cac718ab0ade98a84feb9a5fb0331c9313903",
+      "bytes": 2011,
+      "source_sha256": "cbdafc16a40b65ea5c8a73ac3d4cac718ab0ade98a84feb9a5fb0331c9313903",
+      "source_bytes": 2011
+    },
+    {
+      "path": "src/assistant/billing.test.ts",
+      "sha256": "5511f48e7c6f28f19eb88c97e0260ae46c0a490d3caf90147df7884b5bdd68b0",
+      "bytes": 9470,
+      "source_sha256": "5511f48e7c6f28f19eb88c97e0260ae46c0a490d3caf90147df7884b5bdd68b0",
+      "source_bytes": 9470
+    },
+    {
+      "path": "src/assistant/billing.ts",
+      "sha256": "c144e77b5f2cbe0c64bdc5b7766c92cb1f3dadf612d81f627635796c5c0c3fca",
+      "bytes": 7742,
+      "source_sha256": "c144e77b5f2cbe0c64bdc5b7766c92cb1f3dadf612d81f627635796c5c0c3fca",
+      "source_bytes": 7742
+    },
+    {
+      "path": "src/assistant/chatHistory.ts",
+      "sha256": "82968d55545bcb17f274d295193f1a2d507c6a4d38779490a3b036d9717564a3",
+      "bytes": 21380,
+      "source_sha256": "82968d55545bcb17f274d295193f1a2d507c6a4d38779490a3b036d9717564a3",
+      "source_bytes": 21380
+    },
+    {
+      "path": "src/assistant/conversations.test.ts",
+      "sha256": "fbbb0e667087bdc6e5823931b8a299cc20b16c1da89e5d85391f07b33d2089a5",
+      "bytes": 11589,
+      "source_sha256": "fbbb0e667087bdc6e5823931b8a299cc20b16c1da89e5d85391f07b33d2089a5",
+      "source_bytes": 11589
+    },
+    {
+      "path": "src/assistant/deletionHandoff.test.ts",
+      "sha256": "b75ac3097b5eddf0882301e3a909834ccab33843dbd9f30738072aea8924f567",
+      "bytes": 11629,
+      "source_sha256": "b75ac3097b5eddf0882301e3a909834ccab33843dbd9f30738072aea8924f567",
+      "source_bytes": 11629
+    },
+    {
+      "path": "src/assistant/deletionHandoff.ts",
+      "sha256": "c85b5e9cc2532659eb0fead78d3197c349345e9b4b26f570da3b569a30c83ac9",
+      "bytes": 2681,
+      "source_sha256": "c85b5e9cc2532659eb0fead78d3197c349345e9b4b26f570da3b569a30c83ac9",
+      "source_bytes": 2681
+    },
+    {
+      "path": "src/assistant/executionHandoff.test.ts",
+      "sha256": "361a03e1ec08eb72629ae230491fb609c4974dbe17e803da96f17c57ec5bb1a9",
+      "bytes": 10060,
+      "source_sha256": "361a03e1ec08eb72629ae230491fb609c4974dbe17e803da96f17c57ec5bb1a9",
+      "source_bytes": 10060
+    },
+    {
+      "path": "src/assistant/executionHandoff.ts",
+      "sha256": "0ba0781ec74a7404d8b2d9d6c471ea4024753a7b98392e9d8ae64d9182442ced",
+      "bytes": 7174,
+      "source_sha256": "0ba0781ec74a7404d8b2d9d6c471ea4024753a7b98392e9d8ae64d9182442ced",
+      "source_bytes": 7174
+    },
+    {
+      "path": "src/assistant/fitnessCatalog.test.ts",
+      "sha256": "27b447c68eff245a0058d39eb1d9c39a902f0dbc5d38352ec704e9e489628499",
+      "bytes": 6436,
+      "source_sha256": "27b447c68eff245a0058d39eb1d9c39a902f0dbc5d38352ec704e9e489628499",
+      "source_bytes": 6436
+    },
+    {
+      "path": "src/assistant/issueReports.test.ts",
+      "sha256": "3e3e525fe456c327ede5baed1c9deade68aff923b81b4f13098ed2ae4897bfbe",
+      "bytes": 14728,
+      "source_sha256": "3e3e525fe456c327ede5baed1c9deade68aff923b81b4f13098ed2ae4897bfbe",
+      "source_bytes": 14728
+    },
+    {
+      "path": "src/assistant/issueReports.ts",
+      "sha256": "9cc30f8b44bbb7f5e1b31a690f68192b86f227040c6a7f7c920dda8e3cd9a375",
+      "bytes": 14959,
+      "source_sha256": "9cc30f8b44bbb7f5e1b31a690f68192b86f227040c6a7f7c920dda8e3cd9a375",
+      "source_bytes": 14959
+    },
+    {
+      "path": "src/assistant/newFeatures.test.ts",
+      "sha256": "78e613716248c2b9894664cb58e449dfec8b58fa5bd70e4cebf7d18dbb8ce76f",
+      "bytes": 10613,
+      "source_sha256": "78e613716248c2b9894664cb58e449dfec8b58fa5bd70e4cebf7d18dbb8ce76f",
+      "source_bytes": 10613
+    },
+    {
+      "path": "src/assistant/pdfRuntime.ts",
+      "sha256": "c695260d4e568fce886208cd0f27de855edf9896507c902f1700a407a73968f2",
+      "bytes": 883,
+      "source_sha256": "c695260d4e568fce886208cd0f27de855edf9896507c902f1700a407a73968f2",
+      "source_bytes": 883
+    },
+    {
+      "path": "src/assistant/pdfWorker.ts",
+      "sha256": "9bb0ae82e207a0fba9826a3204113af84f51b95a74f004067928aab738171d24",
+      "bytes": 79,
+      "source_sha256": "9bb0ae82e207a0fba9826a3204113af84f51b95a74f004067928aab738171d24",
+      "source_bytes": 79
+    },
+    {
+      "path": "src/assistant/personalRules.test.ts",
+      "sha256": "739cc28999532dff9e4c09add022e3e3915289f72b18e5281177c3fcc556390f",
+      "bytes": 2665,
+      "source_sha256": "739cc28999532dff9e4c09add022e3e3915289f72b18e5281177c3fcc556390f",
+      "source_bytes": 2665
+    },
+    {
+      "path": "src/assistant/personalRules.ts",
+      "sha256": "0ebb15f1f0628c52ed5ce0ef18a8d53995a1016b78a2e6640e9fa64eea00d1ae",
+      "bytes": 3110,
+      "source_sha256": "0ebb15f1f0628c52ed5ce0ef18a8d53995a1016b78a2e6640e9fa64eea00d1ae",
+      "source_bytes": 3110
+    },
+    {
+      "path": "src/assistant/phoneActions.test.ts",
+      "sha256": "b5e99b2b9f3129be8b1707209f362745c54c73b7472c6a2fa50114fc376d0da3",
+      "bytes": 9525,
+      "source_sha256": "b5e99b2b9f3129be8b1707209f362745c54c73b7472c6a2fa50114fc376d0da3",
+      "source_bytes": 9525
+    },
+    {
+      "path": "src/assistant/phoneActions.ts",
+      "sha256": "3c6ee55603951688fff121ed12755ee4e355147b11127114e0fd42d85410c191",
+      "bytes": 4547,
+      "source_sha256": "3c6ee55603951688fff121ed12755ee4e355147b11127114e0fd42d85410c191",
+      "source_bytes": 4547
+    },
+    {
+      "path": "src/assistant/plainChat.test.ts",
+      "sha256": "545176f9687cfbba323ce53cfaf6b6c8772a332560cb9ac312364be17710d69f",
+      "bytes": 6313,
+      "source_sha256": "545176f9687cfbba323ce53cfaf6b6c8772a332560cb9ac312364be17710d69f",
+      "source_bytes": 6313
+    },
+    {
+      "path": "src/assistant/plainChat.ts",
+      "sha256": "0bdce10a025b589796ab0a4d2ff505281c9e97d7957fc147166f2229e51a5309",
+      "bytes": 4738,
+      "source_sha256": "0bdce10a025b589796ab0a4d2ff505281c9e97d7957fc147166f2229e51a5309",
+      "source_bytes": 4738
+    },
+    {
+      "path": "src/assistant/productivity.test.ts",
+      "sha256": "983134f1a6046f2a0bfce57a9d4ddd36e97c8d9a2b5fd64b8894041c3f6096bd",
+      "bytes": 8463,
+      "source_sha256": "983134f1a6046f2a0bfce57a9d4ddd36e97c8d9a2b5fd64b8894041c3f6096bd",
+      "source_bytes": 8463
+    },
+    {
+      "path": "src/assistant/promptTemplates.test.ts",
+      "sha256": "4e0ccfb3c807446268fe4077c7bc9dc339144671f9ce3007be1d7125c4983dba",
+      "bytes": 1734,
+      "source_sha256": "4e0ccfb3c807446268fe4077c7bc9dc339144671f9ce3007be1d7125c4983dba",
+      "source_bytes": 1734
+    },
+    {
+      "path": "src/assistant/promptTemplates.ts",
+      "sha256": "3c4405ff641c53b2f258adb7c0f8a67f10202dbb6acf465ea7986a6bf16ee123",
+      "bytes": 1881,
+      "source_sha256": "3c4405ff641c53b2f258adb7c0f8a67f10202dbb6acf465ea7986a6bf16ee123",
+      "source_bytes": 1881
+    },
+    {
+      "path": "src/assistant/providers.test.ts",
+      "sha256": "dfd1665049490b3f8670f7b7cf0116afde9a3c3b9c40ee8e012d75776d4d4cc9",
+      "bytes": 10974,
+      "source_sha256": "dfd1665049490b3f8670f7b7cf0116afde9a3c3b9c40ee8e012d75776d4d4cc9",
+      "source_bytes": 10974
+    },
+    {
+      "path": "src/assistant/providers.ts",
+      "sha256": "93d03387aaf0b289957a57ec36885536e29fc8059e26eb5525f79f2d3b8823c3",
+      "bytes": 7435,
+      "source_sha256": "93d03387aaf0b289957a57ec36885536e29fc8059e26eb5525f79f2d3b8823c3",
+      "source_bytes": 7435
+    },
+    {
+      "path": "src/assistant/reviewReport.ts",
+      "sha256": "6a5de3ab26cd094ada2557d5637dde1da7cd4ee6ef7b72f5ab593b8def2b6e44",
+      "bytes": 15323,
+      "source_sha256": "6a5de3ab26cd094ada2557d5637dde1da7cd4ee6ef7b72f5ab593b8def2b6e44",
+      "source_bytes": 15323
+    },
+    {
+      "path": "src/assistant/toolRegistry.test.ts",
+      "sha256": "aa65e5121de90505d8e77e14996619000f98bc026123b61a2c397b46da70a0f9",
+      "bytes": 1637,
+      "source_sha256": "aa65e5121de90505d8e77e14996619000f98bc026123b61a2c397b46da70a0f9",
+      "source_bytes": 1637
+    },
+    {
+      "path": "src/assistant/toolRegistry.ts",
+      "sha256": "36a33bf688cc189882de57ead4dfb6afa9295d7415cac3b34ca3661615fb1e15",
+      "bytes": 8223,
+      "source_sha256": "36a33bf688cc189882de57ead4dfb6afa9295d7415cac3b34ca3661615fb1e15",
+      "source_bytes": 8223
+    },
+    {
+      "path": "src/assistant/tutoringAgent.ts",
+      "sha256": "c8afbdb177ece29b05537e8b5188a4a7e97049e63743cc2673c5953b1bed12e8",
+      "bytes": 17253,
+      "source_sha256": "c8afbdb177ece29b05537e8b5188a4a7e97049e63743cc2673c5953b1bed12e8",
+      "source_bytes": 17253
+    },
+    {
+      "path": "src/assistant/wellnessAgent.ts",
+      "sha256": "83dacbc2a37af3f5da0c7ae57813441045c0c77e743cdddb6f7297c96891423b",
+      "bytes": 13507,
+      "source_sha256": "83dacbc2a37af3f5da0c7ae57813441045c0c77e743cdddb6f7297c96891423b",
+      "source_bytes": 13507
+    },
+    {
+      "path": "src/commands/commit.test.ts",
+      "sha256": "9cb3051fe8f6aede1e1850201c9b9777f06496dc8f6f00deb4813e2ad8334f33",
+      "bytes": 1350,
+      "source_sha256": "9cb3051fe8f6aede1e1850201c9b9777f06496dc8f6f00deb4813e2ad8334f33",
+      "source_bytes": 1350
+    },
+    {
+      "path": "src/commands/commit.ts",
+      "sha256": "31aad268b01c4408bb2ecc8135d6f7a25dc1c620c1ce585de6c3ac8406814858",
+      "bytes": 831,
+      "source_sha256": "31aad268b01c4408bb2ecc8135d6f7a25dc1c620c1ce585de6c3ac8406814858",
+      "source_bytes": 831
+    },
+    {
+      "path": "src/data/backup.ts",
+      "sha256": "a27ccbb36c52e918e82a76c46ebfb59c8495d1219d9dc5516fe120eafd1dc1d5",
+      "bytes": 2609,
+      "source_sha256": "a27ccbb36c52e918e82a76c46ebfb59c8495d1219d9dc5516fe120eafd1dc1d5",
+      "source_bytes": 2609
+    },
+    {
+      "path": "src/data/demo.ts",
+      "sha256": "0fe8f12dff44cbd4eeaf870ee2effcf9abf05eeef9b5b1ae224ab97c1b1adc5b",
+      "bytes": 1508,
+      "source_sha256": "0fe8f12dff44cbd4eeaf870ee2effcf9abf05eeef9b5b1ae224ab97c1b1adc5b",
+      "source_bytes": 1508
+    },
+    {
+      "path": "src/data/documentStore.ts",
+      "sha256": "adbc894f42afa012693293a0dae53c7a7736782ab56ee985dcbdaca48d4603a5",
+      "bytes": 2048,
+      "source_sha256": "adbc894f42afa012693293a0dae53c7a7736782ab56ee985dcbdaca48d4603a5",
+      "source_bytes": 2048
+    },
+    {
+      "path": "src/data/recovery.test.ts",
+      "sha256": "f1acae20fb9e851c56870e1806cdf79035473e42429b1363c121aa8603838433",
+      "bytes": 4323,
+      "source_sha256": "f1acae20fb9e851c56870e1806cdf79035473e42429b1363c121aa8603838433",
+      "source_bytes": 4323
+    },
+    {
+      "path": "src/data/recovery.ts",
+      "sha256": "cde1730bdfc2c90ac7f5b5fc8d394d72deeb06c67aedbbd9dce2004db7a9f8ea",
+      "bytes": 4150,
+      "source_sha256": "cde1730bdfc2c90ac7f5b5fc8d394d72deeb06c67aedbbd9dce2004db7a9f8ea",
+      "source_bytes": 4150
+    },
+    {
+      "path": "src/data/sourceMigration.test.ts",
+      "sha256": "2e1e7481a86970d363a320fb201c25a5360316c449785ccf6c634b51d8d6ed1c",
+      "bytes": 2786,
+      "source_sha256": "2e1e7481a86970d363a320fb201c25a5360316c449785ccf6c634b51d8d6ed1c",
+      "source_bytes": 2786
+    },
+    {
+      "path": "src/data/storage.ts",
+      "sha256": "2070a24742dc04fe5f079800a6f4e8317f8cdcd9b32f28b367f2474ea282527c",
+      "bytes": 3482,
+      "source_sha256": "2070a24742dc04fe5f079800a6f4e8317f8cdcd9b32f28b367f2474ea282527c",
+      "source_bytes": 3482
+    },
+    {
+      "path": "src/domain/categories.ts",
+      "sha256": "a690d9d6042fe4043bfaba609e1237f333d5940a31352def1b2d1ffac7b8bc85",
+      "bytes": 1196,
+      "source_sha256": "a690d9d6042fe4043bfaba609e1237f333d5940a31352def1b2d1ffac7b8bc85",
+      "source_bytes": 1196
+    },
+    {
+      "path": "src/domain/chartColors.ts",
+      "sha256": "8a300251c39aecd3e11f94137bdcb900258d3e94c650554639b214141c35ac00",
+      "bytes": 794,
+      "source_sha256": "8a300251c39aecd3e11f94137bdcb900258d3e94c650554639b214141c35ac00",
+      "source_bytes": 794
+    },
+    {
+      "path": "src/domain/deletion.test.ts",
+      "sha256": "48936bf885b1505fce4526f7a61bdf33938692b3842ed833e566ce377cd9e875",
+      "bytes": 7673,
+      "source_sha256": "48936bf885b1505fce4526f7a61bdf33938692b3842ed833e566ce377cd9e875",
+      "source_bytes": 7673
+    },
+    {
+      "path": "src/domain/deletion.ts",
+      "sha256": "662cbe271db9af4dfc380a2b6feb86dbd875fcc9844663d26db1c5b8e92a73f2",
+      "bytes": 7358,
+      "source_sha256": "662cbe271db9af4dfc380a2b6feb86dbd875fcc9844663d26db1c5b8e92a73f2",
+      "source_bytes": 7358
+    },
+    {
+      "path": "src/domain/deletionHistory.ts",
+      "sha256": "be3cb83d312a76615334b3c5e28bf3d61623531478f5156e821f5e6232e2d939",
+      "bytes": 905,
+      "source_sha256": "be3cb83d312a76615334b3c5e28bf3d61623531478f5156e821f5e6232e2d939",
+      "source_bytes": 905
+    },
+    {
+      "path": "src/domain/domain.test.ts",
+      "sha256": "48b313451a048b0a3c26a7461063f82688fae16d688de48df934f861b54d944d",
+      "bytes": 3599,
+      "source_sha256": "48b313451a048b0a3c26a7461063f82688fae16d688de48df934f861b54d944d",
+      "source_bytes": 3599
+    },
+    {
+      "path": "src/domain/domain.ts",
+      "sha256": "fb40a098ef94180f825fad04f24cd4e734b37a02cdb05e57607cfa49c9583b7e",
+      "bytes": 12334,
+      "source_sha256": "fb40a098ef94180f825fad04f24cd4e734b37a02cdb05e57607cfa49c9583b7e",
+      "source_bytes": 12334
+    },
+    {
+      "path": "src/domain/exerciseLibrary.ts",
+      "sha256": "ef791133a8b81f7485e48fd9831edd9801dbf29b339d3b284ccdc58f11b0f7b6",
+      "bytes": 3823,
+      "source_sha256": "ef791133a8b81f7485e48fd9831edd9801dbf29b339d3b284ccdc58f11b0f7b6",
+      "source_bytes": 3823
+    },
+    {
+      "path": "src/domain/historicalLesson.test.ts",
+      "sha256": "6ae53651227090acca9330f3573d7c3a9bce563c38b712c7163ba4973980b312",
+      "bytes": 1819,
+      "source_sha256": "6ae53651227090acca9330f3573d7c3a9bce563c38b712c7163ba4973980b312",
+      "source_bytes": 1819
+    },
+    {
+      "path": "src/domain/ledger.test.ts",
+      "sha256": "3438f5163a59c15d7c8e1dfcd01909c9ec7e775b223f953482509cd3b24af56f",
+      "bytes": 2274,
+      "source_sha256": "3438f5163a59c15d7c8e1dfcd01909c9ec7e775b223f953482509cd3b24af56f",
+      "source_bytes": 2274
+    },
+    {
+      "path": "src/domain/ledger.ts",
+      "sha256": "419155c26fb8c5f7a0b9211a42f948ba7baa78ad5f24831f6618b133f62c938f",
+      "bytes": 1662,
+      "source_sha256": "419155c26fb8c5f7a0b9211a42f948ba7baa78ad5f24831f6618b133f62c938f",
+      "source_bytes": 1662
+    },
+    {
+      "path": "src/domain/modules.test.ts",
+      "sha256": "d5d5503ea0d93461308abf39f5e99643118bee8d60b88c812f17a24f8ef52939",
+      "bytes": 6827,
+      "source_sha256": "d5d5503ea0d93461308abf39f5e99643118bee8d60b88c812f17a24f8ef52939",
+      "source_bytes": 6827
+    },
+    {
+      "path": "src/domain/modules.ts",
+      "sha256": "319480725b185c701f2d2db01c8d6af2d290fe61272cbdd7b6c631b71ad446d1",
+      "bytes": 4525,
+      "source_sha256": "319480725b185c701f2d2db01c8d6af2d290fe61272cbdd7b6c631b71ad446d1",
+      "source_bytes": 4525
+    },
+    {
+      "path": "src/domain/operationSchema.ts",
+      "sha256": "e753b56af7744f72611a5f80c03c9b09bd4461781c4ebbabdfaac96e157a21d5",
+      "bytes": 1117,
+      "source_sha256": "e753b56af7744f72611a5f80c03c9b09bd4461781c4ebbabdfaac96e157a21d5",
+      "source_bytes": 1117
+    },
+    {
+      "path": "src/domain/operations.test.ts",
+      "sha256": "40f7b40323516019c673db6d5b326e754b99385b7dc3b702886902044406363e",
+      "bytes": 14943,
+      "source_sha256": "40f7b40323516019c673db6d5b326e754b99385b7dc3b702886902044406363e",
+      "source_bytes": 14943
+    },
+    {
+      "path": "src/domain/operations.ts",
+      "sha256": "b97523cc5af0e0ca1cb38b28001485e8ee3c8ab409ca5e0764767354a3151b4a",
+      "bytes": 10444,
+      "source_sha256": "b97523cc5af0e0ca1cb38b28001485e8ee3c8ab409ca5e0764767354a3151b4a",
+      "source_bytes": 10444
+    },
+    {
+      "path": "src/domain/recurrence.ts",
+      "sha256": "a6b5525a7b0d3de1f93d26e28c3a74a1d20194c5133006510058e4195609ef0c",
+      "bytes": 1622,
+      "source_sha256": "a6b5525a7b0d3de1f93d26e28c3a74a1d20194c5133006510058e4195609ef0c",
+      "source_bytes": 1622
+    },
+    {
+      "path": "src/domain/repeatingEvents.ts",
+      "sha256": "c739140c1ff7d7de5c7cf581fba5443e09122130e802778e5c9c2628b0bf3089",
+      "bytes": 1405,
+      "source_sha256": "c739140c1ff7d7de5c7cf581fba5443e09122130e802778e5c9c2628b0bf3089",
+      "source_bytes": 1405
+    },
+    {
+      "path": "src/domain/statistics.test.ts",
+      "sha256": "5c5516eaed770775065f4da3bb32834c80b5ba252818a76a37c6e7827c17cf08",
+      "bytes": 5258,
+      "source_sha256": "5c5516eaed770775065f4da3bb32834c80b5ba252818a76a37c6e7827c17cf08",
+      "source_bytes": 5258
+    },
+    {
+      "path": "src/domain/statistics.ts",
+      "sha256": "35b10954ebf0dc6f29a4119298b90865c5661c8e5fee8c8318bcd9e2f866f0d2",
+      "bytes": 3704,
+      "source_sha256": "35b10954ebf0dc6f29a4119298b90865c5661c8e5fee8c8318bcd9e2f866f0d2",
+      "source_bytes": 3704
+    },
+    {
+      "path": "src/domain/tutoring.test.ts",
+      "sha256": "0cd5e2bfec6da2b1d29a6a95bf88128a6e12feeea872772a101fafa31239d24e",
+      "bytes": 13555,
+      "source_sha256": "0cd5e2bfec6da2b1d29a6a95bf88128a6e12feeea872772a101fafa31239d24e",
+      "source_bytes": 13555
+    },
+    {
+      "path": "src/domain/tutoring.ts",
+      "sha256": "4d63884cebccd27311eeed1bb857a5d83d3797bc6ac1c4aa1f2061285def041e",
+      "bytes": 7908,
+      "source_sha256": "4d63884cebccd27311eeed1bb857a5d83d3797bc6ac1c4aa1f2061285def041e",
+      "source_bytes": 7908
+    },
+    {
+      "path": "src/domain/tutoringSchema.ts",
+      "sha256": "d9c68a88c2c5d3729a5e65e72d7173d3cc1c3f907264be91824a837b24ef4d75",
+      "bytes": 4791,
+      "source_sha256": "d9c68a88c2c5d3729a5e65e72d7173d3cc1c3f907264be91824a837b24ef4d75",
+      "source_bytes": 4791
+    },
+    {
+      "path": "src/domain/tutoringSources.test.ts",
+      "sha256": "83547fa161d1c95fdc98550b4e1156980225a72790c58f2de09b78ba69c16532",
+      "bytes": 4443,
+      "source_sha256": "83547fa161d1c95fdc98550b4e1156980225a72790c58f2de09b78ba69c16532",
+      "source_bytes": 4443
+    },
+    {
+      "path": "src/domain/tutoringSources.ts",
+      "sha256": "6da30b364408ceb054a2ebe42fbd21873ff2f5f31b4f660c893e3b8c7239a3ab",
+      "bytes": 2246,
+      "source_sha256": "6da30b364408ceb054a2ebe42fbd21873ff2f5f31b4f660c893e3b8c7239a3ab",
+      "source_bytes": 2246
+    },
+    {
+      "path": "src/domain/wellness.test.ts",
+      "sha256": "96fcfa54e6a976e76f29e6996bd728fd1169bf53a2179688e9d63482d72066a3",
+      "bytes": 12151,
+      "source_sha256": "96fcfa54e6a976e76f29e6996bd728fd1169bf53a2179688e9d63482d72066a3",
+      "source_bytes": 12151
+    },
+    {
+      "path": "src/domain/wellness.ts",
+      "sha256": "fba42680e9aa4bc816743f05b49a703fb1f40095ba1f0cf1d428e12ad6d7d18b",
+      "bytes": 8593,
+      "source_sha256": "fba42680e9aa4bc816743f05b49a703fb1f40095ba1f0cf1d428e12ad6d7d18b",
+      "source_bytes": 8593
+    },
+    {
+      "path": "src/domain/wellnessSchema.ts",
+      "sha256": "f102a9f9d6bd09b8b3cfdf29632586b651993b22ccbe6bd0a445afd4701ed472",
+      "bytes": 4030,
+      "source_sha256": "f102a9f9d6bd09b8b3cfdf29632586b651993b22ccbe6bd0a445afd4701ed472",
+      "source_bytes": 4030
+    },
+    {
+      "path": "src/features/assistant/AssistantMessage.test.tsx",
+      "sha256": "9307dc62f49b52138eaaaf7807913781eea7db67b951dc0bd5c1d2fb1c94f2ab",
+      "bytes": 3820,
+      "source_sha256": "9307dc62f49b52138eaaaf7807913781eea7db67b951dc0bd5c1d2fb1c94f2ab",
+      "source_bytes": 3820
+    },
+    {
+      "path": "src/features/assistant/AssistantMessage.tsx",
+      "sha256": "026343e99595f606c2c57372b7dc593a989e573363f058d9e36ee719040c00e1",
+      "bytes": 3019,
+      "source_sha256": "026343e99595f606c2c57372b7dc593a989e573363f058d9e36ee719040c00e1",
+      "source_bytes": 3019
+    },
+    {
+      "path": "src/features/assistant/AssistantProductivity.tsx",
+      "sha256": "2ca42d04523fcc5e40d47c28f020165f89067f91f41d0de232057e9b2c48f7b7",
+      "bytes": 22341,
+      "source_sha256": "2ca42d04523fcc5e40d47c28f020165f89067f91f41d0de232057e9b2c48f7b7",
+      "source_bytes": 22341
+    },
+    {
+      "path": "src/features/assistant/AssistantScreen.tsx",
+      "sha256": "4025957d17b4b86b57f342229fb4cdcb1bfce61610b8c7ae59f16decffefc4c3",
+      "bytes": 15828,
+      "source_sha256": "4025957d17b4b86b57f342229fb4cdcb1bfce61610b8c7ae59f16decffefc4c3",
+      "source_bytes": 15828
+    },
+    {
+      "path": "src/features/assistant/AssistantSession.tsx",
+      "sha256": "04d9ef98827fc01c2004d6bfea4f141dff4901268e0ee2e485386811403ee719",
+      "bytes": 32050,
+      "source_sha256": "04d9ef98827fc01c2004d6bfea4f141dff4901268e0ee2e485386811403ee719",
+      "source_bytes": 32050
+    },
+    {
+      "path": "src/features/assistant/ChatAttachments.tsx",
+      "sha256": "d16a3f987243f4549307322c7810b3f91bfb7086066e168b156086c9c62ff13e",
+      "bytes": 8622,
+      "source_sha256": "d16a3f987243f4549307322c7810b3f91bfb7086066e168b156086c9c62ff13e",
+      "source_bytes": 8622
+    },
+    {
+      "path": "src/features/assistant/ChatOperations.test.tsx",
+      "sha256": "9dd70f56804bd25ed933e382e472eb58da3d5d655072e4cb1a86cb7de678274f",
+      "bytes": 2117,
+      "source_sha256": "9dd70f56804bd25ed933e382e472eb58da3d5d655072e4cb1a86cb7de678274f",
+      "source_bytes": 2117
+    },
+    {
+      "path": "src/features/assistant/ChatOperations.tsx",
+      "sha256": "a4bb4462fb9c1f07c7d0203782e1ffe3096bb9b9cf333cbc513861222d008bbd",
+      "bytes": 3910,
+      "source_sha256": "a4bb4462fb9c1f07c7d0203782e1ffe3096bb9b9cf333cbc513861222d008bbd",
+      "source_bytes": 3910
+    },
+    {
+      "path": "src/features/assistant/ConversationPicker.tsx",
+      "sha256": "071a69eb96ae4022af2b13249ab39ddd8ab849c7537f8106be2e2150dbdbf5ff",
+      "bytes": 4929,
+      "source_sha256": "071a69eb96ae4022af2b13249ab39ddd8ab849c7537f8106be2e2150dbdbf5ff",
+      "source_bytes": 4929
+    },
+    {
+      "path": "src/features/assistant/MessageBody.tsx",
+      "sha256": "d51cd60a9716e9d7ec153a09b52b56477cbfacd23768ff21a3ed4ec077d051f2",
+      "bytes": 2347,
+      "source_sha256": "d51cd60a9716e9d7ec153a09b52b56477cbfacd23768ff21a3ed4ec077d051f2",
+      "source_bytes": 2347
+    },
+    {
+      "path": "src/features/assistant/PhoneActionCard.tsx",
+      "sha256": "d1bbc450b3e14bdfb7d6e57469c3387fab329fdbc0b8736e1b106d65e6509229",
+      "bytes": 3421,
+      "source_sha256": "d1bbc450b3e14bdfb7d6e57469c3387fab329fdbc0b8736e1b106d65e6509229",
+      "source_bytes": 3421
+    },
+    {
+      "path": "src/features/assistant/UsageDetails.tsx",
+      "sha256": "2ae370103b2b0b34dd42d1a294e4cdc232e0529bfed3a94236e4552d9ff62364",
+      "bytes": 1434,
+      "source_sha256": "2ae370103b2b0b34dd42d1a294e4cdc232e0529bfed3a94236e4552d9ff62364",
+      "source_bytes": 1434
+    },
+    {
+      "path": "src/features/assistant/assistant.css",
+      "sha256": "bae5a0c2736abc0297d69fb5c1d9b0919d0acc84afa7e866f818a04ef3bc2b23",
+      "bytes": 12776,
+      "source_sha256": "bae5a0c2736abc0297d69fb5c1d9b0919d0acc84afa7e866f818a04ef3bc2b23",
+      "source_bytes": 12776
+    },
+    {
+      "path": "src/features/assistant/assistantMessage.css",
+      "sha256": "885538c90fbc99485d71c63a64695969e255c003b47b8383f306f957ff92034e",
+      "bytes": 4831,
+      "source_sha256": "885538c90fbc99485d71c63a64695969e255c003b47b8383f306f957ff92034e",
+      "source_bytes": 4831
+    },
+    {
+      "path": "src/features/assistant/attachments.css",
+      "sha256": "4ffc5d7f9518e43a9f00d82e781b3e310a4cef3665d2739a5fae253242986458",
+      "bytes": 2345,
+      "source_sha256": "4ffc5d7f9518e43a9f00d82e781b3e310a4cef3665d2739a5fae253242986458",
+      "source_bytes": 2345
+    },
+    {
+      "path": "src/features/assistant/phoneActions.css",
+      "sha256": "c0b98fcc86c16f1ca13f7b7bc03818daf97487b70e0f3247e9e625dcf49730b3",
+      "bytes": 808,
+      "source_sha256": "c0b98fcc86c16f1ca13f7b7bc03818daf97487b70e0f3247e9e625dcf49730b3",
+      "source_bytes": 808
+    },
+    {
+      "path": "src/features/assistant/productivity.css",
+      "sha256": "98060c4c70c0cb9ccf768ff95f7cb0b23c68d8e549e138c83eab335a03645948",
+      "bytes": 3877,
+      "source_sha256": "98060c4c70c0cb9ccf768ff95f7cb0b23c68d8e549e138c83eab335a03645948",
+      "source_bytes": 3877
+    },
+    {
+      "path": "src/features/calendar/CalendarPage.tsx",
+      "sha256": "8e1ff7203d9505ae81f057e7593f964e933df4823ff1a9fd072b3e82ae0642fe",
+      "bytes": 6093,
+      "source_sha256": "8e1ff7203d9505ae81f057e7593f964e933df4823ff1a9fd072b3e82ae0642fe",
+      "source_bytes": 6093
+    },
+    {
+      "path": "src/features/calendar/CalendarWeekPicker.tsx",
+      "sha256": "ec24d42d28131fcd6fc3d51a336b51fac418b9bdb3c67a5840134cfbb131f0d9",
+      "bytes": 4667,
+      "source_sha256": "ec24d42d28131fcd6fc3d51a336b51fac418b9bdb3c67a5840134cfbb131f0d9",
+      "source_bytes": 4667
+    },
+    {
+      "path": "src/features/calendar/EventPhoneActions.tsx",
+      "sha256": "32b34c0326993db0b056bc09a744ce7dbc97ed592757dd5d76ad42509824c2c1",
+      "bytes": 2568,
+      "source_sha256": "32b34c0326993db0b056bc09a744ce7dbc97ed592757dd5d76ad42509824c2c1",
+      "source_bytes": 2568
+    },
+    {
+      "path": "src/features/calendar/EventRow.tsx",
+      "sha256": "05c7446cb6aa55d979973209eec1d5f9858c281243893fc79ea57ea8b131b08d",
+      "bytes": 982,
+      "source_sha256": "05c7446cb6aa55d979973209eec1d5f9858c281243893fc79ea57ea8b131b08d",
+      "source_bytes": 982
+    },
+    {
+      "path": "src/features/calendar/calendarWeeks.css",
+      "sha256": "ec083a8e675b6fc0193f0dd17f16fc30d8f208dfcf58857602517ce3daa94514",
+      "bytes": 1897,
+      "source_sha256": "ec083a8e675b6fc0193f0dd17f16fc30d8f208dfcf58857602517ce3daa94514",
+      "source_bytes": 1897
+    },
+    {
+      "path": "src/features/fitness/FitnessPage.tsx",
+      "sha256": "d8c421fb9f1172a038e4c8bcdab0eeb93254fcaa4c9565b246bc92558a9c58f6",
+      "bytes": 23989,
+      "source_sha256": "d8c421fb9f1172a038e4c8bcdab0eeb93254fcaa4c9565b246bc92558a9c58f6",
+      "source_bytes": 23989
+    },
+    {
+      "path": "src/features/fitness/wellness.css",
+      "sha256": "11c05819e8fa572b977221fd9908c6cd9e49874748905efa2e82eeb08eac84b1",
+      "bytes": 6608,
+      "source_sha256": "11c05819e8fa572b977221fd9908c6cd9e49874748905efa2e82eeb08eac84b1",
+      "source_bytes": 6608
+    },
+    {
+      "path": "src/features/focus/FocusController.tsx",
+      "sha256": "7d687ffe46cb2adacb7ae16b3a2fc151d43be9a4d25b4cf97b981d648af8bbe8",
+      "bytes": 9882,
+      "source_sha256": "7d687ffe46cb2adacb7ae16b3a2fc151d43be9a4d25b4cf97b981d648af8bbe8",
+      "source_bytes": 9882
+    },
+    {
+      "path": "src/features/focus/FocusExperience.tsx",
+      "sha256": "d437ab2048f236f7de90ab46e2c4d770bb11095b605e42987690bf0f6e0916df",
+      "bytes": 13605,
+      "source_sha256": "d437ab2048f236f7de90ab46e2c4d770bb11095b605e42987690bf0f6e0916df",
+      "source_bytes": 13605
+    },
+    {
+      "path": "src/features/focus/FocusPage.tsx",
+      "sha256": "1246046a961fd23269fa188be4726f8b239655dfad733df490400835fba4bbcc",
+      "bytes": 30026,
+      "source_sha256": "1246046a961fd23269fa188be4726f8b239655dfad733df490400835fba4bbcc",
+      "source_bytes": 30026
+    },
+    {
+      "path": "src/features/focus/focusExperience.css",
+      "sha256": "d14630cf39a6a68123bdc9987fabf9baad0b1bc22b048460e0079f3a60472db3",
+      "bytes": 9697,
+      "source_sha256": "d14630cf39a6a68123bdc9987fabf9baad0b1bc22b048460e0079f3a60472db3",
+      "source_bytes": 9697
+    },
+    {
+      "path": "src/features/focus/focusNative.ts",
+      "sha256": "2753845fc002059137788a7eaf026b2857256d4b8bdee992e9609fa3cc1d1fbd",
+      "bytes": 6640,
+      "source_sha256": "2753845fc002059137788a7eaf026b2857256d4b8bdee992e9609fa3cc1d1fbd",
+      "source_bytes": 6640
+    },
+    {
+      "path": "src/features/focus/useFocusNavigation.ts",
+      "sha256": "2e76977e251ff84722da39476e39222ec8a524b51f45a39e07367e05fe00acc3",
+      "bytes": 2968,
+      "source_sha256": "2e76977e251ff84722da39476e39222ec8a524b51f45a39e07367e05fe00acc3",
+      "source_bytes": 2968
+    },
+    {
+      "path": "src/features/guide/GuideSettings.tsx",
+      "sha256": "f3c218b68573acdd169da4931b95b9f293e143dca31b11ac138f188edbc54773",
+      "bytes": 9967,
+      "source_sha256": "f3c218b68573acdd169da4931b95b9f293e143dca31b11ac138f188edbc54773",
+      "source_bytes": 9967
+    },
+    {
+      "path": "src/features/guide/appGuide.ts",
+      "sha256": "fdcdda03fa5bcdd08d4a88dea7b9fce16573126edfab21721592bc6d6b8114e0",
+      "bytes": 14137,
+      "source_sha256": "fdcdda03fa5bcdd08d4a88dea7b9fce16573126edfab21721592bc6d6b8114e0",
+      "source_bytes": 14137
+    },
+    {
+      "path": "src/features/guide/guide.css",
+      "sha256": "757e9f6485b9861ca1af8bb20125488c3de781d7c3a89baa035b6e6d93083587",
+      "bytes": 10485,
+      "source_sha256": "757e9f6485b9861ca1af8bb20125488c3de781d7c3a89baa035b6e6d93083587",
+      "source_bytes": 10485
+    },
+    {
+      "path": "src/features/ledger/CategorySummary.tsx",
+      "sha256": "9cfc7db2d8e5c755290f1faae7985385e4be5b4c8579c628205286349435e317",
+      "bytes": 1028,
+      "source_sha256": "9cfc7db2d8e5c755290f1faae7985385e4be5b4c8579c628205286349435e317",
+      "source_bytes": 1028
+    },
+    {
+      "path": "src/features/ledger/LedgerPage.tsx",
+      "sha256": "9b8bf06cb1b5d8c09da3fd0490236c0dd36c9a1da7669a26d3e71723bacd59bd",
+      "bytes": 8216,
+      "source_sha256": "9b8bf06cb1b5d8c09da3fd0490236c0dd36c9a1da7669a26d3e71723bacd59bd",
+      "source_bytes": 8216
+    },
+    {
+      "path": "src/features/ledger/TransactionRow.tsx",
+      "sha256": "9c5282cf2066b099c423e637124d0addb56b96e14be9882349232820d7dc1d25",
+      "bytes": 819,
+      "source_sha256": "9c5282cf2066b099c423e637124d0addb56b96e14be9882349232820d7dc1d25",
+      "source_bytes": 819
+    },
+    {
+      "path": "src/features/records/RecordForm.tsx",
+      "sha256": "013b0740f1348cb99dda74744b0bcf6a6a51ef225738c9066a5671ea59eaf2cf",
+      "bytes": 13864,
+      "source_sha256": "013b0740f1348cb99dda74744b0bcf6a6a51ef225738c9066a5671ea59eaf2cf",
+      "source_bytes": 13864
+    },
+    {
+      "path": "src/features/records/kinds.ts",
+      "sha256": "a8ddc5449c53da7c836514b5ba7e30188c7e771e2868103c5d2f0c3d712694da",
+      "bytes": 604,
+      "source_sha256": "a8ddc5449c53da7c836514b5ba7e30188c7e771e2868103c5d2f0c3d712694da",
+      "source_bytes": 604
+    },
+    {
+      "path": "src/features/records/useRecordCommands.ts",
+      "sha256": "eb0bef1476676c66767788953df1defac7bf76740b08b1080827a609c382224c",
+      "bytes": 3323,
+      "source_sha256": "eb0bef1476676c66767788953df1defac7bf76740b08b1080827a609c382224c",
+      "source_bytes": 3323
+    },
+    {
+      "path": "src/features/settings/AboutSettings.tsx",
+      "sha256": "67abf9c774c7ea84108f40c95fb4d3c25272c83041f458ee60fe3dcd7613a9f3",
+      "bytes": 1776,
+      "source_sha256": "67abf9c774c7ea84108f40c95fb4d3c25272c83041f458ee60fe3dcd7613a9f3",
+      "source_bytes": 1776
+    },
+    {
+      "path": "src/features/settings/AppearanceSettings.tsx",
+      "sha256": "4be217dee13b877770b8c965691397d131dbc96c6570dbae9bfc46648b5dcb85",
+      "bytes": 1564,
+      "source_sha256": "4be217dee13b877770b8c965691397d131dbc96c6570dbae9bfc46648b5dcb85",
+      "source_bytes": 1564
+    },
+    {
+      "path": "src/features/settings/AssistantSettings.tsx",
+      "sha256": "ce9273594a12b21daf723b54592d38633f681b72e6194eb8ae8cf97bd17f9e24",
+      "bytes": 9698,
+      "source_sha256": "ce9273594a12b21daf723b54592d38633f681b72e6194eb8ae8cf97bd17f9e24",
+      "source_bytes": 9698
+    },
+    {
+      "path": "src/features/settings/BalanceCard.tsx",
+      "sha256": "686237305d819818ab99a9ccd1bb1ea13d42fe4884dde7dbddde43a85895aa59",
+      "bytes": 2716,
+      "source_sha256": "686237305d819818ab99a9ccd1bb1ea13d42fe4884dde7dbddde43a85895aa59",
+      "source_bytes": 2716
+    },
+    {
+      "path": "src/features/settings/CategorySettings.tsx",
+      "sha256": "5f6beeefc6d96324632d788a6d4e2943ee0ad8d6a84815b9ab820d8c80f0a72b",
+      "bytes": 2406,
+      "source_sha256": "5f6beeefc6d96324632d788a6d4e2943ee0ad8d6a84815b9ab820d8c80f0a72b",
+      "source_bytes": 2406
+    },
+    {
+      "path": "src/features/settings/HistorySettings.tsx",
+      "sha256": "9102c44edb3476900b14c38ee27358a4c05d3de0dc473e658a381a9f24d42a2a",
+      "bytes": 4326,
+      "source_sha256": "9102c44edb3476900b14c38ee27358a4c05d3de0dc473e658a381a9f24d42a2a",
+      "source_bytes": 4326
+    },
+    {
+      "path": "src/features/settings/IssueReportsSettings.tsx",
+      "sha256": "e76b3711fc61218e820d3aaa1853de9704802702ffc2dc21eee3084fb8039077",
+      "bytes": 12569,
+      "source_sha256": "e76b3711fc61218e820d3aaa1853de9704802702ffc2dc21eee3084fb8039077",
+      "source_bytes": 12569
+    },
+    {
+      "path": "src/features/settings/ModuleSettings.tsx",
+      "sha256": "59e8165873e857601ad499f9b26b0faf776abb8a4ba0e6bfcfaa8b5e48215265",
+      "bytes": 2394,
+      "source_sha256": "59e8165873e857601ad499f9b26b0faf776abb8a4ba0e6bfcfaa8b5e48215265",
+      "source_bytes": 2394
+    },
+    {
+      "path": "src/features/settings/OperationHistorySettings.tsx",
+      "sha256": "a40de1d19bbff921d7f86fe2dd73636c33d7501071680ab213efb15dda9278fc",
+      "bytes": 4265,
+      "source_sha256": "a40de1d19bbff921d7f86fe2dd73636c33d7501071680ab213efb15dda9278fc",
+      "source_bytes": 4265
+    },
+    {
+      "path": "src/features/settings/PersonalRuleSettings.tsx",
+      "sha256": "3d1db8ea8a580b5103ee3433e77a57f0354c31de89895912f1ab09ef1d7c503c",
+      "bytes": 2206,
+      "source_sha256": "3d1db8ea8a580b5103ee3433e77a57f0354c31de89895912f1ab09ef1d7c503c",
+      "source_bytes": 2206
+    },
+    {
+      "path": "src/features/settings/PricingSettings.tsx",
+      "sha256": "e71473cf36583d5907fb818aefed9863b8deed4e539d174a938ddb2c5c5af864",
+      "bytes": 5002,
+      "source_sha256": "e71473cf36583d5907fb818aefed9863b8deed4e539d174a938ddb2c5c5af864",
+      "source_bytes": 5002
+    },
+    {
+      "path": "src/features/settings/RecoverySettings.tsx",
+      "sha256": "d25ab63db4e47b13b4b6fd4b81f012a36501f88d8dcda3017e0523bbe6b4e385",
+      "bytes": 3824,
+      "source_sha256": "d25ab63db4e47b13b4b6fd4b81f012a36501f88d8dcda3017e0523bbe6b4e385",
+      "source_bytes": 3824
+    },
+    {
+      "path": "src/features/settings/ReminderSettings.tsx",
+      "sha256": "ecb9ebf234726eb1063a6ac74e0e6664c1f93298ef8675ad2ae3e94006c46de7",
+      "bytes": 8561,
+      "source_sha256": "ecb9ebf234726eb1063a6ac74e0e6664c1f93298ef8675ad2ae3e94006c46de7",
+      "source_bytes": 8561
+    },
+    {
+      "path": "src/features/settings/SettingsScreen.tsx",
+      "sha256": "b8c422795d99c1b0c6a5ae750dc8ab2ae9a434409f3715f4053a856fa59eb491",
+      "bytes": 6182,
+      "source_sha256": "b8c422795d99c1b0c6a5ae750dc8ab2ae9a434409f3715f4053a856fa59eb491",
+      "source_bytes": 6182
+    },
+    {
+      "path": "src/features/settings/WeeklyBackupSettings.tsx",
+      "sha256": "dbc1bd42bd62346d9cc9924d322d5e9e59e280fef59f5fb02198122d86795553",
+      "bytes": 7256,
+      "source_sha256": "dbc1bd42bd62346d9cc9924d322d5e9e59e280fef59f5fb02198122d86795553",
+      "source_bytes": 7256
+    },
+    {
+      "path": "src/features/settings/issueReports.css",
+      "sha256": "d40bcf50b34bebd164163366c8b6b15422a9f83772807608f85286623db5fa69",
+      "bytes": 1605,
+      "source_sha256": "d40bcf50b34bebd164163366c8b6b15422a9f83772807608f85286623db5fa69",
+      "source_bytes": 1605
+    },
+    {
+      "path": "src/features/settings/settings.css",
+      "sha256": "39e2e7d239b1c024b85b26dbb013bc190e31cbb0f1cfe4ac751bb857ea0facb1",
+      "bytes": 7532,
+      "source_sha256": "39e2e7d239b1c024b85b26dbb013bc190e31cbb0f1cfe4ac751bb857ea0facb1",
+      "source_bytes": 7532
+    },
+    {
+      "path": "src/features/tasks/TaskRow.tsx",
+      "sha256": "4c8d36cb625ab1b19eb710794451622efa3575d12c2b0f11e283d718bdf26fdd",
+      "bytes": 1791,
+      "source_sha256": "4c8d36cb625ab1b19eb710794451622efa3575d12c2b0f11e283d718bdf26fdd",
+      "source_bytes": 1791
+    },
+    {
+      "path": "src/features/tasks/TasksPage.tsx",
+      "sha256": "e82a2cdd6d01471eaa17ed1342d4fdffbfd3c372aa6264148d9ca5672052d0bc",
+      "bytes": 5826,
+      "source_sha256": "e82a2cdd6d01471eaa17ed1342d4fdffbfd3c372aa6264148d9ca5672052d0bc",
+      "source_bytes": 5826
+    },
+    {
+      "path": "src/features/today/TodayPage.tsx",
+      "sha256": "043185fc4f24574f6f8334b14a9196bbc22df76fa34f32bf04fef06e8d0ab9d0",
+      "bytes": 13773,
+      "source_sha256": "043185fc4f24574f6f8334b14a9196bbc22df76fa34f32bf04fef06e8d0ab9d0",
+      "source_bytes": 13773
+    },
+    {
+      "path": "src/features/today/nowItem.test.ts",
+      "sha256": "d42889b48f722a383320532f26961360af5f019dda08794722a7fac22da7ee86",
+      "bytes": 3396,
+      "source_sha256": "d42889b48f722a383320532f26961360af5f019dda08794722a7fac22da7ee86",
+      "source_bytes": 3396
+    },
+    {
+      "path": "src/features/today/nowItem.ts",
+      "sha256": "54de3355980e52006644b1fef374b69ad1f93aa3f4d07309a198096af87d67bf",
+      "bytes": 3582,
+      "source_sha256": "54de3355980e52006644b1fef374b69ad1f93aa3f4d07309a198096af87d67bf",
+      "source_bytes": 3582
+    },
+    {
+      "path": "src/features/tutoring/TutoringPage.tsx",
+      "sha256": "e73b2f20fab3108e24a0c2593014e92058937c50d8785afab42213a715766c2b",
+      "bytes": 38066,
+      "source_sha256": "e73b2f20fab3108e24a0c2593014e92058937c50d8785afab42213a715766c2b",
+      "source_bytes": 38066
+    },
+    {
+      "path": "src/features/tutoring/TutoringSourcesSettings.tsx",
+      "sha256": "b9747001944667cfa0a5faa1330f8372b05d19f3040130d3b92003c5501a33ba",
+      "bytes": 4685,
+      "source_sha256": "b9747001944667cfa0a5faa1330f8372b05d19f3040130d3b92003c5501a33ba",
+      "source_bytes": 4685
+    },
+    {
+      "path": "src/features/tutoring/tutoring.css",
+      "sha256": "f0c0f75f214fcbaf1684d3fa0bae9d07026af68a2c7b019893d5d9be980562c7",
+      "bytes": 5739,
+      "source_sha256": "f0c0f75f214fcbaf1684d3fa0bae9d07026af68a2c7b019893d5d9be980562c7",
+      "source_bytes": 5739
+    },
+    {
+      "path": "src/main.tsx",
+      "sha256": "f037d786f349fa01613be7d56d884c1ade0e9fc6b804328542ba0f94c1d74d6e",
+      "bytes": 544,
+      "source_sha256": "f037d786f349fa01613be7d56d884c1ade0e9fc6b804328542ba0f94c1d74d6e",
+      "source_bytes": 544
+    },
+    {
+      "path": "src/native/reminders.test.ts",
+      "sha256": "bb66fd7f963cbd6ad05015eb4f74ac1216dc787e78fdf40a7d61e2cba920be98",
+      "bytes": 2706,
+      "source_sha256": "bb66fd7f963cbd6ad05015eb4f74ac1216dc787e78fdf40a7d61e2cba920be98",
+      "source_bytes": 2706
+    },
+    {
+      "path": "src/native/reminders.ts",
+      "sha256": "d6810f9f83190746ac26c161cd9b9df398f73aa8fa686e87a748d0b4455c27af",
+      "bytes": 4008,
+      "source_sha256": "d6810f9f83190746ac26c161cd9b9df398f73aa8fa686e87a748d0b4455c27af",
+      "source_bytes": 4008
+    },
+    {
+      "path": "src/native/secretVault.ts",
+      "sha256": "6c0ddae9ec65b392de5f7bfee238a4d55721d0f489383d3230f196de52e741a0",
+      "bytes": 923,
+      "source_sha256": "6c0ddae9ec65b392de5f7bfee238a4d55721d0f489383d3230f196de52e741a0",
+      "source_bytes": 923
+    },
+    {
+      "path": "src/ui/CategoryFilter.tsx",
+      "sha256": "7ec6b6181303dd436d771fa0eb5ab1f50d0d0f41053b058e3b4c9e6f404daeea",
+      "bytes": 820,
+      "source_sha256": "7ec6b6181303dd436d771fa0eb5ab1f50d0d0f41053b058e3b4c9e6f404daeea",
+      "source_bytes": 820
+    },
+    {
+      "path": "src/ui/CategoryInput.tsx",
+      "sha256": "121d9e67dbe416a3fde379f6143094b3a5f99dd9c5232f0a9037090c4c1be728",
+      "bytes": 1363,
+      "source_sha256": "121d9e67dbe416a3fde379f6143094b3a5f99dd9c5232f0a9037090c4c1be728",
+      "source_bytes": 1363
+    },
+    {
+      "path": "src/ui/ChoicePicker.tsx",
+      "sha256": "6d6bf4c6c068c6dd7f786a2466c5512d3b6f742a7dfc01baa7b90c46fead1d6e",
+      "bytes": 5511,
+      "source_sha256": "6d6bf4c6c068c6dd7f786a2466c5512d3b6f742a7dfc01baa7b90c46fead1d6e",
+      "source_bytes": 5511
+    },
+    {
+      "path": "src/ui/DistributionCard.tsx",
+      "sha256": "08d2c0f405df2f2db27d90a097a8e1b82d5b9cb9b0742e137f5cc000f2145afe",
+      "bytes": 4436,
+      "source_sha256": "08d2c0f405df2f2db27d90a097a8e1b82d5b9cb9b0742e137f5cc000f2145afe",
+      "source_bytes": 4436
+    },
+    {
+      "path": "src/ui/InfoTip.tsx",
+      "sha256": "4d1953c3ebb8b4629e61a97fe0fb7e74c7d8235a149813ecf653cb7ddc6661f6",
+      "bytes": 529,
+      "source_sha256": "4d1953c3ebb8b4629e61a97fe0fb7e74c7d8235a149813ecf653cb7ddc6661f6",
+      "source_bytes": 529
+    },
+    {
+      "path": "src/ui/PageHeader.tsx",
+      "sha256": "ee7d8e2217e53e9874ee15c47dbb1ff2f85593b17432e48769a1640e991b11d8",
+      "bytes": 540,
+      "source_sha256": "ee7d8e2217e53e9874ee15c47dbb1ff2f85593b17432e48769a1640e991b11d8",
+      "source_bytes": 540
+    },
+    {
+      "path": "src/ui/PeriodPicker.tsx",
+      "sha256": "0536d2ce82ee95ade40e67e720365b2f0abf9995d225bc16366f9f73d928ce80",
+      "bytes": 3449,
+      "source_sha256": "0536d2ce82ee95ade40e67e720365b2f0abf9995d225bc16366f9f73d928ce80",
+      "source_bytes": 3449
+    },
+    {
+      "path": "src/ui/RecordActions.tsx",
+      "sha256": "58e0e30e0c9960679621b7399a766fd9c1f0044a8bfb52be804c6a4a002506d4",
+      "bytes": 4822,
+      "source_sha256": "58e0e30e0c9960679621b7399a766fd9c1f0044a8bfb52be804c6a4a002506d4",
+      "source_bytes": 4822
+    },
+    {
+      "path": "src/ui/Screen.tsx",
+      "sha256": "356abcf8179ca424054b6696064eb32f1025db3b0f1be24475e8bc5d6cc8e497",
+      "bytes": 2464,
+      "source_sha256": "356abcf8179ca424054b6696064eb32f1025db3b0f1be24475e8bc5d6cc8e497",
+      "source_bytes": 2464
+    },
+    {
+      "path": "src/ui/Sheet.tsx",
+      "sha256": "dd0855a43dc3f5e9f52d94e2e3eece93e058aa2dba0a4f1a81a058441ee03827",
+      "bytes": 1855,
+      "source_sha256": "dd0855a43dc3f5e9f52d94e2e3eece93e058aa2dba0a4f1a81a058441ee03827",
+      "source_bytes": 1855
+    },
+    {
+      "path": "src/ui/base.css",
+      "sha256": "e12bd1dd65dc72e2532d0649ec451c3432499ae37cb5322a07705c0f8854fbaf",
+      "bytes": 20819,
+      "source_sha256": "e12bd1dd65dc72e2532d0649ec451c3432499ae37cb5322a07705c0f8854fbaf",
+      "source_bytes": 20819
+    },
+    {
+      "path": "src/ui/closeGuard.tsx",
+      "sha256": "1813177f9ec63b0fe538d9e4cb046b9c12ebb68d70f8e04e7fa70fad5c41b8f6",
+      "bytes": 2836,
+      "source_sha256": "1813177f9ec63b0fe538d9e4cb046b9c12ebb68d70f8e04e7fa70fad5c41b8f6",
+      "source_bytes": 2836
+    },
+    {
+      "path": "src/ui/dialog.ts",
+      "sha256": "bed8779cdc4334630c281d5c5ed29a78bc7ea64f623c594762c536b58bf45743",
+      "bytes": 2794,
+      "source_sha256": "bed8779cdc4334630c281d5c5ed29a78bc7ea64f623c594762c536b58bf45743",
+      "source_bytes": 2794
+    },
+    {
+      "path": "src/ui/draftState.tsx",
+      "sha256": "f871dda943bc8e0bda1fc4e96135f9a0f7d44a7b700a4c3c0ef6fd3af39fb11b",
+      "bytes": 3445,
+      "source_sha256": "f871dda943bc8e0bda1fc4e96135f9a0f7d44a7b700a4c3c0ef6fd3af39fb11b",
+      "source_bytes": 3445
+    },
+    {
+      "path": "src/ui/feedback.tsx",
+      "sha256": "ac108e25ca1e81a26e66cae0dfdf2b590a7f14b406d136a8a3bd987875fa36ef",
+      "bytes": 729,
+      "source_sha256": "ac108e25ca1e81a26e66cae0dfdf2b590a7f14b406d136a8a3bd987875fa36ef",
+      "source_bytes": 729
+    },
+    {
+      "path": "src/ui/recordActions.css",
+      "sha256": "aacaaa678d9786aab33c66e577b496900ee69224eac640633edd18ee8f52ee0b",
+      "bytes": 947,
+      "source_sha256": "aacaaa678d9786aab33c66e577b496900ee69224eac640633edd18ee8f52ee0b",
+      "source_bytes": 947
+    },
+    {
+      "path": "src/ui/statistics.css",
+      "sha256": "a1a92924e49fc114a4fcf80e82160e2ccef12a116de2202d73f4eed82b51087a",
+      "bytes": 3258,
+      "source_sha256": "a1a92924e49fc114a4fcf80e82160e2ccef12a116de2202d73f4eed82b51087a",
+      "source_bytes": 3258
+    },
+    {
+      "path": "src/ui/tokens.css",
+      "sha256": "b88d997c97cca1eac7427190b0b0743d1265e984cf386e064649df3420dde4b5",
+      "bytes": 2716,
+      "source_sha256": "b88d997c97cca1eac7427190b0b0743d1265e984cf386e064649df3420dde4b5",
+      "source_bytes": 2716
+    },
+    {
+      "path": "src/vite-env.d.ts",
+      "sha256": "94361bb1ac0d222f15ba5aee8d71643851c506c171611b9edb7d56136f6f8dfb",
+      "bytes": 96,
+      "source_sha256": "94361bb1ac0d222f15ba5aee8d71643851c506c171611b9edb7d56136f6f8dfb",
+      "source_bytes": 96
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "133f0e6d9359bdb58c8105d1b05b679fc24c34385a8440559a3f72233bf6f6e0",
+      "bytes": 367,
+      "source_sha256": "133f0e6d9359bdb58c8105d1b05b679fc24c34385a8440559a3f72233bf6f6e0",
+      "source_bytes": 367
+    },
+    {
+      "path": "vite.config.ts",
+      "sha256": "c21eba869c07dd8641c24f90fa82be6c45aea630277864e4583d7bf3914e6d6c",
+      "bytes": 2169,
+      "source_sha256": "c21eba869c07dd8641c24f90fa82be6c45aea630277864e4583d7bf3914e6d6c",
+      "source_bytes": 2169
+    }
+  ],
+  "hash_note": "sha256/bytes describe Git blob content; source_sha256/source_bytes preserve imported file bytes before Git line-ending normalization."
+}

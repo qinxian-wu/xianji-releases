@@ -1,0 +1,118 @@
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import type { ReactNode } from 'react';
+import { localDay } from '../domain/domain';
+import type { Database, RecordKind, RecordValue } from '../domain/domain';
+import type { ModuleId } from '../domain/modules';
+import type { LedgerPeriod } from '../domain/ledger';
+import { useApp } from './AppContext';
+
+export type Tab = 'today' | ModuleId;
+export const tabLabels: Record<Tab, string> = {
+  today: '今天',
+  tasks: '任务',
+  calendar: '日程',
+  ledger: '记账',
+  tutoring: '辅导',
+  fitness: '健身',
+  focus: '专注',
+};
+
+export type Overlay =
+  | { type: 'record'; kind: RecordKind; record?: RecordValue }
+  | { type: 'quick' | 'settings' | 'assistant' | 'issues' | 'more' }
+  | { type: 'import'; data: Database }
+  | null;
+
+export type TasksView = {
+  filter: 'todo' | 'done' | 'all';
+  search: string;
+  category: string;
+  todayOnly: boolean;
+};
+export type CalendarView = { day: string; category: string };
+export type LedgerView = {
+  day: string;
+  period: LedgerPeriod;
+  category: string;
+  kind: 'all' | 'income' | 'expense';
+};
+
+type Navigation = {
+  tab: Tab;
+  setTab: (tab: Tab) => void;
+  overlay: Overlay;
+  open: (overlay: Exclude<Overlay, null>) => void;
+  close: () => void;
+  tasks: TasksView;
+  setTasks: (patch: Partial<TasksView>) => void;
+  calendar: CalendarView;
+  setCalendar: (patch: Partial<CalendarView>) => void;
+  ledger: LedgerView;
+  setLedger: (patch: Partial<LedgerView>) => void;
+};
+
+const NavigationContext = createContext<Navigation | null>(null);
+export function useNavigation() {
+  const value = useContext(NavigationContext);
+  if (!value) throw Error('NavigationProvider missing');
+  return value;
+}
+
+export function NavigationProvider({ children }: { children: ReactNode }) {
+  const { modules, demo } = useApp();
+  const [tab, setTabState] = useState<Tab>('today');
+  const [overlay, setOverlay] = useState<Overlay>(null);
+  const [tasks, setTasksState] = useState<TasksView>({
+    filter: 'todo',
+    search: '',
+    category: '',
+    todayOnly: false,
+  });
+  const [calendar, setCalendarState] = useState<CalendarView>({ day: localDay(), category: '' });
+  const [ledger, setLedgerState] = useState<LedgerView>({
+    day: localDay(),
+    period: 'month',
+    kind: 'all',
+    category: '',
+  });
+
+  // A disabled module never stays on screen; its records are kept.
+  useEffect(() => {
+    if (tab !== 'today' && !modules[tab]) setTabState('today');
+  }, [modules, tab]);
+  // Entering or leaving the demo always starts from Today.
+  useEffect(() => setTabState('today'), [demo]);
+
+  const setTab = useCallback((next: Tab) => setTabState(next), []);
+  const open = useCallback((next: Exclude<Overlay, null>) => setOverlay(next), []);
+  const close = useCallback(() => setOverlay(null), []);
+  const setTasks = useCallback(
+    (patch: Partial<TasksView>) => setTasksState(old => ({ ...old, ...patch })),
+    [],
+  );
+  const setCalendar = useCallback(
+    (patch: Partial<CalendarView>) => setCalendarState(old => ({ ...old, ...patch })),
+    [],
+  );
+  const setLedger = useCallback(
+    (patch: Partial<LedgerView>) => setLedgerState(old => ({ ...old, ...patch })),
+    [],
+  );
+  const value = useMemo(
+    () => ({
+      tab,
+      setTab,
+      overlay,
+      open,
+      close,
+      tasks,
+      setTasks,
+      calendar,
+      setCalendar,
+      ledger,
+      setLedger,
+    }),
+    [tab, setTab, overlay, open, close, tasks, setTasks, calendar, setCalendar, ledger, setLedger],
+  );
+  return <NavigationContext.Provider value={value}>{children}</NavigationContext.Provider>;
+}

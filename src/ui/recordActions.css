@@ -1,0 +1,48 @@
+/* Visible ··· beside every record; long press is only a shortcut. */
+.record-actions-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  min-width: 0;
+}
+.record-actions-content {
+  flex: 1;
+  min-width: 0;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.record-more {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 44px;
+  margin-right: -8px;
+  border-radius: var(--r-md);
+  color: var(--text-3);
+  opacity: 0.8;
+}
+.record-more:active:not(:disabled) {
+  background: var(--surface-2);
+}
+.record-action-menu {
+  display: grid;
+  gap: 6px;
+  padding-bottom: 8px;
+}
+.record-action-menu > p {
+  color: var(--text);
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.record-action-menu > p.field-hint {
+  color: var(--text-3);
+}
+.record-action-menu .setting-action {
+  gap: 12px;
+}
+.record-action-menu .setting-action + .setting-action {
+  margin-top: 0;
+}

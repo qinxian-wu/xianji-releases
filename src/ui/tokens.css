@@ -1,0 +1,100 @@
+/*
+ * Design tokens. Components use only these variables; dark mode swaps values here
+ * instead of overriding individual selectors. Native window colours (#ffffff / #141519,
+ * see AppearancePlugin.java and styles.xml) match --bg so system bars never show a seam.
+ */
+:root {
+  color-scheme: light;
+  --font: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei',
+    'Segoe UI', Roboto, sans-serif;
+  --font-number: ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Noto Sans SC', sans-serif;
+
+  --bg: #ffffff;
+  --bg-grouped: #f5f5f7;
+  --surface: #ffffff;
+  --surface-2: #f4f4f6;
+  --surface-3: #eaeaee;
+  --text: #16171b;
+  --text-2: #5c5f69;
+  --text-3: #8d9099;
+  --line: #ececf0;
+  --line-strong: #dcdde2;
+  --ink: #16171b;
+  --on-ink: #ffffff;
+  /* Highlight surfaces such as the Today 「此刻」 card: dark in both themes, never a light slab. */
+  --emphasis: #16171b;
+  --on-emphasis: #ffffff;
+  --accent: #fe2c55;
+  --accent-soft: rgba(254, 44, 85, 0.09);
+  --accent-text: #e3123d;
+  --success: #198754;
+  --success-soft: rgba(25, 135, 84, 0.1);
+  --warning: #9a5b00;
+  --warning-soft: #fff5e0;
+  --scrim: rgba(10, 12, 18, 0.42);
+  --shadow-1: 0 1px 2px rgba(16, 18, 24, 0.05);
+  --shadow-2: 0 12px 40px rgba(16, 18, 24, 0.12);
+  --focus-ring: 0 0 0 3px rgba(254, 44, 85, 0.28);
+
+  --fs-caption: 12px;
+  --fs-footnote: 13px;
+  --fs-body: 15px;
+  --fs-callout: 16px;
+  --fs-headline: 17px;
+  --fs-title3: 20px;
+  --fs-title2: 24px;
+  --fs-title1: 28px;
+  --fs-display: 34px;
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 22px;
+  --r-pill: 999px;
+
+  --gutter: 20px;
+  --tap: 44px;
+  --topbar-h: 56px;
+  --nav-h: 62px;
+  --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --red: var(--accent);
+  --muted: var(--text-3);
+}
+
+@media (max-width: 360px) {
+  :root {
+    --gutter: 16px;
+  }
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #141519;
+  --bg-grouped: #0f1013;
+  --surface: #1b1c21;
+  --surface-2: #222429;
+  --surface-3: #2c2e35;
+  --text: #ecedf1;
+  --text-2: #b4b7c1;
+  --text-3: #878a95;
+  --line: #26282e;
+  --line-strong: #353840;
+  --ink: #ecedf1;
+  --on-ink: #16171b;
+  --emphasis: #2c2e35;
+  --on-emphasis: #ecedf1;
+  --accent: #ff4d6d;
+  --accent-soft: rgba(255, 77, 109, 0.14);
+  --accent-text: #ff6a85;
+  --success: #46c08a;
+  --success-soft: rgba(70, 192, 138, 0.14);
+  --warning: #f0b45a;
+  --warning-soft: rgba(240, 180, 90, 0.12);
+  --scrim: rgba(0, 0, 0, 0.6);
+  --shadow-1: none;
+  --shadow-2: 0 12px 40px rgba(0, 0, 0, 0.5);
+  --focus-ring: 0 0 0 3px rgba(255, 77, 109, 0.35);
+}

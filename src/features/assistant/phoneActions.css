@@ -1,0 +1,40 @@
+.phone-action-card {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  text-align: left;
+}
+.phone-action-card header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-footnote);
+}
+.phone-action-card header small {
+  margin-left: auto;
+  color: var(--text-3);
+  font-size: var(--fs-caption);
+}
+.phone-action-detail {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: var(--fs-footnote);
+  line-height: 1.6;
+}
+.phone-action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.phone-action-buttons .text-button {
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+}
+.phone-action-card .warning {
+  display: block;
+}

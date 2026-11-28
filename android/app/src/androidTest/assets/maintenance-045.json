@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "tutoringSourceNameUpdated": true,
+  "categoryCatalog": {},
+  "tasks": [
+    {"id":"task-a","title":"合成待办","status":"todo","createdAt":"@DAY@T01:00:00Z","updatedAt":"@DAY@T01:00:00Z"},
+    {"id":"task-b","title":"合成完成","status":"done","createdAt":"@DAY@T01:00:00Z","updatedAt":"@DAY@T01:00:00Z"}
+  ],
+  "events": [{"id":"event-a","title":"跨日合成安排","category":"学习","start":"@PREV@T23:00","end":"@DAY@T01:30","createdAt":"@DAY@T01:00:00Z","updatedAt":"@DAY@T01:00:00Z"}],
+  "transactions": [
+    {"id":"expense-a","title":"合成午餐","kind":"expense","category":"餐饮","amountCents":2000,"date":"@DAY@","createdAt":"@DAY@T01:00:00Z","updatedAt":"@DAY@T01:00:00Z"},
+    {"id":"expense-b","title":"合成交通","kind":"expense","category":"交通","amountCents":1000,"date":"@DAY@","createdAt":"@DAY@T01:00:00Z","updatedAt":"@DAY@T01:00:00Z"},
+    {"id":"income-a","title":"合成部分到账","kind":"income","category":"辅导收入","amountCents":5000,"date":"@DAY@","createdAt":"@DAY@T01:00:00Z","updatedAt":"@DAY@T01:00:00Z"},
+    {"id":"income-b","title":"合成工资","kind":"income","category":"工资","amountCents":100000,"date":"@DAY@","createdAt":"@DAY@T01:00:00Z","updatedAt":"@DAY@T01:00:00Z"}
+  ],
+  "tutoring": {
+    "version":1,"sources":["校友转介","研学长","保研人","自接单"],
+    "projects":[{"id":"project-a","title":"合成保研档案","student":"测试同学","organization":"校友转介","category":"保研辅导","billingMode":"hourly","hourlyRateCents":20000,"createdAt":"@DAY@T01:00:00Z","updatedAt":"@DAY@T01:00:00Z"}],
+    "sessions":[{"id":"session-a","projectId":"project-a","title":"历史课时合成样本","kind":"lesson","start":null,"end":null,"due":"@DAY@","status":"done","actualMinutes":90,"expectedCents":10000,"hourlyRateCents":20000,"createdAt":"@DAY@T01:00:00Z","updatedAt":"@DAY@T01:00:00Z"}],
+    "payments":[{"id":"payment-a","sessionId":"session-a","transactionId":"income-a","amountCents":5000,"date":"@DAY@","createdAt":"@DAY@T01:00:00Z","updatedAt":"@DAY@T01:00:00Z"}]
+  }
+}
