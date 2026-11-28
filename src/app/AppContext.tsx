@@ -14,6 +14,7 @@ import { emptyDatabase, localDay } from '../domain/domain';
 import type { Database } from '../domain/domain';
 import { defaultModules, enabledModules, loadModules, persistModules } from '../domain/modules';
 import type { ModuleId, Modules } from '../domain/modules';
+import { loadNavPins, persistNavPins } from './navItems';
 import { mergeStagedDatabase, reverseOperation } from '../domain/operations';
 import {
   loadAiConfig,
@@ -43,6 +44,8 @@ export type AppData = {
   demo: boolean;
   modules: Modules;
   activeModules: ModuleId[];
+  navPins: ModuleId[];
+  changeNavPins: (next: ModuleId[]) => Promise<void>;
   loaded: boolean;
   fatal: string;
   today: string;
@@ -88,6 +91,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [demoDb, setDemoDb] = useState<Database | null>(null);
   const db = demoDb ?? realDb;
   const [modules, setModules] = useState<Modules>(defaultModules);
+  const [navPins, setNavPins] = useState<ModuleId[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [fatal, setFatal] = useState('');
   const [today, setToday] = useState(localDay);
@@ -117,8 +121,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let active = true;
-    Promise.all([loadDatabase(), loadAiConfig(), loadModules()])
-      .then(async ([data, savedConfig, savedModules]) => {
+    Promise.all([
+      loadDatabase(),
+      loadAiConfig(),
+      loadModules(),
+      loadNavPins().catch(() => [] as ModuleId[]),
+    ])
+      .then(async ([data, savedConfig, savedModules, savedPins]) => {
         const storedKey = await loadRememberedKey(savedConfig.provider).catch(() => {
           if (active) setNotice('已保存的 Key 无法解密，请重新填写');
           return '';
@@ -134,6 +143,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         }
         if (!active) return;
         setModules(savedModules);
+        setNavPins(savedPins);
         setRealDb(data);
         setAiConfig(savedConfig);
         setApiKey(storedKey);
@@ -277,6 +287,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
     },
     [emit, mutate, commit],
   );
+  const changeNavPins = useCallback(
+    async (next: ModuleId[]) => {
+      await mutate(async () => {
+        const saved = await persistNavPins(next);
+        setNavPins(saved);
+      });
+    },
+    [mutate],
+  );
   const saveAssistantSettings = useCallback(
     async (config: AiConfig, key: string, remember: boolean) => {
       await mutate(async () => {
@@ -309,6 +328,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       demo: demoDb !== null,
       modules,
       activeModules: enabledModules(modules),
+      navPins,
       loaded,
       fatal,
       today,
@@ -326,6 +346,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       commitAssistant,
       undoOperation,
       changeModules,
+      changeNavPins,
       saveAssistantSettings,
       saveRates,
       startDemo: () => {
@@ -348,6 +369,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       realDb,
       demoDb,
       modules,
+      navPins,
       loaded,
       fatal,
       today,
@@ -362,6 +384,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       commitAssistant,
       undoOperation,
       changeModules,
+      changeNavPins,
       saveAssistantSettings,
       saveRates,
       subscribe,

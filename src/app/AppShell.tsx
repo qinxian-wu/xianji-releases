@@ -181,7 +181,7 @@ export function AppShell() {
       </main>
     );
 
-  const layout = navLayout(activeModules);
+  const layout = navLayout(activeModules, app.navPins);
   const inOverflow = layout.overflow.includes(tab);
   const showFocusBar =
     modules.focus &&

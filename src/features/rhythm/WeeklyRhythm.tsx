@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigation } from '../../app/NavigationContext';
 import { newId, offsetDay } from '../../domain/domain';
 import { applyDayTemplate, dayPlan, updateRhythm, weekStart } from '../../domain/rhythm';
 import { categoryLabels, kindLabels } from '../../domain/rhythmTemplates';
@@ -7,10 +8,19 @@ import { rhythmBlockSchema } from '../../domain/rhythmSchema';
 import { Sheet } from '../../ui/Sheet';
 import { DraftForm } from '../../ui/draftState';
 import { ChoicePicker } from '../../ui/ChoicePicker';
+import { useOptionalFocus } from '../focus/FocusController';
 import { Card, Confirm, ErrorNotice, useRhythmActions } from './shared';
+
+const blockMinutes = (block: RhythmBlock) => {
+  const [sh, sm] = block.start.split(':').map(Number);
+  const [eh, em] = block.end.split(':').map(Number);
+  return Math.max(5, Math.min(180, eh * 60 + em - (sh * 60 + sm)));
+};
 
 export function WeeklyRhythm() {
   const c = useRhythmActions(),
+    nav = useNavigation(),
+    focus = useOptionalFocus(),
     [date, setDate] = useState(c.app.today),
     [week, setWeek] = useState(weekStart(c.app.today));
   const [template, setTemplate] = useState<RhythmKind | null>(null),
@@ -127,6 +137,41 @@ export function WeeklyRhythm() {
                 {categoryLabels[block.category]} · {block.done ? '已完成' : '轻点完成'}
               </em>
               <div className="rhythm-block-actions">
+                {!block.done && (block.category === 'anchor' || /冥想/.test(block.title)) && (
+                  <button
+                    onClick={() => {
+                      const matched = /\b(5|10|15)\s*(?:分钟|min)/i.exec(block.title);
+                      const mins = matched ? (Number(matched[1]) as 5 | 10 | 15) : null;
+                      if (mins && c.r.meditation.session?.status !== 'active') {
+                        void c.act(() =>
+                          c.change(r => {
+                            r.meditation.minutes = mins;
+                          }, '按节律块同步冥想时长'),
+                        );
+                      }
+                      nav.setRhythmSection('restore');
+                    }}
+                  >
+                    去冥想
+                  </button>
+                )}
+                {!block.done && block.category === 'work' && /授课/.test(block.title) && (
+                  <button onClick={() => nav.setRhythmSection('overview')}>记课时</button>
+                )}
+                {!block.done && block.category === 'work' && c.app.modules.focus && focus && (
+                  <button
+                    onClick={() => {
+                      focus.openPrefilledEditor({
+                        title: block.title,
+                        durationMinutes: blockMinutes(block),
+                        note: block.hint,
+                      });
+                      nav.setTab('focus');
+                    }}
+                  >
+                    去专注
+                  </button>
+                )}
                 <button onClick={() => setEditing(block)} aria-label={`编辑 ${block.title}`}>
                   编辑
                 </button>

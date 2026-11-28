@@ -1,10 +1,11 @@
 import type { Database } from '../../domain/domain';
 import type { Modules } from '../../domain/modules';
+import { categoryLabels } from '../../domain/rhythmTemplates';
 
 /** The single thing Today puts first: what is happening now, what starts soon, or what slipped. */
 export type NowItem =
   | {
-      kind: 'event' | 'lesson';
+      kind: 'event' | 'lesson' | 'rhythm';
       phase: 'ongoing' | 'soon';
       id: string;
       title: string;
@@ -29,9 +30,9 @@ const minutesBetween = (from: string, to: string) =>
 export function nowItem(db: Database, modules: Modules, now: string): NowItem | null {
   const today = now.slice(0, 10);
   const horizon = new Date(new Date(now).getTime() + NOW_HORIZON_MINUTES * 60000);
-  const candidates: Extract<NowItem, { kind: 'event' | 'lesson' }>[] = [];
+  const candidates: Extract<NowItem, { kind: 'event' | 'lesson' | 'rhythm' }>[] = [];
   const consider = (
-    kind: 'event' | 'lesson',
+    kind: 'event' | 'lesson' | 'rhythm',
     id: string,
     title: string,
     start: string,
@@ -77,13 +78,31 @@ export function nowItem(db: Database, modules: Modules, now: string): NowItem | 
           project ? `辅导 · ${project.student}` : '辅导',
         );
       }
+  if (modules.rhythm && db.rhythm) {
+    const plan = db.rhythm.days.find(d => d.date === today);
+    if (plan) {
+      for (const block of plan.blocks) {
+        if (!block.done) {
+          consider(
+            'rhythm',
+            block.id,
+            block.title,
+            `${today}T${block.start}`,
+            `${today}T${block.end}`,
+            categoryLabels[block.category],
+          );
+        }
+      }
+    }
+  }
+  const rank = (kind: NowItem['kind']) => (kind === 'rhythm' ? 1 : 0);
   const ongoing = candidates
     .filter(item => item.phase === 'ongoing')
-    .sort((a, b) => a.end.localeCompare(b.end));
+    .sort((a, b) => rank(a.kind) - rank(b.kind) || a.end.localeCompare(b.end));
   if (ongoing.length) return ongoing[0];
   const soon = candidates
     .filter(item => item.phase === 'soon')
-    .sort((a, b) => a.start.localeCompare(b.start));
+    .sort((a, b) => rank(a.kind) - rank(b.kind) || a.start.localeCompare(b.start));
   if (soon.length) return soon[0];
   if (modules.tasks) {
     const overdue = db.tasks

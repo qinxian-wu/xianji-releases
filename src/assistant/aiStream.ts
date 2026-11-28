@@ -2,6 +2,8 @@ import { Capacitor, registerPlugin } from '@capacitor/core';
 import type { PluginListenerHandle } from '@capacitor/core';
 import { aiConfigSchema, providers, providerBody } from './providers';
 import type { AiConfig } from './providers';
+import { chargeCall, readUsage } from './billing';
+import type { CallCharge, RateOverrides, TokenUsage } from './billing';
 import { newId } from '../domain/domain';
 
 const native = registerPlugin<{
@@ -18,6 +20,7 @@ export class ChatStreamParser {
   private buffer = '';
   text = '';
   finished = false;
+  usage: TokenUsage | null = null;
   private reason = '';
   constructor(private onText: (text: string) => void) {}
   push(chunk: string) {
@@ -36,6 +39,8 @@ export class ChatStreamParser {
       if (!data) continue;
       const value = JSON.parse(data);
       if (value.error) throw Error('模型服务返回错误，请检查额度或稍后重试');
+      const parsedUsage = readUsage(value);
+      if (parsedUsage) this.usage = parsedUsage;
       const choice = value.choices?.[0];
       if (choice?.delta?.tool_calls?.length) throw Error('日记对话不允许执行工具操作');
       if (choice?.finish_reason) this.reason = choice.finish_reason;
@@ -63,72 +68,93 @@ export async function streamChat(
   messages: { role: string; content: string }[],
   signal: AbortSignal,
   onText: (text: string) => void,
+  options?: { rates?: RateOverrides; onCharge?: (charge: CallCharge) => void },
 ) {
   const validated = aiConfigSchema.parse(config),
     service = providers[validated.provider];
   if (!key.trim()) throw Error(`请先在现有助手设置中填写${service.name} API Key`);
   if (signal.aborted) throw Error('本次请求已停止');
-  const body = JSON.stringify(
-    providerBody(validated, { messages, stream: true, max_tokens: 4000 }),
-  );
+  const streamPayload: Record<string, unknown> = { messages, stream: true, max_tokens: 4000 };
+  if (['deepseek', 'qwen', 'kimi'].includes(validated.provider)) {
+    streamPayload.stream_options = { include_usage: true };
+  }
+  const body = JSON.stringify(providerBody(validated, streamPayload));
   const parser = new ChatStreamParser(onText);
-  if (Capacitor.getPlatform() === 'android') {
-    const id = newId();
-    let failure: unknown;
-    const listener = await native.addListener('chunk', e => {
-      if (e.id !== id || signal.aborted || failure) return;
-      try {
-        parser.push(`${e.line}\n`);
-      } catch (error) {
-        failure = error;
-        void native.cancel({ id });
-      }
-    });
-    const cancel = () => {
-      void native.cancel({ id });
-    };
-    signal.addEventListener('abort', cancel, { once: true });
-    try {
-      if (signal.aborted) throw Error('本次请求已停止');
-      await native.start({ id, url: service.endpoint, key: key.trim(), body });
-      if (failure) throw failure;
-    } finally {
-      signal.removeEventListener('abort', cancel);
-      await listener.remove();
-    }
-  } else {
-    const controller = new AbortController();
-    const cancel = () => controller.abort();
-    signal.addEventListener('abort', cancel, { once: true });
-    const timer = setTimeout(cancel, 120000);
-    try {
-      if (signal.aborted) throw Error('本次请求已停止');
-      const response = await fetch(import.meta.env.DEV ? service.devEndpoint : service.endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key.trim()}` },
-        body,
-        signal: controller.signal,
-      });
-      if (!response.ok)
-        throw Error(`模型服务请求失败（${response.status}），请检查 Key、额度或稍后重试`);
-      if (!response.body) throw Error('当前环境不支持流式响应');
-      const reader = response.body.getReader(),
-        decoder = new TextDecoder();
-      try {
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          parser.push(decoder.decode(value, { stream: true }));
+  const start = Date.now();
+  let requested = false;
+  try {
+    if (Capacitor.getPlatform() === 'android') {
+      const id = newId();
+      let failure: unknown;
+      const listener = await native.addListener('chunk', e => {
+        if (e.id !== id || signal.aborted || failure) return;
+        try {
+          parser.push(`${e.line}\n`);
+        } catch (error) {
+          failure = error;
+          void native.cancel({ id });
         }
-        parser.push(decoder.decode());
+      });
+      const cancel = () => {
+        void native.cancel({ id });
+      };
+      signal.addEventListener('abort', cancel, { once: true });
+      try {
+        if (signal.aborted) throw Error('本次请求已停止');
+        requested = true;
+        await native.start({ id, url: service.endpoint, key: key.trim(), body });
+        if (failure) throw failure;
       } finally {
-        await reader.cancel().catch(() => {});
+        signal.removeEventListener('abort', cancel);
+        await listener.remove();
       }
-    } finally {
-      clearTimeout(timer);
-      signal.removeEventListener('abort', cancel);
+    } else {
+      const controller = new AbortController();
+      const cancel = () => controller.abort();
+      signal.addEventListener('abort', cancel, { once: true });
+      const timer = setTimeout(cancel, 120000);
+      try {
+        if (signal.aborted) throw Error('本次请求已停止');
+        requested = true;
+        const response = await fetch(import.meta.env.DEV ? service.devEndpoint : service.endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key.trim()}` },
+          body,
+          signal: controller.signal,
+        });
+        if (!response.ok)
+          throw Error(`模型服务请求失败（${response.status}），请检查 Key、额度或稍后重试`);
+        if (!response.body) throw Error('当前环境不支持流式响应');
+        const reader = response.body.getReader(),
+          decoder = new TextDecoder();
+        try {
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            parser.push(decoder.decode(value, { stream: true }));
+          }
+          parser.push(decoder.decode());
+        } finally {
+          await reader.cancel().catch(() => {});
+        }
+      } finally {
+        clearTimeout(timer);
+        signal.removeEventListener('abort', cancel);
+      }
+    }
+    if (signal.aborted) throw Error('本次请求已停止');
+    return parser.finish();
+  } finally {
+    if (requested && options?.onCharge) {
+      options.onCharge(
+        chargeCall(
+          parser.usage ? { usage: parser.usage } : null,
+          validated,
+          options.rates ?? {},
+          start,
+          Date.now(),
+        ),
+      );
     }
   }
-  if (signal.aborted) throw Error('本次请求已停止');
-  return parser.finish();
 }

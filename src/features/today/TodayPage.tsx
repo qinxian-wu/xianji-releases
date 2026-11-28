@@ -7,6 +7,7 @@ import {
   Coffee,
   Dumbbell,
   Leaf,
+  Lightbulb,
   ListTodo,
   NotebookPen,
   Plus,
@@ -189,7 +190,10 @@ export function TodayPage() {
               nav.setTasks({ todayOnly: false, filter: 'todo', category: '', search: '' });
               nav.setTab('tasks');
             } else if (now.kind === 'lesson') nav.setTab('tutoring');
-            else {
+            else if (now.kind === 'rhythm') {
+              nav.setRhythmSection('week');
+              nav.setTab('rhythm');
+            } else {
               nav.setCalendar({ day: now.start.slice(0, 10) });
               nav.setTab('calendar');
             }
@@ -211,7 +215,12 @@ export function TodayPage() {
             </button>
           )}
           {modules.diary && (
-            <button onClick={() => nav.setTab('diary')}>
+            <button
+              onClick={() => {
+                nav.setDiarySection('diary');
+                nav.setTab('diary');
+              }}
+            >
               <span className="rhythm-entry-icon" aria-hidden="true">
                 <NotebookPen size={16} />
               </span>
@@ -223,6 +232,26 @@ export function TodayPage() {
             </button>
           )}
         </div>
+      )}
+      {modules.diary && (
+        <button
+          type="button"
+          className="idea-quick-entry"
+          onClick={() => {
+            nav.setDiarySection('ideas');
+            nav.setDiaryQuickLaunch('idea');
+            nav.setTab('diary');
+          }}
+        >
+          <span className="idea-quick-icon" aria-hidden="true">
+            <Lightbulb size={16} />
+          </span>
+          <span>
+            <strong>突然冒出个 Idea？</strong>
+            <small>和 AI 聊聊并单独存进灵感盒，不混进日记</small>
+          </span>
+          <ChevronRight size={15} className="rhythm-entry-chevron" aria-hidden="true" />
+        </button>
       )}
       {activeModules.length > 0 ? (
         <div className="today-tiles stats-strip module-stats" data-count={tileCount}>

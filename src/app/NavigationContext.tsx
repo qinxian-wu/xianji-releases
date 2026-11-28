@@ -38,10 +38,18 @@ export type LedgerView = {
   category: string;
   kind: 'all' | 'income' | 'expense';
 };
+export type RhythmSection = 'overview' | 'week' | 'restore';
+export type DiarySection = 'diary' | 'ideas';
 
 type Navigation = {
   tab: Tab;
   setTab: (tab: Tab) => void;
+  rhythmSection: RhythmSection;
+  setRhythmSection: (section: RhythmSection) => void;
+  diarySection: DiarySection;
+  setDiarySection: (section: DiarySection) => void;
+  diaryQuickLaunch: 'idea' | null;
+  setDiaryQuickLaunch: (launch: 'idea' | null) => void;
   overlay: Overlay;
   open: (overlay: Exclude<Overlay, null>) => void;
   close: () => void;
@@ -63,6 +71,9 @@ export function useNavigation() {
 export function NavigationProvider({ children }: { children: ReactNode }) {
   const { modules, demo } = useApp();
   const [tab, setTabState] = useState<Tab>('today');
+  const [rhythmSection, setRhythmSectionState] = useState<RhythmSection>('overview');
+  const [diarySection, setDiarySectionState] = useState<DiarySection>('diary');
+  const [diaryQuickLaunch, setDiaryQuickLaunchState] = useState<'idea' | null>(null);
   const [overlay, setOverlay] = useState<Overlay>(null);
   const [tasks, setTasksState] = useState<TasksView>({
     filter: 'todo',
@@ -86,6 +97,12 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
   useEffect(() => setTabState('today'), [demo]);
 
   const setTab = useCallback((next: Tab) => setTabState(next), []);
+  const setRhythmSection = useCallback((next: RhythmSection) => setRhythmSectionState(next), []);
+  const setDiarySection = useCallback((next: DiarySection) => setDiarySectionState(next), []);
+  const setDiaryQuickLaunch = useCallback(
+    (next: 'idea' | null) => setDiaryQuickLaunchState(next),
+    [],
+  );
   const open = useCallback((next: Exclude<Overlay, null>) => setOverlay(next), []);
   const close = useCallback(() => setOverlay(null), []);
   const setTasks = useCallback(
@@ -104,6 +121,12 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     () => ({
       tab,
       setTab,
+      rhythmSection,
+      setRhythmSection,
+      diarySection,
+      setDiarySection,
+      diaryQuickLaunch,
+      setDiaryQuickLaunch,
       overlay,
       open,
       close,
@@ -114,7 +137,25 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
       ledger,
       setLedger,
     }),
-    [tab, setTab, overlay, open, close, tasks, setTasks, calendar, setCalendar, ledger, setLedger],
+    [
+      tab,
+      setTab,
+      rhythmSection,
+      setRhythmSection,
+      diarySection,
+      setDiarySection,
+      diaryQuickLaunch,
+      setDiaryQuickLaunch,
+      overlay,
+      open,
+      close,
+      tasks,
+      setTasks,
+      calendar,
+      setCalendar,
+      ledger,
+      setLedger,
+    ],
   );
   return <NavigationContext.Provider value={value}>{children}</NavigationContext.Provider>;
 }
