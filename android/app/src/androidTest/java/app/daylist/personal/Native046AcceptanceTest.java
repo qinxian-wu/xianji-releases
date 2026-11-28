@@ -17,8 +17,20 @@ public class Native046AcceptanceTest extends AssistantFlowTest {
     private void dump(AccessibilityNodeInfo node,StringBuilder tree){if(node==null)return;tree.append(node.getPackageName()).append(" | ").append(node.getClassName()).append(" | ").append(node.getText()).append(" | ").append(node.getContentDescription()).append(" | ").append(node.getViewIdResourceName()).append("\n");for(int i=0;i<node.getChildCount();i++)dump(node.getChild(i),tree);}
     protected void nativeClick(AccessibilityNodeInfo node){while(node!=null&&!node.isClickable())node=node.getParent();assertNotNull(node);assertTrue(node.performAction(AccessibilityNodeInfo.ACTION_CLICK));}
     protected void saveNative(String filename)throws Exception{
+        String root=InstrumentationRegistry.getArguments().getString("exportRootLabel");
+        if(root!=null&&!root.isEmpty()) {
+            nativeClick(nativeNode(node->"显示根目录".equals(String.valueOf(node.getContentDescription()))||"Show roots".equals(String.valueOf(node.getContentDescription()))));
+            nativeClick(nativeNode(node->root.equals(String.valueOf(node.getText()))));
+        }
         AccessibilityNodeInfo name=nativeNode(node->"android.widget.EditText".equals(String.valueOf(node.getClassName()))&&String.valueOf(node.getPackageName()).contains("documentsui"));Bundle text=new Bundle();text.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE,filename);assertTrue(name.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT,text));
         nativeClick(nativeNode(node->node.isEnabled()&&("保存".equals(String.valueOf(node.getText()))||"SAVE".equals(String.valueOf(node.getText()))||"Save".equals(String.valueOf(node.getText())))));
+    }
+    @Test public void exportCancellationPreservesDataAndRemovesTemporaryPayload()throws Exception{
+        String before=database().toString();File directory=new File(context.getCacheDir(),"document-exports");int count=directory.list()==null?0:directory.list().length;
+        js("window.cancelledExport=null;window.Capacitor.nativePromise('DocumentExport','saveFile',{name:'synthetic-cancel.txt',mime:'text/plain',data:'合成取消导出'}).then(r=>window.cancelledExport=r);return true;");
+        nativeNode(n->"android.widget.EditText".equals(String.valueOf(n.getClassName()))&&String.valueOf(n.getPackageName()).contains("documentsui"));
+        InstrumentationRegistry.getInstrumentation().getUiAutomation().performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK);
+        waitFor("window.cancelledExport?.saved===false");assertEquals(before,database().toString());assertEquals(count,directory.list()==null?0:directory.list().length);
     }
     @Test public void actualLargeTextAndJsonExportsKeepBytes()throws Exception{
         File initialDirectory=new File(context.getCacheDir(),"document-exports");int existingFiles=initialDirectory.list()==null?0:initialDirectory.list().length;String before=database().toString();for(String mime:new String[]{"text/plain","application/json"}){
@@ -54,8 +66,7 @@ public class Native046AcceptanceTest extends AssistantFlowTest {
         newTransaction("PNG合成午餐","28.50",false);startTutoringAssistant();String before=database().toString();button("复盘图");button("生成可视化复盘");waitFor("document.querySelector('.review-image')!==null");
         // Observe only the real bridge result, including the granted document URI.
         js("const original=window.Capacitor.nativePromise;window.Capacitor.nativePromise=function(plugin,method,options){const result=original.call(this,plugin,method,options);return plugin==='DocumentExport'?result.then(value=>{window.actualExport=value;return value;}):result;};return true;");
-        button("导出 PNG 图片");AccessibilityNodeInfo name=nativeNode(node->"android.widget.EditText".equals(String.valueOf(node.getClassName()))&&String.valueOf(node.getPackageName()).contains("documentsui"));Bundle text=new Bundle();text.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE,"xianji-review-046-"+System.currentTimeMillis()+".png");assertTrue(name.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT,text));
-        nativeClick(nativeNode(node->node.isEnabled()&&("保存".equals(String.valueOf(node.getText()))||"SAVE".equals(String.valueOf(node.getText()))||"Save".equals(String.valueOf(node.getText())))));
+        button("导出 PNG 图片");saveNative("xianji-review-046-"+System.currentTimeMillis()+".png");
         waitFor("window.actualExport?.saved===true");String uri=String.valueOf(js("return window.actualExport.uri;"));byte[] bytes;
         try(InputStream input=context.getContentResolver().openInputStream(android.net.Uri.parse(uri));ByteArrayOutputStream output=new ByteArrayOutputStream()){assertNotNull(input);byte[] buffer=new byte[8192];int read;while((read=input.read(buffer))!=-1)output.write(buffer,0,read);bytes=output.toByteArray();}
         assertTrue(bytes.length>1000);assertEquals(137,bytes[0]&255);assertEquals(80,bytes[1]&255);android.graphics.Bitmap bitmap=android.graphics.BitmapFactory.decodeByteArray(bytes,0,bytes.length);assertNotNull(bitmap);assertEquals(960,bitmap.getWidth());assertTrue(bitmap.getHeight()>700);bitmap.recycle();

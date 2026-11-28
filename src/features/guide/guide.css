@@ -7,23 +7,23 @@
   align-items: center;
   gap: 13px;
   width: 100%;
-  padding: 18px 16px;
-  margin: 0 0 18px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
+  padding: 15px 16px;
+  margin: 0 0 8px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--r-lg);
   text-align: left;
-  background: linear-gradient(125deg, rgba(229, 65, 93, 0.07), transparent 75%);
-  color: var(--ink);
+  background: var(--surface-2);
+  color: var(--text);
 }
 .guide-entry-icon {
   display: grid;
   place-items: center;
-  width: 45px;
-  height: 45px;
+  width: 42px;
+  height: 42px;
   flex-shrink: 0;
   background: var(--ink);
-  color: var(--bg);
-  border-radius: 13px;
+  color: var(--on-ink);
+  border-radius: var(--r-md);
 }
 .guide-entry > span:nth-child(2) {
   flex: 1;

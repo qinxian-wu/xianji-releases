@@ -11,6 +11,9 @@ import org.json.*;
 import org.junit.Test;
 
 public class Native050AcceptanceTest extends Native046AcceptanceTest {
+    @Test public void allPackagedFocusAudioDecode()throws Exception{
+        for(int id:new int[]{R.raw.focus_dream,R.raw.focus_perspective,R.raw.focus_meditation,R.raw.focus_bell,R.raw.focus_digital}){MediaPlayer player=MediaPlayer.create(context,id);assertNotNull(player);assertTrue(player.getDuration()>1000);player.release();}
+    }
     private void enableFocus()throws Exception{click("button[aria-label='打开设置']");click("button[aria-label='专注模块']");waitFor("document.querySelector('button[aria-label=专注模块]').getAttribute('aria-checked')==='true' && !document.querySelector('button[aria-label=专注模块]').disabled");click(".sheet-header button");saved();page("专注");}
     private Uri sample(String name,String mime,byte[] bytes)throws Exception{ContentValues values=new ContentValues();values.put(MediaStore.Downloads.DISPLAY_NAME,name);values.put(MediaStore.Downloads.MIME_TYPE,mime);values.put(MediaStore.Downloads.RELATIVE_PATH,"Download");values.put(MediaStore.Downloads.IS_PENDING,1);Uri uri=context.getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI,values);try(OutputStream out=context.getContentResolver().openOutputStream(uri)){out.write(bytes);}values.clear();values.put(MediaStore.Downloads.IS_PENDING,0);context.getContentResolver().update(uri,values,null,null);return uri;}
     private void tap(String selector)throws Exception{

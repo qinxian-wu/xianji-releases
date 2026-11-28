@@ -32,7 +32,7 @@ export function WeeklyRhythm() {
     }, label);
   return (
     <Card title="一周生活节律" subtitle="集中排课，给独处留下完整的时间。">
-      <div className="rhythm-actions week-controls">
+      <div className="week-controls">
         <button
           aria-label="上一周"
           onClick={() => {
@@ -74,11 +74,12 @@ export function WeeklyRhythm() {
               aria-label={`${day} ${kindLabels[type]}`}
               onClick={() => setDate(day)}
             >
-              <span>周{'一二三四五六日'[i]}</span>
-              <strong>{day.slice(8)}</strong>
-              <small>{kindLabels[type]}</small>
-              <em>{type === 'quiet' ? '0h' : type === 'light' ? '2h' : '3–4h'}</em>
-              {day === c.app.today && <i>今天</i>}
+              <span>{'一二三四五六日'[i]}</span>
+              <strong>{Number(day.slice(8))}</strong>
+              <small className={`kind-${type}`}>
+                {type === 'quiet' ? '静音' : type === 'light' ? '轻课' : '主力'}
+              </small>
+              <i aria-hidden="true" className={day === c.app.today ? 'today-dot' : ''} />
             </button>
           );
         })}
@@ -119,18 +120,20 @@ export function WeeklyRhythm() {
                 {block.start}–{block.end}
               </time>
               <strong>{block.title}</strong>
-              <small>{block.hint}</small>
+              {block.hint && <small>{block.hint}</small>}
+            </button>
+            <div className="rhythm-block-footer">
               <em>
                 {categoryLabels[block.category]} · {block.done ? '已完成' : '轻点完成'}
               </em>
-            </button>
-            <div className="rhythm-actions">
-              <button onClick={() => setEditing(block)} aria-label={`编辑 ${block.title}`}>
-                编辑
-              </button>
-              <button onClick={() => setRemoving(block.id)} aria-label={`删除 ${block.title}`}>
-                删除
-              </button>
+              <div className="rhythm-block-actions">
+                <button onClick={() => setEditing(block)} aria-label={`编辑 ${block.title}`}>
+                  编辑
+                </button>
+                <button onClick={() => setRemoving(block.id)} aria-label={`删除 ${block.title}`}>
+                  删除
+                </button>
+              </div>
             </div>
           </div>
         ))}

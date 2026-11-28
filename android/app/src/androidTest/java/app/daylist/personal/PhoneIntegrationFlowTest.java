@@ -17,6 +17,12 @@ public class PhoneIntegrationFlowTest extends AssistantFlowTest {
     private JSONObject event(String id,String title,String start,String end)throws Exception{return new JSONObject().put("id",id).put("title",title).put("start",start).put("end",end);}
     private String date(LocalDateTime time){return time.format(DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm"));}
     private StatusBarNotification card(){for(StatusBarNotification item:context.getSystemService(NotificationManager.class).getActiveNotifications())if(CalendarCards.TAG.equals(item.getTag()))return item;return null;}
+    private StatusBarNotification awaitCard(java.util.function.Predicate<StatusBarNotification> expected) {
+        long deadline=SystemClock.elapsedRealtime()+3000;
+        StatusBarNotification current;
+        do { current=card(); if(expected.test(current))return current; SystemClock.sleep(50); } while(SystemClock.elapsedRealtime()<deadline);
+        fail("System notification did not reach the expected state within 3 seconds"); return current;
+    }
     private void notifications()throws Exception{click("button[aria-label='打开设置']");button("开启本机提醒");waitFor("document.querySelector('.settings-content').textContent.includes('关闭本机提醒')");click(".sheet-header button");saved();}
     @Test public void calendarCardRangeIncludesCrossDayButExcludesEnded()throws Exception{
         long now=CalendarCards.time("2026-12-31T23:00");JSONArray items=new JSONArray().put(event("cross","跨日","2026-12-30T23:00","2027-01-01T01:00")).put(event("end","已结束","2026-12-31T22:00","2026-12-31T23:00")).put(event("next","明年","2027-01-01T09:00","2027-01-01T10:00"));
@@ -25,12 +31,12 @@ public class PhoneIntegrationFlowTest extends AssistantFlowTest {
     }
     @Test public void calendarCardPersistsUpdatesHidesAndDisables()throws Exception{
         notifications();LocalDateTime now=LocalDateTime.now();JSONArray items=new JSONArray().put(event("a","通知卡合成日程",date(now.plusMinutes(30)),date(now.plusHours(2))));
-        ReminderScheduler.replace(context,new JSONArray(),items);CalendarCards.setMode(context,"always");assertNotNull(card());assertEquals(NotificationManager.IMPORTANCE_LOW,context.getSystemService(NotificationManager.class).getNotificationChannel(CalendarCards.CHANNEL).getImportance());assertTrue((card().getNotification().flags&Notification.FLAG_ONGOING_EVENT)!=0);
-        String signature=CalendarCards.prefs(context).getString("calendarVisible","");new ReminderReceiver().onReceive(context,new Intent(CalendarCards.HIDE).putExtra("signature",signature));assertNull(card());
-        ReminderScheduler.replace(context,new JSONArray(),items);assertNull("Unrelated save must respect dismissed card",card());CalendarCards.restore(context);assertNotNull(card());
-        items.getJSONObject(0).put("title","修改后的日程");ReminderScheduler.replace(context,new JSONArray(),items);assertTrue(card().getNotification().extras.getString(Notification.EXTRA_TEXT).contains("修改后的日程"));
-        new ReminderReceiver().onReceive(context,new Intent(Intent.ACTION_BOOT_COMPLETED));assertNotNull(card());
-        ReminderScheduler.replace(context,new JSONArray(),new JSONArray());assertNull(card());ReminderScheduler.replace(context,new JSONArray(),items);assertNotNull(card());ReminderScheduler.setEnabled(context,false);assertNull(card());
+        ReminderScheduler.replace(context,new JSONArray(),items);CalendarCards.setMode(context,"always");StatusBarNotification visible=awaitCard(c->c!=null);assertEquals(NotificationManager.IMPORTANCE_LOW,context.getSystemService(NotificationManager.class).getNotificationChannel(CalendarCards.CHANNEL).getImportance());assertTrue((visible.getNotification().flags&Notification.FLAG_ONGOING_EVENT)!=0);
+        String signature=CalendarCards.prefs(context).getString("calendarVisible","");new ReminderReceiver().onReceive(context,new Intent(CalendarCards.HIDE).putExtra("signature",signature));awaitCard(c->c==null);
+        ReminderScheduler.replace(context,new JSONArray(),items);assertNull("Unrelated save must respect dismissed card",card());CalendarCards.restore(context);awaitCard(c->c!=null);
+        items.getJSONObject(0).put("title","修改后的日程");ReminderScheduler.replace(context,new JSONArray(),items);awaitCard(c->c!=null&&c.getNotification().extras.getString(Notification.EXTRA_TEXT).contains("修改后的日程"));
+        new ReminderReceiver().onReceive(context,new Intent(Intent.ACTION_BOOT_COMPLETED));awaitCard(c->c!=null);
+        ReminderScheduler.replace(context,new JSONArray(),new JSONArray());awaitCard(c->c==null);ReminderScheduler.replace(context,new JSONArray(),items);awaitCard(c->c!=null);ReminderScheduler.setEnabled(context,false);awaitCard(c->c==null);
     }
     @Test public void calendarCardClickOpensCorrectDay()throws Exception{
         notifications();String day=LocalDate.now().plusDays(2).toString();JSONArray items=new JSONArray().put(event("a","跳转样本",day+"T09:00",day+"T10:00"));ReminderScheduler.replace(context,new JSONArray(),items);CalendarCards.setMode(context,"always");assertNotNull(card());

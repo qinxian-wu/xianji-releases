@@ -149,7 +149,7 @@
   gap: 12px;
   margin: 0;
   padding: 14px;
-  border: 0;
+  border: 1px solid var(--card-border);
   border-radius: var(--r-md);
   background: var(--surface-2);
 }
@@ -161,7 +161,7 @@
 }
 .exercise-editor input,
 .exercise-editor .choice-trigger {
-  background: var(--surface) !important;
+  background: var(--surface-inset) !important;
 }
 .exercise-editor .text-button {
   justify-self: start;
@@ -185,14 +185,16 @@
 .focus-clock-card {
   display: grid;
   justify-items: center;
-  gap: 8px;
-  padding: 20px 16px 16px;
+  gap: 6px;
+  padding: 16px 16px 14px;
+  border: 1px solid var(--card-border);
   border-radius: var(--r-lg);
   background: var(--surface-2);
   text-align: center;
 }
 .focus-clock-card .label-pill {
-  background: var(--surface);
+  background: var(--surface-inset);
+  border: 1px solid var(--line);
 }
 .focus-clock-card h2 {
   max-width: 100%;
@@ -202,9 +204,9 @@
 }
 .focus-clock {
   position: relative;
-  width: min(232px, 66vw);
+  width: min(200px, 54vw);
   aspect-ratio: 1;
-  margin: 4px 0;
+  margin: 2px 0;
 }
 .focus-clock svg {
   width: 100%;
@@ -220,7 +222,7 @@
   gap: 4px;
 }
 .focus-clock strong {
-  font-size: clamp(30px, 10vw, 40px);
+  font-size: clamp(28px, 9vw, 36px);
   font-weight: 300;
   letter-spacing: -0.02em;
 }
@@ -243,7 +245,8 @@
   font-size: var(--fs-footnote);
 }
 .focus-controls .secondary-button {
-  background: var(--surface);
+  background: var(--surface-inset);
+  border-color: var(--line);
 }
 .focus-controls .focus-start {
   min-height: 48px;

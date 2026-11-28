@@ -6,7 +6,9 @@ import {
   ChevronRight,
   Coffee,
   Dumbbell,
+  Leaf,
   ListTodo,
+  NotebookPen,
   Plus,
   Timer,
   Wallet,
@@ -139,6 +141,9 @@ export function TodayPage() {
     ? Math.round(focusSummary(db, today, today, focus.now).seconds / 60)
     : 0;
   const tutor = tutoringTotals(db.tutoring);
+  const tileCount = (
+    ['tasks', 'calendar', 'ledger', 'tutoring', 'fitness', 'focus'] as const
+  ).filter(m => modules[m]).length;
   const allEmpty =
     (!modules.tasks || !db.tasks.length) &&
     (!modules.calendar || !db.events.length) &&
@@ -195,20 +200,32 @@ export function TodayPage() {
         <div className="rhythm-entrypoints">
           {modules.rhythm && (
             <button onClick={() => nav.setTab('rhythm')}>
-              <strong>生活节律</strong>
-              <small>纸条、收支与温和回血</small>
+              <span className="rhythm-entry-icon" aria-hidden="true">
+                <Leaf size={16} />
+              </span>
+              <span>
+                <strong>生活节律</strong>
+                <small>纸条、收支与回血</small>
+              </span>
+              <ChevronRight size={14} className="rhythm-entry-chevron" aria-hidden="true" />
             </button>
           )}
           {modules.diary && (
             <button onClick={() => nav.setTab('diary')}>
-              <strong>写下今天</strong>
-              <small>日记与 AI 记忆梳理</small>
+              <span className="rhythm-entry-icon" aria-hidden="true">
+                <NotebookPen size={16} />
+              </span>
+              <span>
+                <strong>写下今天</strong>
+                <small>日记与 AI 梳理</small>
+              </span>
+              <ChevronRight size={14} className="rhythm-entry-chevron" aria-hidden="true" />
             </button>
           )}
         </div>
       )}
       {activeModules.length > 0 ? (
-        <div className="today-tiles stats-strip module-stats" data-count={activeModules.length}>
+        <div className="today-tiles stats-strip module-stats" data-count={tileCount}>
           {modules.tasks && (
             <Tile
               icon={<ListTodo size={16} />}

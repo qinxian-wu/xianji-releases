@@ -35,7 +35,7 @@ public class ReadingFlowTest extends AppFlowTest {
         click("button[aria-label='打开设置']");choose("外观模式","dark");waitFor("document.documentElement.dataset.theme==='dark'");
         click(".history-settings>summary");assertEquals(0,((Number)js("return document.querySelectorAll('.history-entry .assistant-message').length;")).intValue());
         js("const entry=[...document.querySelectorAll('.history-entry')].find(e=>e.querySelector('summary').textContent.includes('```markdown'));entry.querySelector('summary').click();return true;");waitFor("document.querySelector('.history-entry h2')!==null");
-        assertEquals("rgb(236, 237, 241)",js("return getComputedStyle(document.querySelector('.history-entry .message-markdown a')).color;"));
+        assertEquals("History links follow the current theme's readable body text",js("return getComputedStyle(document.body).color;"),js("return getComputedStyle(document.querySelector('.history-entry .message-markdown a')).color;"));
         js("document.querySelector('.history-entry[open]').scrollIntoView({block:'start'});return true;");screenshot("markdown-history-dark");
         click(".history-entry .message-source-toggle");assertEquals(REPLY,js("return document.querySelector('.message-source').textContent;"));assertEquals(before,database().toString());
     }

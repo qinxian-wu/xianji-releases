@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Search } from 'lucide-react';
 import { useApp } from '../../app/AppContext';
 import { useNavigation } from '../../app/NavigationContext';
 import { databaseSchema, money, newId } from '../../domain/domain';
@@ -40,12 +41,15 @@ export function DiaryPage() {
         ＋ 写一篇日记
       </button>
       <div className="diary-filter">
-        <input
-          aria-label="搜索日记"
-          placeholder="搜索正文、摘要或标签"
-          value={search}
-          onChange={e => setSearch(e.target.value)}
-        />
+        <label className="search-field">
+          <Search size={17} />
+          <input
+            aria-label="搜索日记"
+            placeholder="搜索正文、摘要或标签"
+            value={search}
+            onChange={e => setSearch(e.target.value)}
+          />
+        </label>
         <div className="rhythm-columns">
           <label>
             按日期浏览
@@ -72,19 +76,22 @@ export function DiaryPage() {
       <div className="diary-list">
         {rows.map(d => (
           <button className="diary-row" key={d.id} onClick={() => setSelected(d.id)}>
-            <time>
-              {d.date} · 心情 {d.moodScore}/5
-            </time>
-            <p>
+            <div className="diary-row-head">
+              <time>{d.date}</time>
+              <span className="label-pill">心情 {d.moodScore}/5</span>
+            </div>
+            <p className="diary-preview">
               {d.content.slice(0, 180)}
               {d.content.length > 180 ? '…' : ''}
             </p>
-            <div className="diary-tags">
-              {d.tags.map(t => (
-                <span key={t}>{t}</span>
-              ))}
-            </div>
-            {d.aiSummary && <p className="field-hint">{d.aiSummary}</p>}
+            {d.tags.length > 0 && (
+              <div className="diary-tags">
+                {d.tags.map(t => (
+                  <span key={t}>{t}</span>
+                ))}
+              </div>
+            )}
+            {d.aiSummary && <p className="diary-summary-preview">{d.aiSummary}</p>}
           </button>
         ))}
       </div>
@@ -294,17 +301,25 @@ function DiaryDetail({
   return (
     <Sheet title={`${entry.date} 的日记`} close={close} protectChanges className="diary-detail">
       <div className="rhythm-form">
-        <div className="rhythm-actions">
-          <button onClick={edit}>编辑日记</button>
-          <button onClick={() => setRemove(true)}>删除日记</button>
-          <span>心情 {entry.moodScore}/5</span>
+        <div className="diary-detail-bar">
+          <span className="label-pill">心情 {entry.moodScore}/5</span>
+          <div className="diary-detail-actions">
+            <button className="text-button" onClick={edit}>
+              编辑日记
+            </button>
+            <button className="text-button danger-action" onClick={() => setRemove(true)}>
+              删除日记
+            </button>
+          </div>
         </div>
         <div className="diary-content">{entry.content}</div>
-        <div className="diary-tags">
-          {entry.tags.map(t => (
-            <span key={t}>{t}</span>
-          ))}
-        </div>
+        {entry.tags.length > 0 && (
+          <div className="diary-tags">
+            {entry.tags.map(t => (
+              <span key={t}>{t}</span>
+            ))}
+          </div>
+        )}
         <details className="diary-snapshot">
           <summary>保存时的节律快照 · {kindLabels[snapshot.kind]}</summary>
           <p>
@@ -317,23 +332,21 @@ function DiaryDetail({
         </details>
         <Card title="这一天的摘要">
           <p>{entry.aiSummary || '尚未提炼摘要。正文始终保存在本机。'}</p>
-          <div className="diary-tags">
-            {entry.aiKeyEvents.map(k => (
-              <span key={k}>{k}</span>
-            ))}
-          </div>
-          <button
-            className="text-button"
-            disabled={summaryBusy || c.app.demo}
-            onClick={() => void summary()}
-          >
-            {summaryBusy ? '正在提炼…' : '用已有 AI 提炼摘要'}
-          </button>
-          {summaryBusy && (
-            <button className="text-button" onClick={() => summaryController.current?.abort()}>
-              停止提炼
-            </button>
+          {entry.aiKeyEvents.length > 0 && (
+            <div className="diary-tags">
+              {entry.aiKeyEvents.map(k => (
+                <span key={k}>{k}</span>
+              ))}
+            </div>
           )}
+          <div className="rhythm-actions">
+            <button disabled={summaryBusy || c.app.demo} onClick={() => void summary()}>
+              {summaryBusy ? '正在提炼…' : '用已有 AI 提炼摘要'}
+            </button>
+            {summaryBusy && (
+              <button onClick={() => summaryController.current?.abort()}>停止提炼</button>
+            )}
+          </div>
           <label className="rhythm-check">
             <input
               type="checkbox"
@@ -566,7 +579,7 @@ function DiaryChat({ entry }: { entry: Diary }) {
       <p className="field-hint">
         点击发送时，当前日记、选取的历史记录和对话会发送到已配置的模型。金额开关只隐藏快照中的具体金额，正文和你主动写出的金额仍会发送。
       </p>
-      <div className="rhythm-actions">
+      <div className="diary-prompts">
         {diaryViews.map(view => (
           <button
             key={view.id}
@@ -640,7 +653,7 @@ function DiaryChat({ entry }: { entry: Diary }) {
           value={question}
           onChange={e => setQuestion(e.target.value)}
         />
-        <div className="rhythm-actions">
+        <div className="diary-compose-actions">
           <button
             className="primary-button"
             disabled={running || !!unsaved || !question.trim() || c.app.demo}
@@ -648,12 +661,17 @@ function DiaryChat({ entry }: { entry: Diary }) {
             发送
           </button>
           {running && (
-            <button type="button" onClick={() => controller.current?.abort()}>
+            <button
+              type="button"
+              className="secondary-button"
+              onClick={() => controller.current?.abort()}
+            >
               停止回复
             </button>
           )}
           <button
             type="button"
+            className="secondary-button"
             disabled={running || !!unsaved || !entry.chatHistory.length}
             onClick={() => setClear(true)}
           >

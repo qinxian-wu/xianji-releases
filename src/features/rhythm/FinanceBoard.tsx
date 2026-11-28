@@ -77,42 +77,53 @@ export function FinanceBoard() {
           <span>平衡线 ¥{money(summary.balanceCents)}</span>
           <span>安全线 ¥{money(c.r.budget.safety)}</span>
         </div>
-        <p>
-          {summary.netCents >= summary.balanceCents
-            ? `已越过止血线，结余 +¥${money(summary.netCents - summary.balanceCents)}`
-            : `距离止血线还差 ¥${money(summary.balanceCents - summary.netCents)}，约需授课 ${num(summary.remainingHours)} 小时`}
-        </p>
-        <p className="field-hint">
-          {summary.netCents >= c.r.budget.safety
-            ? '已到达安全线，可以安心留白。'
-            : `距离安全线还差 ¥${money(c.r.budget.safety - summary.netCents)}`}
-        </p>
-        <div className="rhythm-actions">
+        <div className="finance-status">
+          <p>
+            {summary.netCents >= summary.balanceCents
+              ? `已越过止血线，结余 +¥${money(summary.netCents - summary.balanceCents)}`
+              : `距离止血线还差 ¥${money(summary.balanceCents - summary.netCents)}，约需授课 ${num(summary.remainingHours)} 小时`}
+          </p>
+          <p className="field-hint">
+            {summary.netCents >= c.r.budget.safety
+              ? '已到达安全线，可以安心留白。'
+              : `距离安全线还差 ¥${money(c.r.budget.safety - summary.netCents)}`}
+          </p>
+        </div>
+        <div className="finance-primary-actions">
           <button
-            className="primary-button"
+            className="black-button"
             disabled={c.saving}
             onClick={() => void c.act(() => quick(60))}
           >
             +1h 授课
           </button>
           <button
-            className="primary-button"
+            className="black-button"
             disabled={c.saving}
             onClick={() => void c.act(() => quick(120))}
           >
             +2h 授课
           </button>
-          <button onClick={() => setEditor('entry')}>自定义收支</button>
         </div>
-        <div className="rhythm-actions">
+        <div className="finance-secondary-actions">
+          <button className="secondary-button" onClick={() => setEditor('entry')}>
+            自定义收支
+          </button>
+          <button className="secondary-button" onClick={() => setEditor('list')}>
+            本月流水
+          </button>
+        </div>
+        <div className="finance-utility-actions">
           <button
+            className="text-button"
             disabled={!last || c.saving}
             onClick={() => void c.act(() => c.app.undoOperation(last!.id))}
           >
             撤销上一笔
           </button>
-          <button onClick={() => setEditor('list')}>本月流水</button>
-          <button onClick={() => setReset('month')}>开启新月</button>
+          <button className="text-button" onClick={() => setReset('month')}>
+            开启新月
+          </button>
         </div>
         <p className="field-hint">
           收入读取现有账本，辅导到账只计一次；仅扣除本看板登记的计划外支出，日常预算不重复扣。已在辅导记录的课时无需再点快捷授课。
@@ -171,7 +182,7 @@ export function FinanceBoard() {
           value={Math.min(3000, Number(savingYuan) || 0)}
           onChange={e => setSavingYuan(e.target.value)}
         />
-        <p>
+        <p className="finance-redeem-summary">
           少花 <strong>¥{num(Math.max(0, Number(savingYuan) || 0))}</strong>，相当于少上{' '}
           <strong>{num(hoursSaved)} 小时</strong>家教课；按当前 1:{c.r.budget.prepRatio}{' '}
           备课比算，为自己赎回 <strong>{num(hoursSaved * (1 + c.r.budget.prepRatio))} 小时</strong>

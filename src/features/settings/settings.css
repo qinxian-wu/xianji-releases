@@ -8,7 +8,7 @@
 .settings-group {
   display: grid;
   gap: 10px;
-  padding-top: 20px;
+  padding-top: 18px;
 }
 .settings-group > section,
 .settings-group > form {
@@ -64,6 +64,7 @@ p.connection-ready {
 /* Module switches */
 .module-switches {
   display: grid;
+  border: 1px solid var(--card-border);
   border-radius: var(--r-lg);
   background: var(--surface-2);
   overflow: hidden;
@@ -131,11 +132,12 @@ html[data-theme='dark'] .module-switches > button[aria-checked='true'] .module-s
   display: grid;
   gap: 8px;
   padding: 14px 16px;
+  border: 1px solid var(--card-border);
   border-radius: var(--r-lg);
   background: var(--surface-2);
 }
 .calendar-card-settings .choice-trigger {
-  background: var(--surface);
+  background: var(--surface-inset);
 }
 .calendar-card-settings .text-button {
   justify-self: start;
@@ -151,6 +153,7 @@ html[data-theme='dark'] .module-switches > button[aria-checked='true'] .module-s
   display: grid;
   gap: 4px;
   padding: 12px 14px;
+  border: 1px solid var(--card-border);
   border-radius: var(--r-md);
   background: var(--surface-2);
   font-size: var(--fs-footnote);
@@ -179,6 +182,7 @@ html[data-theme='dark'] .module-switches > button[aria-checked='true'] .module-s
   display: grid;
   gap: 8px;
   padding: 14px 16px;
+  border: 1px solid var(--card-border);
   border-radius: var(--r-md);
   background: var(--surface-2);
   font-size: var(--fs-footnote);
@@ -194,8 +198,9 @@ html[data-theme='dark'] .module-switches > button[aria-checked='true'] .module-s
   gap: 4px;
   min-height: 32px;
   padding: 4px 10px;
+  border: 1px solid var(--line);
   border-radius: var(--r-pill);
-  background: var(--surface);
+  background: var(--surface-inset);
   font-size: var(--fs-caption);
   font-weight: 600;
 }
@@ -241,13 +246,14 @@ html[data-theme='dark'] .module-switches > button[aria-checked='true'] .module-s
 .rate-actions button {
   min-height: 38px;
   padding: 6px 14px;
+  border: 1px solid var(--line);
   border-radius: var(--r-pill);
-  background: var(--surface);
+  background: var(--surface-inset);
   font-size: var(--fs-footnote);
   font-weight: 600;
 }
 .pricing-settings .choice-trigger {
-  background: var(--surface);
+  background: var(--surface-inset);
 }
 
 /* History, operations, backups */

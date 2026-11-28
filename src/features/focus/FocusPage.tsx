@@ -158,6 +158,7 @@ export function FocusPage() {
                   fill="none"
                   stroke="var(--accent)"
                   strokeWidth="6"
+                  strokeOpacity={latest && focusSeconds(latest, now) > 0 ? 1 : 0}
                   pathLength="100"
                   strokeDasharray={`${latest ? Math.min(100, (focusSeconds(latest, now) / latest.targetSeconds) * 100) : 0} 100`}
                   strokeLinecap="round"

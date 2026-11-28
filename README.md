@@ -2,7 +2,7 @@
 
 任务、日程、记账、家教辅导、健身、专注、生活节律与日记合在一个 Android App 中。开发者：琴弦。
 
-**本仓库从2026-11-28起公开完整功能源码，欢迎阅读、审查和提交优化。** 当前功能版本为 **0.9.0 / code20**。各版实际验证范围和限制见 [测试状态](docs/TEST_STATUS.md) 与 [0.9.0 验收记录](docs/acceptance-0.9.0.md)。
+**本仓库从2026-11-28起公开完整功能源码，欢迎阅读、审查和提交优化。** 本分支是 **0.9.1 / code21 UI 验收快照**，已本地构建和验收，公开稳定下载仍为 0.9.0。各版实际验证范围和限制见 [测试状态](docs/TEST_STATUS.md) 与 [0.9.1 UI 验收记录](docs/acceptance-0.9.1-ui.md)。
 
 [下载已验收APK](https://github.com/qinxian-wu/xianji-releases/releases/latest/download/xianji.apk) · [历史版本](https://github.com/qinxian-wu/xianji-releases/releases) · [Agent接续指南](docs/AGENT_HANDOFF.md) · [测试状态](docs/TEST_STATUS.md)
 

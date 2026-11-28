@@ -180,7 +180,7 @@ code {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 48px;
+  min-height: var(--control-h-lg);
   padding: 12px 20px;
   border-radius: var(--r-md);
   font-weight: 600;
@@ -188,6 +188,7 @@ code {
   text-align: center;
   transition:
     background-color 0.15s,
+    border-color 0.15s,
     transform 0.1s;
 }
 .primary-button,
@@ -200,6 +201,7 @@ code {
 }
 .secondary-button {
   background: var(--surface-2);
+  border: 1px solid var(--card-border);
   color: var(--text);
 }
 .primary-button:active:not(:disabled),
@@ -212,11 +214,12 @@ code {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 40px;
-  padding: 8px 10px;
+  min-height: 38px;
+  padding: 6px 10px;
   border-radius: var(--r-sm);
   font-size: var(--fs-footnote);
   font-weight: 600;
+  text-align: center;
   color: var(--text);
 }
 .text-button:active:not(:disabled) {
@@ -239,7 +242,8 @@ code {
   gap: 12px;
   width: 100%;
   min-height: 52px;
-  padding: 12px 14px;
+  padding: 12px 15px;
+  border: 1px solid var(--card-border);
   border-radius: var(--r-md);
   background: var(--surface-2);
   font-weight: 500;
@@ -274,13 +278,15 @@ code {
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 48px;
+  min-height: var(--control-h-lg);
   margin-top: 8px;
   border-radius: var(--r-md);
+  background: var(--accent-soft);
   font-weight: 600;
+  text-align: center;
 }
 .delete-button:active:not(:disabled) {
-  background: var(--accent-soft);
+  opacity: 0.85;
 }
 /* Small uppercase-style heading above a group of rows (dates, categories). */
 .list-group-label {
@@ -324,7 +330,7 @@ select {
   min-width: 0;
   min-height: 46px;
   padding: 11px 13px;
-  border: 1px solid transparent;
+  border: 1px solid var(--card-border);
   border-radius: var(--r-md);
   background: var(--surface-2);
   color: var(--text);
@@ -358,6 +364,11 @@ select:focus {
   background: var(--surface);
   box-shadow: none;
 }
+html[data-theme='dark'] input:focus,
+html[data-theme='dark'] textarea:focus,
+html[data-theme='dark'] select:focus {
+  background: var(--surface-inset);
+}
 input[type='date'],
 input[type='datetime-local'],
 input[type='month'] {
@@ -382,10 +393,17 @@ input[type='range'] {
 .checkbox-setting {
   display: flex;
   align-items: center;
+  gap: 10px;
   min-height: 44px;
   color: var(--text);
   font-size: var(--fs-body);
   font-weight: 500;
+}
+.checkbox-setting input[type='checkbox'],
+.checkbox-setting input[type='radio'] {
+  margin: 0;
+  vertical-align: middle;
+  flex-shrink: 0;
 }
 .record-form,
 .settings-form,
@@ -403,6 +421,7 @@ input[type='range'] {
   align-items: baseline;
   gap: 6px;
   padding: 4px 14px;
+  border: 1px solid var(--card-border);
   border-radius: var(--r-md);
   background: var(--surface-2);
 }
@@ -427,9 +446,20 @@ input[type='range'] {
   gap: 8px;
   min-height: 44px;
   padding: 0 12px;
+  border: 1px solid var(--card-border);
   border-radius: var(--r-md);
   background: var(--surface-2);
   color: var(--text-3);
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+.search-field:focus-within {
+  border-color: var(--line-strong);
+  background: var(--surface);
+}
+html[data-theme='dark'] .search-field:focus-within {
+  background: var(--surface-inset);
 }
 .search-field input {
   margin: 0 !important;
@@ -437,6 +467,20 @@ input[type='range'] {
   background: transparent !important;
   border: 0 !important;
   min-height: 0 !important;
+}
+
+/* Nested form controls inside elevated containers maintain clear contrast. */
+:is(.sheet, .card, .disclosure, .rhythm-card, .distribution-card, .calendar-card-settings)
+  :is(
+    input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']),
+    textarea,
+    select,
+    .search-field,
+    .choice-trigger,
+    .amount-field > div
+  ) {
+  background: var(--surface-inset);
+  border-color: var(--line);
 }
 
 /* ---------- Segmented controls ---------- */
@@ -447,14 +491,19 @@ input[type='range'] {
   grid-auto-columns: 1fr;
   gap: 2px;
   padding: 3px;
+  border: 1px solid var(--card-border);
   border-radius: var(--r-md);
   background: var(--surface-2);
 }
 .segmented button,
 .period-tabs button {
-  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: var(--control-h-sm);
   padding: 6px 8px;
-  border-radius: 9px;
+  border-radius: calc(var(--r-md) - 3px);
   color: var(--text-2);
   font-size: var(--fs-footnote);
   font-weight: 500;
@@ -462,6 +511,9 @@ input[type='range'] {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
 }
 .segmented button.selected,
 .period-tabs button[aria-pressed='true'] {
@@ -473,6 +525,8 @@ input[type='range'] {
 html[data-theme='dark'] .segmented button.selected,
 html[data-theme='dark'] .period-tabs button[aria-pressed='true'] {
   background: var(--surface-3);
+  color: var(--text);
+  box-shadow: var(--shadow-1);
 }
 
 /* ---------- Page structure ---------- */
@@ -481,13 +535,13 @@ html[data-theme='dark'] .period-tabs button[aria-pressed='true'] {
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
-  padding: 8px 0 18px;
+  padding: 4px 0 14px;
 }
 .page-heading h1 {
   font-size: var(--fs-title1);
   line-height: 1.2;
-  font-weight: 750;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 .page-heading h1 > .red {
   margin-left: 1px;
@@ -502,7 +556,7 @@ html[data-theme='dark'] .period-tabs button[aria-pressed='true'] {
 }
 .page-stack {
   display: grid;
-  gap: 16px;
+  gap: 14px;
 }
 .section-heading {
   display: flex;
@@ -537,6 +591,7 @@ html[data-theme='dark'] .period-tabs button[aria-pressed='true'] {
 }
 .card {
   background: var(--surface-2);
+  border: 1px solid var(--card-border);
   border-radius: var(--r-lg);
   padding: 16px;
 }
@@ -556,6 +611,7 @@ html[data-theme='dark'] .period-tabs button[aria-pressed='true'] {
   gap: 4px;
   min-width: 0;
   padding: 12px 14px;
+  border: 1px solid var(--card-border);
   border-radius: var(--r-md);
   background: var(--surface-2);
   text-align: left;
@@ -624,6 +680,7 @@ details > summary::-webkit-details-marker {
   display: none;
 }
 .disclosure {
+  border: 1px solid var(--card-border);
   border-radius: var(--r-lg);
   background: var(--surface-2);
 }
@@ -715,6 +772,10 @@ details > summary::-webkit-details-marker {
   outline: none;
   animation: sheet-up 0.26s var(--ease);
 }
+html[data-theme='dark'] .sheet:not(.screen):not(.focus-immersive-sheet),
+html[data-theme='dark'] .choice-panel {
+  border-top: 1px solid var(--line-strong);
+}
 .sheet-handle {
   width: 36px;
   height: 4px;
@@ -733,6 +794,10 @@ details > summary::-webkit-details-marker {
   min-height: 52px;
   padding: 6px 12px 6px var(--gutter);
   background: var(--surface);
+}
+.sheet:not(.screen) > .sheet-header {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 12px;
 }
 .sheet-header h2 {
   min-width: 0;
@@ -860,6 +925,7 @@ details > summary::-webkit-details-marker {
   width: 100%;
   min-height: 46px;
   padding: 10px 13px;
+  border: 1px solid var(--card-border);
   border-radius: var(--r-md);
   background: var(--surface-2);
   color: var(--text);
@@ -973,9 +1039,10 @@ details > summary::-webkit-details-marker {
   width: max-content;
   max-width: calc(100vw - 32px);
   padding: 10px 8px 10px 16px;
+  border: 1px solid var(--emphasis-border);
   border-radius: var(--r-md);
-  background: var(--ink);
-  color: var(--on-ink);
+  background: var(--emphasis);
+  color: var(--on-emphasis);
   font-size: var(--fs-footnote);
   line-height: 1.5;
   box-shadow: var(--shadow-2);
