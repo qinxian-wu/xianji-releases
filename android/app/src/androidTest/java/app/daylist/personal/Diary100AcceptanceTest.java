@@ -163,5 +163,3 @@ public class Diary100AcceptanceTest extends AppFlowTest {
         fail("Native live request did not complete; no response or credential in failure message");
     }
 }
-
-
