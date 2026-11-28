@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Check } from 'lucide-react';
 import { newId } from '../../domain/domain';
 import { toggleCheck } from '../../domain/rhythm';
 import { Sheet } from '../../ui/Sheet';
@@ -48,39 +49,44 @@ export function RestoreBoard() {
           </button>
         }
       >
-        {c.r.careItems.map(item => (
-          <div className="care-row" key={item.id}>
-            <button
-              className="care-toggle"
-              aria-pressed={ids.includes(item.id)}
-              disabled={c.saving}
-              onClick={() =>
-                void c.act(() =>
-                  c.save(db => toggleCheck(db, c.app.today, item.id), '温和回血打卡'),
-                )
-              }
-            >
-              <span aria-hidden="true">{ids.includes(item.id) ? '✓' : '○'}</span>
-              <div>
-                <strong>{item.title}</strong>
-                <small>{item.hint}</small>
+        <div className="care-list">
+          {c.r.careItems.map(item => {
+            const checked = ids.includes(item.id);
+            return (
+              <div className="care-row" key={item.id}>
+                <button
+                  className="care-toggle"
+                  aria-pressed={checked}
+                  disabled={c.saving}
+                  onClick={() =>
+                    void c.act(() =>
+                      c.save(db => toggleCheck(db, c.app.today, item.id), '温和回血打卡'),
+                    )
+                  }
+                >
+                  <span aria-hidden="true">{checked && <Check size={13} strokeWidth={3} />}</span>
+                  <div>
+                    <strong>{item.title}</strong>
+                    {item.hint && <small>{item.hint}</small>}
+                  </div>
+                </button>
+                <button
+                  className="text-button"
+                  aria-label={`管理 ${item.title}`}
+                  onClick={() => setEditing({ list: 'careItems', ...item })}
+                >
+                  编辑
+                </button>
               </div>
-            </button>
-            <button
-              className="text-button"
-              aria-label={`管理 ${item.title}`}
-              onClick={() => setEditing({ list: 'careItems', ...item })}
-            >
-              编辑
-            </button>
-          </div>
-        ))}
+            );
+          })}
+        </div>
       </Card>
       <Card
         title="呼吸冥想"
         subtitle="4 秒吸气 · 2 秒轻停 · 6 秒呼气。跟不上时，回到自然呼吸就好。"
       >
-        <div className="rhythm-actions duration-options">
+        <div className="duration-options">
           {([5, 10, 15] as const).map(minutes => (
             <button
               key={minutes}
@@ -138,7 +144,7 @@ export function RestoreBoard() {
           />
           结束时轻微震动
         </label>
-        <div className="rhythm-actions">
+        <div className="meditation-actions">
           <button
             className="primary-button"
             disabled={c.saving || c.app.demo}
@@ -146,19 +152,21 @@ export function RestoreBoard() {
           >
             {meditation.active ? '结束本次冥想' : '开始冥想'}
           </button>
-          <button onClick={() => void c.act(previewBowl)}>试音</button>
-          {focusNativeAvailable() && (
-            <button
-              onClick={() =>
-                void c.act(async () => {
-                  await FocusNative.requestNotifications();
-                  if (!meditation.exact) await FocusNative.openPermission({ kind: 'exact' });
-                })
-              }
-            >
-              结束提醒设置
-            </button>
-          )}
+          <div className="meditation-secondary">
+            <button onClick={() => void c.act(previewBowl)}>试音</button>
+            {focusNativeAvailable() && (
+              <button
+                onClick={() =>
+                  void c.act(async () => {
+                    await FocusNative.requestNotifications();
+                    if (!meditation.exact) await FocusNative.openPermission({ kind: 'exact' });
+                  })
+                }
+              >
+                结束提醒设置
+              </button>
+            )}
+          </div>
         </div>
         {!meditation.exact && (
           <p className="field-hint">
@@ -182,33 +190,38 @@ export function RestoreBoard() {
           </button>
         }
       >
-        {c.r.avoidItems.map(item => (
-          <div className="care-row" key={item.id}>
-            <button
-              className="care-toggle"
-              aria-pressed={ids.includes(item.id)}
-              disabled={c.saving}
-              onClick={() =>
-                void c.act(() =>
-                  c.save(db => toggleCheck(db, c.app.today, item.id), '守住今日边界'),
-                )
-              }
-            >
-              <span aria-hidden="true">{ids.includes(item.id) ? '✓' : '○'}</span>
-              <div>
-                <strong>{item.title}</strong>
-                <small>{ids.includes(item.id) ? '今日已守住' : '轻点记下今日已守住'}</small>
+        <div className="care-list">
+          {c.r.avoidItems.map(item => {
+            const checked = ids.includes(item.id);
+            return (
+              <div className="care-row" key={item.id}>
+                <button
+                  className="care-toggle"
+                  aria-pressed={checked}
+                  disabled={c.saving}
+                  onClick={() =>
+                    void c.act(() =>
+                      c.save(db => toggleCheck(db, c.app.today, item.id), '守住今日边界'),
+                    )
+                  }
+                >
+                  <span aria-hidden="true">{checked && <Check size={13} strokeWidth={3} />}</span>
+                  <div>
+                    <strong>{item.title}</strong>
+                    <small>{checked ? '今日已守住' : '轻点记下今日已守住'}</small>
+                  </div>
+                </button>
+                <button
+                  className="text-button"
+                  aria-label={`管理 ${item.title}`}
+                  onClick={() => setEditing({ list: 'avoidItems', ...item })}
+                >
+                  编辑
+                </button>
               </div>
-            </button>
-            <button
-              className="text-button"
-              aria-label={`管理 ${item.title}`}
-              onClick={() => setEditing({ list: 'avoidItems', ...item })}
-            >
-              编辑
-            </button>
-          </div>
-        ))}
+            );
+          })}
+        </div>
       </Card>
       {editing && (
         <Sheet

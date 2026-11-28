@@ -1,7 +1,21 @@
 import { databaseSchema, localDay, newId, offsetDay, saveRecord } from './domain';
 import type { Database } from './domain';
-import { diarySchema, rhythmDaySchema, rhythmSchema } from './rhythmSchema';
-import type { Diary, Rhythm, RhythmKind } from './rhythmSchema';
+import {
+  diaryFragmentSchema,
+  diaryDraftSessionSchema,
+  diaryIdeaSchema,
+  diarySchema,
+  rhythmDaySchema,
+  rhythmSchema,
+} from './rhythmSchema';
+import type {
+  Diary,
+  DiaryDraftSession,
+  DiaryFragment,
+  DiaryIdea,
+  Rhythm,
+  RhythmKind,
+} from './rhythmSchema';
 import { defaultRhythm, defaultWeek, templateBlocks } from './rhythmTemplates';
 
 export const rhythmOf = (db: Database): Rhythm => db.rhythm ?? defaultRhythm();
@@ -162,7 +176,8 @@ export function dailySnapshot(db: Database, day: string) {
 }
 export function saveDiary(
   db: Database,
-  input: Pick<Diary, 'date' | 'content' | 'moodScore' | 'tags'>,
+  input: Pick<Diary, 'date' | 'content' | 'moodScore' | 'tags'> &
+    Partial<Pick<Diary, 'mode' | 'personaId' | 'sourceFragments' | 'charges'>>,
   id?: string,
 ) {
   const old = id ? db.diaries?.find(x => x.id === id) : undefined;
@@ -189,4 +204,79 @@ export function saveDiary(
     }),
     entry,
   };
+}
+export function addDiaryFragment(
+  db: Database,
+  input: { date: string; text: string; moodHint?: number; at?: string },
+) {
+  const fragment: DiaryFragment = diaryFragmentSchema.parse({
+    id: newId(),
+    date: input.date,
+    at: input.at ?? new Date().toISOString(),
+    text: input.text,
+    ...(input.moodHint ? { moodHint: input.moodHint } : {}),
+  });
+  return {
+    fragment,
+    db: updateRhythm(db, r => {
+      r.diaryFragments = [...(r.diaryFragments ?? []), fragment];
+    }),
+  };
+}
+export function removeDiaryFragment(db: Database, id: string) {
+  return updateRhythm(db, r => {
+    r.diaryFragments = (r.diaryFragments ?? []).filter(f => f.id !== id);
+  });
+}
+export function markFragmentsUsed(db: Database, fragmentIds: string[], diaryId: string) {
+  if (!fragmentIds.length) return db;
+  const set = new Set(fragmentIds);
+  return updateRhythm(db, r => {
+    r.diaryFragments = (r.diaryFragments ?? []).map(f =>
+      set.has(f.id) ? { ...f, usedInDiaryId: diaryId } : f,
+    );
+  });
+}
+export function upsertDraftSession(db: Database, session: DiaryDraftSession) {
+  const parsed = diaryDraftSessionSchema.parse(session);
+  return updateRhythm(db, r => {
+    r.diaryDraftSessions = [
+      ...(r.diaryDraftSessions ?? []).filter(s => s.id !== parsed.id),
+      parsed,
+    ];
+  });
+}
+export function removeDraftSession(db: Database, id: string) {
+  return updateRhythm(db, r => {
+    r.diaryDraftSessions = (r.diaryDraftSessions ?? []).filter(s => s.id !== id);
+  });
+}
+export function saveIdea(
+  db: Database,
+  input: Pick<DiaryIdea, 'title' | 'content' | 'tags'> &
+    Partial<Pick<DiaryIdea, 'status' | 'personaId' | 'sourceDate' | 'chatHistory' | 'charges'>>,
+  id?: string,
+) {
+  const currentIdeas = rhythmOf(db).diaryIdeas ?? [];
+  const old = id ? currentIdeas.find(x => x.id === id) : undefined;
+  if (id && !old) throw Error('灵感已不存在，请刷新后重试');
+  const now = new Date().toISOString();
+  const idea = diaryIdeaSchema.parse({
+    ...old,
+    ...input,
+    id: old?.id ?? newId(),
+    createdAt: old?.createdAt ?? now,
+    updatedAt: now,
+  });
+  return {
+    idea,
+    db: updateRhythm(db, r => {
+      r.diaryIdeas = [...(r.diaryIdeas ?? []).filter(x => x.id !== idea.id), idea];
+    }),
+  };
+}
+export function removeIdea(db: Database, id: string) {
+  return updateRhythm(db, r => {
+    r.diaryIdeas = (r.diaryIdeas ?? []).filter(x => x.id !== id);
+  });
 }

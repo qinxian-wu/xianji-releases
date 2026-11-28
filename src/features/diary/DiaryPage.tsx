@@ -1,26 +1,56 @@
 import { useEffect, useRef, useState } from 'react';
+import { Lightbulb, MessageSquareHeart, Search, SlidersHorizontal } from 'lucide-react';
 import { useApp } from '../../app/AppContext';
 import { useNavigation } from '../../app/NavigationContext';
 import { databaseSchema, money, newId } from '../../domain/domain';
-import { saveDiary } from '../../domain/rhythm';
-import type { Diary, DiaryMessage } from '../../domain/rhythmSchema';
+import { addDiaryFragment, removeDiaryFragment, saveDiary } from '../../domain/rhythm';
+import type { Diary, DiaryIdea, DiaryIdeaStatus, DiaryMessage } from '../../domain/rhythmSchema';
+import { allDiaryPersonas, resolveDiaryPersona, writingRulesOf } from '../../domain/diaryPersonas';
 import { kindLabels } from '../../domain/rhythmTemplates';
 import { diaryRequest, chatWithDiary, summarizeDiary } from '../../assistant/diaryAi';
 import { diaryViews } from '../../assistant/diaryMemory';
+import { readRules } from '../../assistant/personalRules';
+import type { CallCharge } from '../../assistant/billing';
 import { Sheet } from '../../ui/Sheet';
 import { DraftForm, useDraftStatus } from '../../ui/draftState';
 import { ChoicePicker } from '../../ui/ChoicePicker';
 import { PageHeader } from '../../ui/PageHeader';
+import { UsageDetails } from '../assistant/UsageDetails';
 import { Card, Confirm, ErrorNotice, useRhythmActions } from '../rhythm/shared';
+import { DiaryDialogueSheet } from './DiaryDialogueSheet';
+import { DiaryStudioSheet } from './DiaryStudioSheet';
+import {
+  IdeaDetailSheet,
+  IdeaDialogueSheet,
+  IdeaEditorSheet,
+  ideaStatusLabels,
+} from './IdeaSheets';
 import '../rhythm/rhythm.css';
 
 export function DiaryPage() {
   const app = useApp(),
+    c = useRhythmActions(),
+    nav = useNavigation(),
     [search, setSearch] = useState(''),
     [tag, setTag] = useState(''),
-    [date, setDate] = useState('');
+    [date, setDate] = useState(''),
+    [fragmentText, setFragmentText] = useState(''),
+    [ideaSearch, setIdeaSearch] = useState(''),
+    [ideaStatus, setIdeaStatus] = useState<'all' | DiaryIdeaStatus>('all');
   const [selected, setSelected] = useState<string | null>(null),
-    [editing, setEditing] = useState<Diary | 'new' | null>(null);
+    [editing, setEditing] = useState<Diary | 'new' | null>(null),
+    [dialogueOpen, setDialogueOpen] = useState(false),
+    [selectedIdeaId, setSelectedIdeaId] = useState<string | null>(null),
+    [editingIdea, setEditingIdea] = useState<DiaryIdea | 'new' | null>(null),
+    [ideaChatTarget, setIdeaChatTarget] = useState<DiaryIdea | 'new' | null>(null),
+    [studioTab, setStudioTab] = useState<'personas' | 'rules' | 'memories' | null>(null);
+  useEffect(() => {
+    if (nav.diaryQuickLaunch === 'idea') {
+      nav.setDiarySection('ideas');
+      setIdeaChatTarget('new');
+      nav.setDiaryQuickLaunch(null);
+    }
+  }, [nav.diaryQuickLaunch]);
   const rows = [...(app.db.diaries ?? [])]
     .filter(
       d =>
@@ -33,67 +63,290 @@ export function DiaryPage() {
     .sort((a, b) => b.date.localeCompare(a.date) || b.updatedAt.localeCompare(a.updatedAt));
   const tags = [...new Set((app.db.diaries ?? []).flatMap(d => d.tags))].sort();
   const entry = app.db.diaries?.find(d => d.id === selected);
+  const allIdeas = [...(c.r.diaryIdeas ?? [])].sort((a, b) =>
+    b.updatedAt.localeCompare(a.updatedAt),
+  );
+  const ideas = allIdeas.filter(
+    i =>
+      (ideaStatus === 'all' || i.status === ideaStatus) &&
+      `${i.title} ${i.content} ${i.tags.join(' ')}`
+        .toLocaleLowerCase()
+        .includes(ideaSearch.trim().toLocaleLowerCase()),
+  );
+  const selectedIdea = allIdeas.find(i => i.id === selectedIdeaId);
+  const hasIdeaDraft = (c.r.diaryDraftSessions ?? []).some(
+    s => s.id === 'draft-idea' && s.messages.length > 0,
+  );
+  const activePersona = resolveDiaryPersona(c.r);
+  const todayFragments = (c.r.diaryFragments ?? []).filter(f => f.date === app.today);
+  const hasDraft = (c.r.diaryDraftSessions ?? []).some(
+    s => s.date === app.today && s.kind !== 'idea' && s.messages.length > 0,
+  );
   return (
     <div className="rhythm-page">
-      <PageHeader title="日记" subtitle="把日子留下来，也给心绪一个落脚处。" />
-      <button className="primary-button" onClick={() => setEditing('new')}>
-        ＋ 写一篇日记
-      </button>
-      <div className="diary-filter">
-        <input
-          aria-label="搜索日记"
-          placeholder="搜索正文、摘要或标签"
-          value={search}
-          onChange={e => setSearch(e.target.value)}
-        />
-        <div className="rhythm-columns">
-          <label>
-            按日期浏览
-            <input
-              aria-label="筛选日记日期"
-              type="date"
-              value={date}
-              onChange={e => setDate(e.target.value)}
-            />
-          </label>
-          <ChoicePicker
-            label="日记标签"
-            value={tag}
-            options={[{ id: '', label: '全部标签' }, ...tags.map(id => ({ id, label: id }))]}
-            onChange={setTag}
-          />
-        </div>
-        {date && (
-          <button className="text-button" onClick={() => setDate('')}>
-            显示全部日期
+      <PageHeader
+        title="日记"
+        subtitle="晚上聊几句写下今天，白天随时记个突发灵感。"
+        trailing={
+          <button
+            type="button"
+            className="text-button diary-studio-btn"
+            onClick={() => setStudioTab('personas')}
+          >
+            <SlidersHorizontal size={14} /> {activePersona.name}
           </button>
-        )}
+        }
+      />
+      <div className="segmented" role="tablist" aria-label="日记与灵感切换">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={nav.diarySection === 'diary'}
+          className={nav.diarySection === 'diary' ? 'selected' : ''}
+          onClick={() => nav.setDiarySection('diary')}
+        >
+          生活日记
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={nav.diarySection === 'ideas'}
+          className={nav.diarySection === 'ideas' ? 'selected' : ''}
+          onClick={() => nav.setDiarySection('ideas')}
+        >
+          灵感盒{allIdeas.length > 0 ? ` (${allIdeas.length})` : ''}
+        </button>
       </div>
-      <div className="diary-list">
-        {rows.map(d => (
-          <button className="diary-row" key={d.id} onClick={() => setSelected(d.id)}>
-            <time>
-              {d.date} · 心情 {d.moodScore}/5
-            </time>
-            <p>
-              {d.content.slice(0, 180)}
-              {d.content.length > 180 ? '…' : ''}
-            </p>
-            <div className="diary-tags">
-              {d.tags.map(t => (
-                <span key={t}>{t}</span>
+
+      {nav.diarySection === 'diary' ? (
+        <>
+          <div className="diary-entry-actions">
+            <button type="button" className="primary-button" onClick={() => setDialogueOpen(true)}>
+              <MessageSquareHeart size={16} />
+              {hasDraft ? '继续与 AI 聊今天' : '与 AI 聊今天'}
+            </button>
+            <button type="button" className="secondary-button" onClick={() => setEditing('new')}>
+              ＋ 写一篇日记
+            </button>
+          </div>
+          <div className="diary-fragment-bar">
+            <div className="diary-fragment-input">
+              <input
+                aria-label="随手记一句当下"
+                maxLength={1000}
+                placeholder="晚上才写日记？白天先随手记一句，聊创意请切「灵感盒」…"
+                value={fragmentText}
+                onChange={e => setFragmentText(e.target.value)}
+                onKeyDown={e => {
+                  if (e.key === 'Enter' && fragmentText.trim()) {
+                    e.preventDefault();
+                    void c.act(async () => {
+                      await c.save(
+                        db => addDiaryFragment(db, { date: app.today, text: fragmentText }).db,
+                        '记下今日碎片',
+                      );
+                      setFragmentText('');
+                    });
+                  }
+                }}
+              />
+              <button
+                type="button"
+                className="secondary-button"
+                disabled={c.saving || !fragmentText.trim()}
+                onClick={() =>
+                  void c.act(async () => {
+                    await c.save(
+                      db => addDiaryFragment(db, { date: app.today, text: fragmentText }).db,
+                      '记下今日碎片',
+                    );
+                    setFragmentText('');
+                  })
+                }
+              >
+                记一句
+              </button>
+            </div>
+            {todayFragments.length > 0 && (
+              <div className="diary-fragment-chips">
+                {todayFragments.map(f => (
+                  <span className={`fragment-chip${f.usedInDiaryId ? ' is-used' : ''}`} key={f.id}>
+                    <time>{f.at.slice(11, 16)}</time>
+                    <span>{f.text}</span>
+                    <button
+                      type="button"
+                      aria-label={`删除碎片 ${f.text}`}
+                      disabled={c.saving}
+                      onClick={() =>
+                        void c.act(() =>
+                          c.save(db => removeDiaryFragment(db, f.id), '删除今日碎片'),
+                        )
+                      }
+                    >
+                      ×
+                    </button>
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+          <div className="diary-filter">
+            <label className="search-field">
+              <Search size={17} />
+              <input
+                aria-label="搜索日记"
+                placeholder="搜索正文、摘要或标签"
+                value={search}
+                onChange={e => setSearch(e.target.value)}
+              />
+            </label>
+            <div className="rhythm-columns">
+              <label>
+                按日期浏览
+                <input
+                  aria-label="筛选日记日期"
+                  type="date"
+                  value={date}
+                  onChange={e => setDate(e.target.value)}
+                />
+              </label>
+              <ChoicePicker
+                label="日记标签"
+                value={tag}
+                options={[{ id: '', label: '全部标签' }, ...tags.map(id => ({ id, label: id }))]}
+                onChange={setTag}
+              />
+            </div>
+            {date && (
+              <button className="text-button" onClick={() => setDate('')}>
+                显示全部日期
+              </button>
+            )}
+          </div>
+          <div className="diary-list">
+            {rows.map(d => (
+              <button className="diary-row" key={d.id} onClick={() => setSelected(d.id)}>
+                <div className="diary-row-head">
+                  <div className="diary-row-meta">
+                    <time>{d.date}</time>
+                    {(d.mode === 'dialogue' || d.mode === 'mixed') && (
+                      <span className="diary-mode-badge">
+                        {d.mode === 'mixed' ? '混合成篇' : '对话成篇'}
+                      </span>
+                    )}
+                  </div>
+                  <span className="label-pill">心情 {d.moodScore}/5</span>
+                </div>
+                <p className="diary-preview">
+                  {d.content.slice(0, 180)}
+                  {d.content.length > 180 ? '…' : ''}
+                </p>
+                {d.tags.length > 0 && (
+                  <div className="diary-tags">
+                    {d.tags.map(t => (
+                      <span key={t}>{t}</span>
+                    ))}
+                  </div>
+                )}
+                {d.aiSummary && <p className="diary-summary-preview">{d.aiSummary}</p>}
+              </button>
+            ))}
+          </div>
+          {!rows.length && (
+            <div className="diary-empty">
+              {app.db.diaries?.length
+                ? '没有符合条件的日记，试试调整筛选。'
+                : '不必写得完整，也不必每天写。\n晚上和 AI 聊几句，也能自然整理成一篇。'}
+            </div>
+          )}
+        </>
+      ) : (
+        <>
+          <div className="diary-entry-actions">
+            <button
+              type="button"
+              className="primary-button"
+              onClick={() => setIdeaChatTarget('new')}
+            >
+              <Lightbulb size={16} />
+              {hasIdeaDraft ? '继续聊刚才的 Idea' : '与 AI 聊个新 Idea'}
+            </button>
+            <button
+              type="button"
+              className="secondary-button"
+              onClick={() => setEditingIdea('new')}
+            >
+              ＋ 速记一条灵感
+            </button>
+          </div>
+          <div className="diary-filter">
+            <label className="search-field">
+              <Search size={17} />
+              <input
+                aria-label="搜索灵感"
+                placeholder="搜索灵感标题、内容或标签"
+                value={ideaSearch}
+                onChange={e => setIdeaSearch(e.target.value)}
+              />
+            </label>
+            <div className="idea-status-filter" role="group" aria-label="按状态筛选灵感">
+              {(
+                [['all', '全部'], ...Object.entries(ideaStatusLabels)] as [
+                  'all' | DiaryIdeaStatus,
+                  string,
+                ][]
+              ).map(([id, label]) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={ideaStatus === id}
+                  className={ideaStatus === id ? 'selected' : ''}
+                  onClick={() => setIdeaStatus(id)}
+                >
+                  {label}
+                </button>
               ))}
             </div>
-            {d.aiSummary && <p className="field-hint">{d.aiSummary}</p>}
-          </button>
-        ))}
-      </div>
-      {!rows.length && (
-        <div className="diary-empty">
-          {app.db.diaries?.length
-            ? '没有符合条件的日记，试试调整筛选。'
-            : '不必写得完整，也不必每天写。\n从此刻的一句话开始就好。'}
-        </div>
+          </div>
+          <div className="diary-list">
+            {ideas.map(idea => (
+              <button
+                className="diary-row idea-card"
+                key={idea.id}
+                onClick={() => setSelectedIdeaId(idea.id)}
+              >
+                <div className="diary-row-head">
+                  <div className="diary-row-meta">
+                    <span className="idea-status-pill">{ideaStatusLabels[idea.status]}</span>
+                    <time>{idea.updatedAt.slice(0, 10)}</time>
+                  </div>
+                  {idea.chatHistory.length > 0 && (
+                    <span className="label-pill">{idea.chatHistory.length} 条讨论</span>
+                  )}
+                </div>
+                <strong className="idea-card-title">{idea.title}</strong>
+                <p className="diary-preview">
+                  {idea.content.slice(0, 140)}
+                  {idea.content.length > 140 ? '…' : ''}
+                </p>
+                {idea.tags.length > 0 && (
+                  <div className="diary-tags">
+                    {idea.tags.map(t => (
+                      <span key={t}>{t}</span>
+                    ))}
+                  </div>
+                )}
+              </button>
+            ))}
+          </div>
+          {!ideas.length && (
+            <div className="diary-empty">
+              {allIdeas.length
+                ? '没有符合条件的灵感，试试切换状态或关键词。'
+                : '白天突然冒出什么有趣念头时，直接找 AI 聊两句并存进这里，和日常日记互不混杂。'}
+            </div>
+          )}
+        </>
       )}
       {entry && !editing && (
         <DiaryDetail
@@ -113,6 +366,49 @@ export function DiaryPage() {
           }}
         />
       )}
+      {dialogueOpen && (
+        <DiaryDialogueSheet
+          date={app.today}
+          close={() => setDialogueOpen(false)}
+          onSavedDiary={id => {
+            setDialogueOpen(false);
+            setSelected(id);
+          }}
+          openStudio={tab => setStudioTab(tab ?? 'personas')}
+        />
+      )}
+      {selectedIdea && !editingIdea && !ideaChatTarget && (
+        <IdeaDetailSheet
+          idea={selectedIdea}
+          close={() => setSelectedIdeaId(null)}
+          onEdit={() => setEditingIdea(selectedIdea)}
+          onContinueChat={() => setIdeaChatTarget(selectedIdea)}
+        />
+      )}
+      {editingIdea && (
+        <IdeaEditorSheet
+          idea={editingIdea === 'new' ? undefined : editingIdea}
+          date={app.today}
+          close={() => setEditingIdea(null)}
+          onSaved={id => {
+            setEditingIdea(null);
+            setSelectedIdeaId(id);
+          }}
+        />
+      )}
+      {ideaChatTarget && (
+        <IdeaDialogueSheet
+          existingIdea={ideaChatTarget === 'new' ? undefined : ideaChatTarget}
+          date={app.today}
+          close={() => setIdeaChatTarget(null)}
+          onSavedIdea={id => {
+            setIdeaChatTarget(null);
+            setSelectedIdeaId(id);
+          }}
+          openStudio={tab => setStudioTab(tab ?? 'personas')}
+        />
+      )}
+      {studioTab && <DiaryStudioSheet initialTab={studioTab} close={() => setStudioTab(null)} />}
     </div>
   );
 }
@@ -245,7 +541,13 @@ function DiaryDetail({
     const base = current.current;
     try {
       if (c.app.demo) throw Error('示例模式不发送日记到 AI');
-      const result = await summarizeDiary(base, c.app.aiConfig, c.app.apiKey, controller.signal);
+      const result = await summarizeDiary(
+        base,
+        c.app.aiConfig,
+        c.app.apiKey,
+        controller.signal,
+        c.app.rates,
+      );
       await c.save(db => {
         const latest = db.diaries?.find(d => d.id === base.id);
         if (
@@ -266,6 +568,7 @@ function DiaryDetail({
                   aiSummary: result.summary,
                   aiKeyEvents: result.keyEvents,
                   summaryFor: base.updatedAt,
+                  charges: [...(d.charges ?? []), result.charge].slice(-100),
                 }
               : d,
           ),
@@ -294,17 +597,25 @@ function DiaryDetail({
   return (
     <Sheet title={`${entry.date} 的日记`} close={close} protectChanges className="diary-detail">
       <div className="rhythm-form">
-        <div className="rhythm-actions">
-          <button onClick={edit}>编辑日记</button>
-          <button onClick={() => setRemove(true)}>删除日记</button>
-          <span>心情 {entry.moodScore}/5</span>
+        <div className="diary-detail-bar">
+          <span className="label-pill">心情 {entry.moodScore}/5</span>
+          <div className="diary-detail-actions">
+            <button className="text-button" onClick={edit}>
+              编辑日记
+            </button>
+            <button className="text-button danger-action" onClick={() => setRemove(true)}>
+              删除日记
+            </button>
+          </div>
         </div>
         <div className="diary-content">{entry.content}</div>
-        <div className="diary-tags">
-          {entry.tags.map(t => (
-            <span key={t}>{t}</span>
-          ))}
-        </div>
+        {entry.tags.length > 0 && (
+          <div className="diary-tags">
+            {entry.tags.map(t => (
+              <span key={t}>{t}</span>
+            ))}
+          </div>
+        )}
         <details className="diary-snapshot">
           <summary>保存时的节律快照 · {kindLabels[snapshot.kind]}</summary>
           <p>
@@ -317,23 +628,21 @@ function DiaryDetail({
         </details>
         <Card title="这一天的摘要">
           <p>{entry.aiSummary || '尚未提炼摘要。正文始终保存在本机。'}</p>
-          <div className="diary-tags">
-            {entry.aiKeyEvents.map(k => (
-              <span key={k}>{k}</span>
-            ))}
-          </div>
-          <button
-            className="text-button"
-            disabled={summaryBusy || c.app.demo}
-            onClick={() => void summary()}
-          >
-            {summaryBusy ? '正在提炼…' : '用已有 AI 提炼摘要'}
-          </button>
-          {summaryBusy && (
-            <button className="text-button" onClick={() => summaryController.current?.abort()}>
-              停止提炼
-            </button>
+          {entry.aiKeyEvents.length > 0 && (
+            <div className="diary-tags">
+              {entry.aiKeyEvents.map(k => (
+                <span key={k}>{k}</span>
+              ))}
+            </div>
           )}
+          <div className="rhythm-actions">
+            <button disabled={summaryBusy || c.app.demo} onClick={() => void summary()}>
+              {summaryBusy ? '正在提炼…' : '用已有 AI 提炼摘要'}
+            </button>
+            {summaryBusy && (
+              <button onClick={() => summaryController.current?.abort()}>停止提炼</button>
+            )}
+          </div>
           <label className="rhythm-check">
             <input
               type="checkbox"
@@ -352,6 +661,7 @@ function DiaryDetail({
           <p className="field-hint">
             开启后，保存并打开日记会向已配置的模型发送正文、日期、心情与标签，可能产生模型费用。默认关闭。
           </p>
+          {entry.charges && entry.charges.length > 0 && <UsageDetails calls={entry.charges} />}
         </Card>
         <ErrorNotice error={c.error} />
         <button className="primary-button" onClick={() => setChat(v => !v)}>
@@ -394,6 +704,8 @@ function DiaryDetail({
 }
 function DiaryChat({ entry }: { entry: Diary }) {
   const c = useRhythmActions(),
+    personas = allDiaryPersonas(c.r),
+    [personaId, setPersonaId] = useState(() => resolveDiaryPersona(c.r, entry.personaId).id),
     [question, setQuestion] = useState(''),
     [running, setRunning] = useState(false),
     [partial, setPartial] = useState(''),
@@ -433,13 +745,21 @@ function DiaryChat({ entry }: { entry: Diary }) {
       userId = newId(),
       replyId = newId();
     activeReplyId.current = replyId;
-    const request = diaryRequest(base, c.app.db.diaries ?? [], text, c.r.diaryPrivacy);
+    const persona = resolveDiaryPersona(c.r, personaId);
+    const writingRules = writingRulesOf(c.r);
+    const personalRules = writingRules.usePersonalRules ? await readRules().catch(() => []) : [];
+    const request = diaryRequest(base, c.app.db.diaries ?? [], text, c.r.diaryPrivacy, {
+      persona,
+      writingRules,
+      personalRules,
+    });
     setInfo(
       `本次梳理参考了 ${request.references.length} 篇历史日记${request.truncated ? '，部分资料按上下文预算截取' : ''}`,
     );
     let output = '',
       lastSaved = '',
       lastCheckpoint = Date.now(),
+      latestCharge: CallCharge | undefined,
       queue = Promise.resolve();
     const persist = (content: string, status: DiaryMessage['status']) =>
       c.app.editDatabase(
@@ -454,6 +774,9 @@ function DiaryChat({ entry }: { entry: Diary }) {
             at: new Date().toISOString(),
             status,
             references: request.references,
+            personaId: persona.id,
+            personaName: persona.name,
+            ...(latestCharge ? { charge: latestCharge } : {}),
           };
           return databaseSchema.parse({
             ...db,
@@ -493,21 +816,33 @@ function DiaryChat({ entry }: { entry: Diary }) {
         });
       }, '保存日记提问');
       setQuestion('');
-      output = await chatWithDiary(c.app.aiConfig, c.app.apiKey, request, abort.signal, value => {
-        output = value;
-        setPartial(value);
-        if (Date.now() - lastCheckpoint > 1800 && value !== lastSaved) {
-          lastCheckpoint = Date.now();
-          lastSaved = value;
-          queue = queue
-            .then(() => persist(value, 'interrupted'))
-            .then(() => {})
-            .catch(e => {
-              c.setError(e instanceof Error ? e.message : '部分回复未保存');
-              abort.abort();
-            });
-        }
-      });
+      output = await chatWithDiary(
+        c.app.aiConfig,
+        c.app.apiKey,
+        request,
+        abort.signal,
+        value => {
+          output = value;
+          setPartial(value);
+          if (Date.now() - lastCheckpoint > 1800 && value !== lastSaved) {
+            lastCheckpoint = Date.now();
+            lastSaved = value;
+            queue = queue
+              .then(() => persist(value, 'interrupted'))
+              .then(() => {})
+              .catch(e => {
+                c.setError(e instanceof Error ? e.message : '部分回复未保存');
+                abort.abort();
+              });
+          }
+        },
+        {
+          rates: c.app.rates,
+          onCharge: charge => {
+            latestCharge = charge;
+          },
+        },
+      );
       await queue;
       await persist(output, 'complete');
     } catch (e) {
@@ -545,9 +880,23 @@ function DiaryChat({ entry }: { entry: Diary }) {
     }
   }
   const referenceIds = entry.chatHistory.at(-1)?.references ?? [];
+  const activePersona = resolveDiaryPersona(c.r, personaId);
   return (
     <div className="diary-chat">
       <h3>和这一页日记聊聊</h3>
+      <div className="persona-strip" role="radiogroup" aria-label="选择梳理性格">
+        {personas.map(p => (
+          <button
+            key={p.id}
+            type="button"
+            className={activePersona.id === p.id ? 'selected' : ''}
+            disabled={running}
+            onClick={() => setPersonaId(p.id)}
+          >
+            {p.name}
+          </button>
+        ))}
+      </div>
       <label className="rhythm-check">
         <input
           type="checkbox"
@@ -566,7 +915,7 @@ function DiaryChat({ entry }: { entry: Diary }) {
       <p className="field-hint">
         点击发送时，当前日记、选取的历史记录和对话会发送到已配置的模型。金额开关只隐藏快照中的具体金额，正文和你主动写出的金额仍会发送。
       </p>
-      <div className="rhythm-actions">
+      <div className="diary-prompts">
         {diaryViews.map(view => (
           <button
             key={view.id}
@@ -593,15 +942,16 @@ function DiaryChat({ entry }: { entry: Diary }) {
         .map(message => (
           <article className={`diary-message ${message.role}`} key={message.id}>
             <small>
-              {message.role === 'user' ? '我' : 'AI'}
+              {message.role === 'user' ? '我' : message.personaName || 'AI'}
               {message.status === 'interrupted' ? ' · 未完成的回复' : ''}
             </small>
             <div className="diary-content">{message.content}</div>
+            {message.charge && <UsageDetails calls={[message.charge]} />}
           </article>
         ))}
       {running && (
         <article className="diary-message assistant">
-          <small>AI · 正在回复</small>
+          <small>{activePersona.name} · 正在回复</small>
           <div className="diary-content" aria-live="polite">
             {partial || '正在整理这一页与相关记忆…'}
           </div>
@@ -640,7 +990,7 @@ function DiaryChat({ entry }: { entry: Diary }) {
           value={question}
           onChange={e => setQuestion(e.target.value)}
         />
-        <div className="rhythm-actions">
+        <div className="diary-compose-actions">
           <button
             className="primary-button"
             disabled={running || !!unsaved || !question.trim() || c.app.demo}
@@ -648,12 +998,17 @@ function DiaryChat({ entry }: { entry: Diary }) {
             发送
           </button>
           {running && (
-            <button type="button" onClick={() => controller.current?.abort()}>
+            <button
+              type="button"
+              className="secondary-button"
+              onClick={() => controller.current?.abort()}
+            >
               停止回复
             </button>
           )}
           <button
             type="button"
+            className="secondary-button"
             disabled={running || !!unsaved || !entry.chatHistory.length}
             onClick={() => setClear(true)}
           >

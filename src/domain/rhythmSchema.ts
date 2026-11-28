@@ -34,6 +34,108 @@ export const anchorSchema = z
     enabled: z.boolean(),
   })
   .strict();
+export const diaryPersonaSchema = z
+  .object({
+    id,
+    name: z.string().trim().min(1, '请填写性格名称').max(40, '性格名称最多 40 字'),
+    tagline: z.string().trim().max(80).default(''),
+    personality: z.string().trim().min(1, '请填写性格设定').max(2000),
+    scenario: z.string().trim().max(1000).default(''),
+    firstMessage: z.string().trim().max(1000).default(''),
+    exampleDialogue: z.string().trim().max(4000).default(''),
+    postHistoryRule: z.string().trim().max(600).default(''),
+    builtIn: z.boolean().default(false),
+  })
+  .strict();
+export const diaryFidelity = z.enum(['verbatim', 'natural', 'concise']);
+export const diaryWritingRulesSchema = z
+  .object({
+    fidelity: diaryFidelity.default('verbatim'),
+    preserveCatchphrases: z.boolean().default(true),
+    avoidPreaching: z.boolean().default(true),
+    useStyleSamples: z.boolean().default(true),
+    usePersonalRules: z.boolean().default(true),
+    customRules: z.array(z.string().trim().min(1).max(240)).max(20).default([]),
+    styleMemories: z.array(z.string().trim().min(1).max(240)).max(20).default([]),
+  })
+  .strict();
+export const diaryFragmentSchema = z
+  .object({
+    id,
+    date: tutoringDay,
+    at: z.string(),
+    text: z.string().trim().min(1).max(1000),
+    moodHint: z.number().int().min(1).max(5).optional(),
+    usedInDiaryId: z.string().max(100).optional(),
+  })
+  .strict();
+export const diaryChargeSchema = z
+  .object({
+    usage: z
+      .object({
+        input: z.number().int().nonnegative(),
+        output: z.number().int().nonnegative(),
+        cached: z.number().int().nonnegative().nullable(),
+      })
+      .nullable(),
+    min: z.number().nonnegative().nullable(),
+    max: z.number().nonnegative().nullable(),
+    currency: z.enum(['CNY', 'USD']),
+    note: z.string().max(200),
+  })
+  .strict();
+export const diaryMessageSchema = z
+  .object({
+    id,
+    role: z.enum(['user', 'assistant']),
+    content: z.string().max(50000),
+    at: z.string(),
+    status: z.enum(['complete', 'interrupted']).default('complete'),
+    references: z
+      .array(z.object({ id, date: tutoringDay }))
+      .max(200)
+      .default([]),
+    personaId: z.string().max(100).optional(),
+    personaName: z.string().max(40).optional(),
+    charge: diaryChargeSchema.optional(),
+  })
+  .strict();
+export const diaryCapturedNoteSchema = z
+  .object({
+    id,
+    text: z.string().trim().min(1).max(500),
+    sourceMessageId: z.string().max(100).optional(),
+    at: z.string(),
+  })
+  .strict();
+export const diaryDraftSessionSchema = z
+  .object({
+    id,
+    kind: z.enum(['diary', 'idea']).optional(),
+    date: tutoringDay,
+    personaId: z.string().min(1).max(100),
+    messages: z.array(diaryMessageSchema).max(1000).default([]),
+    capturedNotes: z.array(diaryCapturedNoteSchema).max(100).default([]),
+    createdAt: z.string(),
+    updatedAt: z.string(),
+  })
+  .strict();
+export const diaryIdeaStatus = z.enum(['spark', 'exploring', 'parked', 'done']);
+export const diaryIdeaSchema = z
+  .object({
+    id,
+    title: z.string().trim().min(1, '请填写灵感标题').max(100, '标题最多 100 字'),
+    content: z.string().trim().min(1, '请填写灵感内容').max(20000),
+    tags: z.array(z.string().trim().min(1).max(30)).max(12).default([]),
+    status: diaryIdeaStatus.default('spark'),
+    personaId: z.string().max(100).optional(),
+    sourceDate: tutoringDay.optional(),
+    chatHistory: z.array(diaryMessageSchema).max(500).default([]),
+    charges: z.array(diaryChargeSchema).max(100).optional(),
+    createdAt: z.string(),
+    updatedAt: z.string(),
+  })
+  .strict();
 const checkItem = z.object({ id, title, hint: z.string().max(1000) }).strict();
 export const rhythmSchema = z
   .object({
@@ -94,10 +196,25 @@ export const rhythmSchema = z
       .strict(),
     diaryPrivacy: z.boolean(),
     autoSummary: z.boolean(),
+    activePersonaId: z.string().max(100).optional(),
+    diaryPersonas: z.array(diaryPersonaSchema).max(40).optional(),
+    diaryWritingRules: diaryWritingRulesSchema.optional(),
+    diaryFragments: z.array(diaryFragmentSchema).max(2000).optional(),
+    diaryDraftSessions: z.array(diaryDraftSessionSchema).max(200).optional(),
+    diaryIdeas: z.array(diaryIdeaSchema).max(2000).optional(),
   })
   .strict()
   .superRefine((r, ctx) => {
-    for (const rows of [r.anchors, r.entries, r.careItems, r.avoidItems])
+    for (const rows of [
+      r.anchors,
+      r.entries,
+      r.careItems,
+      r.avoidItems,
+      r.diaryPersonas ?? [],
+      r.diaryFragments ?? [],
+      r.diaryDraftSessions ?? [],
+      r.diaryIdeas ?? [],
+    ])
       if (new Set(rows.map(x => x.id)).size !== rows.length)
         ctx.addIssue({ code: 'custom', message: '节律记录编号重复' });
     for (const rows of [r.days, r.checks])
@@ -127,19 +244,6 @@ export const dailySnapshotSchema = z
     capturedAt: z.string(),
   })
   .strict();
-export const diaryMessageSchema = z
-  .object({
-    id,
-    role: z.enum(['user', 'assistant']),
-    content: z.string().max(50000),
-    at: z.string(),
-    status: z.enum(['complete', 'interrupted']).default('complete'),
-    references: z
-      .array(z.object({ id, date: tutoringDay }))
-      .max(200)
-      .default([]),
-  })
-  .strict();
 export const diarySchema = z
   .object({
     id,
@@ -152,6 +256,10 @@ export const diarySchema = z
     aiKeyEvents: z.array(z.string().max(100)).max(20).default([]),
     summaryFor: z.string().max(100).default(''),
     chatHistory: z.array(diaryMessageSchema).max(1000).default([]),
+    mode: z.enum(['solo', 'dialogue', 'mixed']).optional(),
+    personaId: z.string().max(100).optional(),
+    sourceFragments: z.array(z.string().max(100)).max(200).optional(),
+    charges: z.array(diaryChargeSchema).max(200).optional(),
     createdAt: z.string(),
     updatedAt: z.string(),
   })
@@ -162,3 +270,12 @@ export type RhythmBlock = z.infer<typeof rhythmBlockSchema>;
 export type RhythmKind = z.infer<typeof rhythmKind>;
 export type Diary = z.infer<typeof diarySchema>;
 export type DiaryMessage = z.infer<typeof diaryMessageSchema>;
+export type DiaryPersona = z.infer<typeof diaryPersonaSchema>;
+export type DiaryFidelity = z.infer<typeof diaryFidelity>;
+export type DiaryWritingRules = z.infer<typeof diaryWritingRulesSchema>;
+export type DiaryFragment = z.infer<typeof diaryFragmentSchema>;
+export type DiaryCharge = z.infer<typeof diaryChargeSchema>;
+export type DiaryCapturedNote = z.infer<typeof diaryCapturedNoteSchema>;
+export type DiaryDraftSession = z.infer<typeof diaryDraftSessionSchema>;
+export type DiaryIdeaStatus = z.infer<typeof diaryIdeaStatus>;
+export type DiaryIdea = z.infer<typeof diaryIdeaSchema>;

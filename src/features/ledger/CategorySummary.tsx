@@ -20,16 +20,18 @@ export function CategorySummary({
           aria-pressed={category === selected}
           onClick={() => onSelect(category === selected ? '' : category)}
         >
-          <span>
-            {category}
-            <small>
-              {count} 笔 · {Math.round((amount / total) * 100)}%
-            </small>
+          <span className="category-summary-head">
+            <span className="category-summary-label">
+              {category}
+              <small>
+                {count} 笔 · {Math.round((amount / total) * 100)}%
+              </small>
+            </span>
+            <strong>¥{money(amount)}</strong>
           </span>
           <div className="category-bar">
             <i style={{ width: `${(amount / total) * 100}%` }} />
           </div>
-          <strong>¥{money(amount)}</strong>
         </button>
       ))}
     </div>

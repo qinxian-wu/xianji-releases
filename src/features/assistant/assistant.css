@@ -12,7 +12,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 4px var(--gutter) 2px;
+  padding: 6px var(--gutter) 4px;
   flex-shrink: 0;
 }
 .chat-model {
@@ -162,6 +162,7 @@ html[data-theme='dark'] .mode-switch input:checked {
   gap: 10px;
   min-height: 46px;
   padding: 10px 14px;
+  border: 1px solid var(--card-border);
   border-radius: var(--r-md);
   background: var(--surface-2);
   font-size: var(--fs-footnote);
@@ -197,9 +198,10 @@ html[data-theme='dark'] .mode-switch input:checked {
 .chat-entry.user .chat-bubble {
   max-width: 82%;
   padding: 10px 14px;
+  border: 1px solid var(--chat-user-border);
   border-radius: 18px 18px 4px 18px;
-  background: var(--ink);
-  color: var(--on-ink);
+  background: var(--chat-user-bg);
+  color: var(--chat-user-text);
   white-space: pre-wrap;
 }
 .chat-entry.error .chat-bubble {
@@ -253,11 +255,13 @@ html[data-theme='dark'] .mode-switch input:checked {
 
 /* Results attached to a reply */
 .result-card {
+  border: 1px solid var(--card-border);
   border-radius: var(--r-md);
   background: var(--surface-2);
   overflow: hidden;
 }
 .result-card .receipts {
+  border: 0;
   border-radius: 0;
 }
 .chat-undo {
@@ -297,6 +301,7 @@ html[data-theme='dark'] .mode-switch input:checked {
   display: grid;
   gap: 4px;
   padding: 10px 12px;
+  border: 1px solid var(--card-border);
   border-radius: var(--r-md);
   background: var(--surface-2);
   font-size: var(--fs-caption);

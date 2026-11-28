@@ -3,6 +3,7 @@ import {
   CalendarDays,
   ChevronRight,
   Dumbbell,
+  Lightbulb,
   ListTodo,
   Timer,
   Wallet,
@@ -70,6 +71,25 @@ export function QuickAddSheet() {
               <ChevronRight size={18} />
             </button>
           ))}
+        {modules.diary && (
+          <button
+            onClick={() => {
+              nav.setDiarySection('ideas');
+              nav.setDiaryQuickLaunch('idea');
+              nav.setTab('diary');
+              nav.close();
+            }}
+          >
+            <span>
+              <Lightbulb size={22} />
+            </span>
+            <div>
+              <strong>记一个灵感 / Idea</strong>
+              <small>突然冒出想法，和 AI 聊聊存进灵感盒</small>
+            </div>
+            <ChevronRight size={18} />
+          </button>
+        )}
       </div>
     </Sheet>
   );

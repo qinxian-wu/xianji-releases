@@ -1,7 +1,9 @@
 import { Layers } from 'lucide-react';
 import { useState } from 'react';
+import { MAX_PINNED_TABS, navLayout } from '../../app/navItems';
+import { tabLabels } from '../../app/NavigationContext';
 import { moduleIds, moduleLabels } from '../../domain/modules';
-import type { Modules } from '../../domain/modules';
+import type { ModuleId, Modules } from '../../domain/modules';
 
 const descriptions = {
   rhythm: '纸条、财务进度、一周节律与温和回血',
@@ -17,13 +19,19 @@ export function ModuleSettings({
   modules,
   busy,
   onChange,
+  pinned = [],
+  onPinsChange,
 }: {
   modules: Modules;
   busy: boolean;
   onChange: (value: Modules) => Promise<void>;
+  pinned?: ModuleId[];
+  onPinsChange?: (next: ModuleId[]) => Promise<void>;
 }) {
   const [saving, setSaving] = useState(false),
     [error, setError] = useState('');
+  const enabled = moduleIds.filter(id => modules[id]);
+  const layout = navLayout(enabled, pinned);
   async function toggle(id: (typeof moduleIds)[number]) {
     setSaving(true);
     setError('');
@@ -31,6 +39,24 @@ export function ModuleSettings({
       await onChange({ ...modules, [id]: !modules[id] });
     } catch {
       setError('模块设置未保存，请重试');
+    } finally {
+      setSaving(false);
+    }
+  }
+  async function togglePin(id: ModuleId) {
+    if (!onPinsChange) return;
+    setSaving(true);
+    setError('');
+    try {
+      const clean = pinned.filter(x => modules[x]);
+      const next = clean.includes(id)
+        ? clean.filter(x => x !== id)
+        : clean.length >= MAX_PINNED_TABS
+          ? [...clean.slice(1), id]
+          : [...clean, id];
+      await onPinsChange(next);
+    } catch {
+      setError('底栏快捷位设置未保存，请重试');
     } finally {
       setSaving(false);
     }
@@ -65,6 +91,44 @@ export function ModuleSettings({
           </button>
         ))}
       </div>
+      {onPinsChange && enabled.length > 0 && (
+        <div className="nav-pins-box">
+          <div className="nav-pins-head">
+            <strong>底栏常驻快捷位（最多置顶 {MAX_PINNED_TABS} 个）</strong>
+            {pinned.length > 0 && (
+              <button
+                type="button"
+                className="text-button"
+                disabled={busy || saving}
+                onClick={() => void onPinsChange([])}
+              >
+                恢复默认
+              </button>
+            )}
+          </div>
+          <p className="field-hint">
+            当前底栏：{layout.visible.map(t => tabLabels[t]).join(' · ')}
+            {layout.overflow.length > 0 ? ' · 更多' : ''}
+          </p>
+          <div className="nav-pin-chips" role="group" aria-label="自定义底栏常驻模块">
+            {enabled.map(id => {
+              const isPinned = pinned.includes(id);
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={isPinned}
+                  className={isPinned ? 'is-pinned' : ''}
+                  disabled={busy || saving}
+                  onClick={() => void togglePin(id)}
+                >
+                  {tabLabels[id]}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
       <p className="field-hint">
         家教收款与账本保持关联：关闭记账时仍可登记辅导到账，重新开启后可查看完整收支。模块开关保存在本机。
       </p>

@@ -118,14 +118,16 @@
   align-items: center;
   gap: 10px;
   min-height: calc(var(--topbar-h) + var(--safe-top));
-  padding: var(--safe-top) calc(var(--gutter) - 6px) 0 var(--gutter);
+  padding: var(--safe-top) var(--gutter) 0 var(--gutter);
+  border-bottom: 1px solid var(--line);
   background: var(--bg);
 }
 .profile-button {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--card-border);
   border-radius: 50%;
   background: var(--surface-2);
   font-size: var(--fs-footnote);
@@ -136,8 +138,8 @@
   align-items: flex-end;
   gap: 3px;
   font-size: var(--fs-headline);
-  font-weight: 750;
-  letter-spacing: 0.06em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 .brand-dot {
   width: 5px;
@@ -149,15 +151,22 @@
 .topbar-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   margin-left: auto;
+}
+.new-record-button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--card-border);
+  background: var(--surface-2);
 }
 .assistant-button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   height: 36px;
-  padding: 0 14px 0 12px;
+  padding: 0 13px 0 11px;
+  border: 1px solid var(--card-border);
   border-radius: var(--r-pill);
   background: var(--surface-2);
   font-size: var(--fs-footnote);
@@ -198,8 +207,11 @@ html[data-theme='dark'] .demo-bar {
 
 /* ---------- Content ---------- */
 .main-content {
-  padding: 0 var(--gutter);
+  padding: 6px var(--gutter) 0;
   animation: fade-in 0.2s ease-out;
+}
+.page-stack > .filter-row {
+  margin: 0;
 }
 .page-end {
   margin: 40px 0 8px;
@@ -296,7 +308,7 @@ html[data-theme='dark'] .demo-bar {
   display: flex;
   align-items: stretch;
   height: calc(var(--nav-h) + var(--safe-bottom));
-  padding: 4px 4px var(--safe-bottom);
+  padding: 4px 6px var(--safe-bottom);
   border-top: 1px solid var(--line);
   background: var(--bg);
 }
@@ -311,6 +323,7 @@ html[data-theme='dark'] .demo-bar {
   color: var(--text-3);
   font-size: 11px;
   font-weight: 500;
+  text-align: center;
   border-radius: var(--r-md);
 }
 .bottom-nav > button.active {
@@ -349,9 +362,10 @@ html[data-theme='dark'] .demo-bar {
   gap: 4px;
   min-height: 56px;
   padding: 6px 6px 6px 14px;
+  border: 1px solid var(--emphasis-border);
   border-radius: var(--r-lg);
-  background: var(--ink);
-  color: var(--on-ink);
+  background: var(--emphasis);
+  color: var(--on-emphasis);
   box-shadow: var(--shadow-2);
   animation: bar-in 0.25s var(--ease);
 }
@@ -474,6 +488,7 @@ html[data-theme='dark'] .focus-bar-control {
   width: 100%;
   margin-bottom: 12px;
   padding: 14px 44px 14px 16px;
+  border: 1px solid var(--emphasis-border);
   border-radius: var(--r-lg);
   background: var(--emphasis);
   color: var(--on-emphasis);
@@ -545,8 +560,9 @@ html[data-theme='dark'] .focus-bar-control {
   align-items: flex-start;
   gap: 2px;
   min-width: 0;
-  min-height: 92px;
-  padding: 12px 12px 12px 14px;
+  min-height: 88px;
+  padding: 12px;
+  border: 1px solid var(--card-border);
   border-radius: var(--r-lg);
   background: var(--surface-2);
   text-align: left;
@@ -959,7 +975,13 @@ html[data-theme='dark'] .focus-bar-control {
   background: transparent !important;
 }
 .period-navigation .text-button {
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
   color: var(--text-2);
+  font-size: var(--fs-caption);
   font-weight: 500;
 }
 .period-range {
@@ -973,15 +995,12 @@ html[data-theme='dark'] .focus-bar-control {
 .ledger-summary {
   display: grid;
   gap: 6px;
-  margin-bottom: 16px;
-  padding: 18px 20px;
+  margin-bottom: 14px;
+  padding: 18px 18px 16px;
+  border: 1px solid var(--emphasis-border);
   border-radius: var(--r-lg);
-  background: var(--ink);
-  color: var(--on-ink);
-}
-html[data-theme='dark'] .ledger-summary {
-  background: var(--surface-2);
-  color: var(--text);
+  background: var(--emphasis);
+  color: var(--on-emphasis);
 }
 .ledger-top {
   display: flex;
@@ -991,7 +1010,7 @@ html[data-theme='dark'] .ledger-summary {
   opacity: 0.72;
 }
 .ledger-total {
-  font-size: 36px;
+  font-size: 34px;
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.02em;
@@ -1007,8 +1026,11 @@ html[data-theme='dark'] .ledger-summary {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 20px;
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
   font-size: var(--fs-footnote);
-  opacity: 0.85;
+  opacity: 0.88;
 }
 .ledger-bottom b {
   font-weight: 650;
@@ -1019,7 +1041,8 @@ html[data-theme='dark'] .ledger-summary {
 .ledger-scopes {
   margin: 12px 0;
 }
-.ledger-filter, .ledger-summary {
+.ledger-filter,
+.ledger-summary {
   scroll-margin-top: 12px;
 }
 .ledger-subtotal {
@@ -1027,7 +1050,8 @@ html[data-theme='dark'] .ledger-summary {
   color: var(--text-2);
 }
 .category-summary > button[aria-pressed='true'] {
-  color: var(--accent);
+  background: var(--surface-inset);
+  color: var(--accent-text);
 }
 .ledger-day > header {
   display: flex;
@@ -1040,7 +1064,7 @@ html[data-theme='dark'] .ledger-summary {
 }
 .category-summary {
   display: grid;
-  gap: 4px;
+  gap: 6px;
   margin-top: 4px;
 }
 .category-summary h2 {
@@ -1051,32 +1075,45 @@ html[data-theme='dark'] .ledger-summary {
 }
 .category-summary > button {
   display: grid;
-  grid-template-columns: minmax(72px, auto) 1fr auto;
-  align-items: center;
-  gap: 10px;
-  min-height: 40px;
+  gap: 6px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 8px;
+  margin: 0 -8px;
+  border-radius: var(--r-sm);
   text-align: left;
   font-size: var(--fs-footnote);
+}
+.category-summary-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.category-summary-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .category-summary > button small {
   margin-left: 6px;
   color: var(--text-3);
 }
 .category-bar {
-  height: 6px;
-  border-radius: 3px;
+  height: 5px;
+  border-radius: var(--r-pill);
   background: var(--surface-3);
   overflow: hidden;
 }
 .category-bar i {
   display: block;
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--r-pill);
   background: var(--accent);
 }
 .category-summary > button strong {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 /* ---------- Record form extras ---------- */

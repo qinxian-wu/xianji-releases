@@ -29,6 +29,7 @@ import { useRecordCommands } from '../records/useRecordCommands';
 import { useAssistantSession } from '../assistant/AssistantSession';
 import { FocusBackgroundControls, FocusMusicControls } from './FocusExperience';
 import { useFocus } from './FocusController';
+import type { FocusPrefill } from './FocusController';
 import { FocusNative, focusNativeAvailable, syncFocus } from './focusNative';
 import type { FocusConfig } from './focusNative';
 import '../fitness/wellness.css';
@@ -59,6 +60,7 @@ export function FocusPage() {
   const [editor, setEditor] = useState<{
     mode: 'session' | 'template';
     template?: FocusTemplate;
+    prefill?: FocusPrefill;
   } | null>(null);
   const [detail, setDetail] = useState<string | null>(null);
   const [day, setDay] = useState(localDay());
@@ -69,7 +71,8 @@ export function FocusPage() {
   useEffect(() => {
     if (focus.editorRequest) {
       setView('timer');
-      setEditor({ mode: 'session' });
+      setEditor({ mode: 'session', prefill: focus.prefill ?? undefined });
+      if (focus.prefill) focus.clearPrefill();
     }
   }, [focus.editorRequest]);
   const range = ledgerRange(day, period);
@@ -158,6 +161,7 @@ export function FocusPage() {
                   fill="none"
                   stroke="var(--accent)"
                   strokeWidth="6"
+                  strokeOpacity={latest && focusSeconds(latest, now) > 0 ? 1 : 0}
                   pathLength="100"
                   strokeDasharray={`${latest ? Math.min(100, (focusSeconds(latest, now) / latest.targetSeconds) * 100) : 0} 100`}
                   strokeLinecap="round"
@@ -578,6 +582,7 @@ export function FocusPage() {
             tasksEnabled={modules.tasks}
             db={db}
             template={editor.template}
+            prefill={editor.prefill}
             mode={editor.mode}
             busy={lock}
             save={async input => {
@@ -700,6 +705,7 @@ export function FocusPage() {
 function FocusForm({
   db,
   template,
+  prefill,
   mode,
   busy,
   save,
@@ -709,6 +715,7 @@ function FocusForm({
   tasksEnabled: boolean;
   db: Database;
   template?: FocusTemplate;
+  prefill?: FocusPrefill;
   mode: 'session' | 'template';
   busy: boolean;
   save: (input: unknown) => Promise<void>;
@@ -754,7 +761,7 @@ function FocusForm({
           required
           maxLength={160}
           placeholder="例如：背单词"
-          defaultValue={template?.title ?? ''}
+          defaultValue={prefill?.title ?? template?.title ?? ''}
         />
       </label>
       <label>
@@ -767,7 +774,7 @@ function FocusForm({
           step="0.1"
           max="1440"
           required
-          defaultValue={template?.durationMinutes ?? 25}
+          defaultValue={prefill?.durationMinutes ?? template?.durationMinutes ?? 25}
         />
       </label>
       <ChoicePicker
@@ -798,7 +805,11 @@ function FocusForm({
       )}
       <label>
         备注
-        <textarea name="note" maxLength={2000} defaultValue={template?.note ?? ''} />
+        <textarea
+          name="note"
+          maxLength={2000}
+          defaultValue={prefill?.note ?? template?.note ?? ''}
+        />
       </label>
       {error && (
         <p role="alert" className="error-text">

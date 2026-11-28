@@ -1,6 +1,7 @@
 .distribution-card {
-  margin: 20px 0 8px;
+  margin: 16px 0 8px;
   padding: 16px;
+  border: 1px solid var(--card-border);
   border-radius: var(--r-lg);
   background: var(--surface-2);
 }
@@ -17,21 +18,35 @@
 .distribution-toggle {
   display: inline-flex;
   padding: 2px;
+  border: 1px solid var(--card-border);
   border-radius: 9px;
   background: var(--surface-3);
 }
+html[data-theme='dark'] .distribution-toggle {
+  background: var(--bg);
+  border-color: var(--line);
+}
 .distribution-toggle button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 28px;
   padding: 3px 10px;
   border-radius: 7px;
   color: var(--text-2);
   font-size: var(--fs-caption);
   font-weight: 500;
+  text-align: center;
 }
 .distribution-toggle button[aria-pressed='true'] {
   background: var(--surface);
   color: var(--text);
   font-weight: 600;
+  box-shadow: var(--shadow-1);
+}
+html[data-theme='dark'] .distribution-toggle button[aria-pressed='true'] {
+  background: var(--surface-3);
+  color: var(--text);
 }
 .distribution-scope {
   margin: 4px 0 10px;
@@ -42,10 +57,14 @@
 .distribution-card .choice-field {
   margin-bottom: 10px;
 }
+.distribution-card .choice-trigger {
+  background: var(--surface-inset);
+  border-color: var(--line);
+}
 .distribution-ring {
   position: relative;
-  width: min(200px, 64vw);
-  margin: 8px auto 12px;
+  width: min(184px, 56vw);
+  margin: 6px auto 12px;
 }
 .distribution-ring svg {
   display: block;

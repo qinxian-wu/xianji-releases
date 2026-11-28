@@ -41,7 +41,7 @@ export function PersonalRuleSettings({ disabled }: { disabled: boolean }) {
     <details className="disclosure">
       <summary>助手个人规则</summary>
       <p className="field-hint">
-        每行一条，删去一行即可移除。规则保存在本机，使用助手时会随请求发给所选模型。也可以在聊天里发送“记住：规则内容”。
+        每行一条，删去一行即可移除。规则保存在本机，使用助手（以及开启联动的日记对话/成篇）时会随请求发给所选模型。也可以在聊天里发送“记住：规则内容”。
       </p>
       <label>
         个人规则

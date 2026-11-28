@@ -20,6 +20,7 @@ import {
 import type { FocusConfig, FocusStatus } from './focusNative';
 
 export type FocusCommand = 'pause' | 'resume' | 'finish' | 'cancel';
+export type FocusPrefill = { title: string; durationMinutes: number; note?: string };
 export type MusicControls = {
   config: FocusConfig;
   disabled: boolean;
@@ -55,7 +56,10 @@ type FocusController = {
   closeImmersive: () => void;
   /** Incremented to ask the focus page to open its "new session" editor. */
   editorRequest: number;
+  prefill: FocusPrefill | null;
   requestEditor: () => void;
+  openPrefilledEditor: (prefill: FocusPrefill) => void;
+  clearPrefill: () => void;
   /** Runs one focus action at a time and shows its error inline. */
   act: (action: () => Promise<void>) => Promise<void>;
   save: (next: Database, label: string) => Promise<void>;
@@ -73,6 +77,7 @@ export function useFocus() {
   if (!value) throw Error('FocusProvider missing');
   return value;
 }
+export const useOptionalFocus = () => useContext(FocusContext);
 
 export const commandLabels: Record<FocusCommand, string> = {
   pause: '暂停',
@@ -92,6 +97,7 @@ export function FocusProvider({ children }: { children: ReactNode }) {
   const [localBusy, setLocalBusy] = useState(false);
   const [immersive, setImmersive] = useState(false);
   const [editorRequest, setEditorRequest] = useState(0);
+  const [prefill, setPrefill] = useState<FocusPrefill | null>(null);
   const current = modules.focus ? currentFocus(db, now) : undefined;
   const latest = current ?? db.focusSessions[db.focusSessions.length - 1];
   const lock = busy || localBusy;
@@ -277,7 +283,16 @@ export function FocusProvider({ children }: { children: ReactNode }) {
       openImmersive: () => setImmersive(true),
       closeImmersive: () => setImmersive(false),
       editorRequest,
-      requestEditor: () => setEditorRequest(value => value + 1),
+      prefill,
+      requestEditor: () => {
+        setPrefill(null);
+        setEditorRequest(value => value + 1);
+      },
+      openPrefilledEditor: next => {
+        setPrefill(next);
+        setEditorRequest(value => value + 1);
+      },
+      clearPrefill: () => setPrefill(null),
       act,
       save,
       command,
@@ -302,6 +317,7 @@ export function FocusProvider({ children }: { children: ReactNode }) {
       background,
       immersive,
       editorRequest,
+      prefill,
       act,
       save,
       command,

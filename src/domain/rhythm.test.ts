@@ -1,17 +1,24 @@
 import { describe, expect, it } from 'vitest';
 import { databaseSchema, emptyDatabase, saveRecord, recordInput } from './domain';
 import {
+  addDiaryFragment,
   addRhythmEntry,
   applyDayTemplate,
   completeMeditation,
   dailySnapshot,
   dayPlan,
   financeSummary,
+  markFragmentsUsed,
   migrateRhythm,
+  removeDiaryFragment,
+  removeDraftSession,
+  removeIdea,
   rhythmOf,
   saveDiary,
+  saveIdea,
   toggleCheck,
   updateRhythm,
+  upsertDraftSession,
   weekStart,
 } from './rhythm';
 import { recordOperation, reverseOperation, mergeStagedDatabase } from './operations';
@@ -253,5 +260,101 @@ describe('日模板、每日打卡与日记', () => {
       current.diaries![0].id,
     ).db;
     expect(() => reverseOperation(edited, journal.operation!.id)).toThrow('后来已被修改');
+  });
+  it('碎片胶囊、对话草稿、人格成篇标记可完整备份，并兼容 0.9.0 无新字段旧备份', () => {
+    let db = addDiaryFragment(emptyDatabase(), {
+      date: day,
+      text: '路边阳光很好',
+      at: `${day}T12:00:00.000Z`,
+    }).db;
+    const fragId = db.rhythm!.diaryFragments![0].id;
+    db = upsertDraftSession(db, {
+      id: `draft-${day}`,
+      date: day,
+      personaId: 'gentle-friend',
+      messages: [],
+      capturedNotes: [{ id: 'n1', text: '阳光很好', at: `${day}T21:00:00.000Z` }],
+      createdAt: `${day}T21:00:00.000Z`,
+      updatedAt: `${day}T21:00:00.000Z`,
+    });
+    const saved = saveDiary(db, {
+      date: day,
+      content: '今天阳光不错。',
+      moodScore: 4,
+      tags: ['散步'],
+      mode: 'dialogue',
+      personaId: 'gentle-friend',
+      sourceFragments: [fragId],
+    });
+    let next = markFragmentsUsed(saved.db, [fragId], saved.entry.id);
+    next = removeDraftSession(next, `draft-${day}`);
+    const parsed = databaseSchema.parse(JSON.parse(JSON.stringify(next)));
+    expect(parsed.rhythm?.diaryFragments?.[0].usedInDiaryId).toBe(saved.entry.id);
+    expect(parsed.rhythm?.diaryDraftSessions).toEqual([]);
+    expect(parsed.diaries?.[0].mode).toBe('dialogue');
+
+    next = removeDiaryFragment(next, fragId);
+    expect(next.rhythm?.diaryFragments).toEqual([]);
+
+    // 0.9.0 无新版字段旧备份可无损通过
+    const legacy = saveDiary(emptyDatabase(), {
+      date: day,
+      content: '0.9.0 原生记录',
+      moodScore: 3,
+      tags: [],
+    }).db;
+    expect(databaseSchema.parse(JSON.parse(JSON.stringify(legacy))).diaries?.[0].content).toBe(
+      '0.9.0 原生记录',
+    );
+  });
+  it('灵感 Idea 与创意对话草稿可独立保存、更新状态与删除，不混入日记表', () => {
+    let db = upsertDraftSession(emptyDatabase(), {
+      id: 'draft-idea',
+      kind: 'idea',
+      date: day,
+      personaId: 'clear-coach',
+      messages: [
+        {
+          id: 'im1',
+          role: 'user',
+          content: '想做一个按语感写日记的小功能',
+          at: `${day}T14:00:00.000Z`,
+          status: 'complete',
+          references: [],
+        },
+      ],
+      capturedNotes: [],
+      createdAt: `${day}T14:00:00.000Z`,
+      updatedAt: `${day}T14:00:00.000Z`,
+    });
+    const saved = saveIdea(db, {
+      title: '语感保真日记模式',
+      content: '先口述对话，再按本人句式与习惯整理成篇。',
+      tags: ['产品', 'AI'],
+      status: 'spark',
+      personaId: 'clear-coach',
+      sourceDate: day,
+      chatHistory: db.rhythm!.diaryDraftSessions![0].messages,
+    });
+    expect(saved.db.diaries ?? []).toHaveLength(0);
+    expect(saved.db.rhythm?.diaryIdeas).toHaveLength(1);
+
+    const updated = saveIdea(
+      saved.db,
+      {
+        title: saved.idea.title,
+        content: saved.idea.content,
+        tags: saved.idea.tags,
+        status: 'exploring',
+      },
+      saved.idea.id,
+    );
+    expect(updated.idea.status).toBe('exploring');
+    expect(updated.idea.chatHistory).toHaveLength(1);
+    const parsed = databaseSchema.parse(JSON.parse(JSON.stringify(updated.db)));
+    expect(parsed.rhythm?.diaryIdeas?.[0].title).toBe('语感保真日记模式');
+
+    const cleared = removeIdea(updated.db, saved.idea.id);
+    expect(cleared.rhythm?.diaryIdeas).toEqual([]);
   });
 });
