@@ -1,3 +1,4 @@
+import { diaryLocalTime } from '../domain/diaryTime';
 import type { Diary, DiaryFragment, DiaryPersona, DiaryWritingRules } from '../domain/rhythmSchema';
 import { offsetDay } from '../domain/domain';
 
@@ -278,7 +279,7 @@ export function buildDialogueContext({
       date,
       snapshot: hideMoney ? safeSnapshot : { ...safeSnapshot, netCents, balanceCents },
       fragments: todayFragments.map(f => ({
-        at: f.at.slice(11, 16) || f.at,
+        at: diaryLocalTime(f.at) || f.at,
         text: f.text,
         used: !!f.usedInDiaryId,
       })),

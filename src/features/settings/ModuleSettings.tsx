@@ -44,16 +44,19 @@ export function ModuleSettings({
     }
   }
   async function togglePin(id: ModuleId) {
+    const clean = pinned.filter(x => modules[x]);
+    const next = clean.includes(id)
+      ? clean.filter(x => x !== id)
+      : clean.length >= MAX_PINNED_TABS
+        ? [...clean.slice(1), id]
+        : [...clean, id];
+    await savePins(next);
+  }
+  async function savePins(next: ModuleId[]) {
     if (!onPinsChange) return;
     setSaving(true);
     setError('');
     try {
-      const clean = pinned.filter(x => modules[x]);
-      const next = clean.includes(id)
-        ? clean.filter(x => x !== id)
-        : clean.length >= MAX_PINNED_TABS
-          ? [...clean.slice(1), id]
-          : [...clean, id];
       await onPinsChange(next);
     } catch {
       setError('底栏快捷位设置未保存，请重试');
@@ -100,7 +103,7 @@ export function ModuleSettings({
                 type="button"
                 className="text-button"
                 disabled={busy || saving}
-                onClick={() => void onPinsChange([])}
+                onClick={() => void savePins([])}
               >
                 恢复默认
               </button>

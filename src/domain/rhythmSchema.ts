@@ -116,6 +116,7 @@ export const diaryDraftSessionSchema = z
     personaId: z.string().min(1).max(100),
     messages: z.array(diaryMessageSchema).max(1000).default([]),
     capturedNotes: z.array(diaryCapturedNoteSchema).max(100).default([]),
+    charges: z.array(diaryChargeSchema).max(100).optional(),
     createdAt: z.string(),
     updatedAt: z.string(),
   })

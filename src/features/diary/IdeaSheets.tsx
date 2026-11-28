@@ -14,7 +14,7 @@ import { readRules } from '../../assistant/personalRules';
 import type { CallCharge } from '../../assistant/billing';
 import { ChoicePicker } from '../../ui/ChoicePicker';
 import { Sheet } from '../../ui/Sheet';
-import { DraftForm, useDraftStatus } from '../../ui/draftState';
+import { DraftForm, DraftStatus } from '../../ui/draftState';
 import { UsageDetails } from '../assistant/UsageDetails';
 import { Confirm, ErrorNotice, useRhythmActions } from '../rhythm/shared';
 
@@ -97,7 +97,6 @@ export function IdeaDialogueSheet({
   const latestDraftRef = useRef(currentDraft);
   latestDraftRef.current = currentDraft;
 
-  useDraftStatus({ dirty: !!input || !!ideaPreview || !!unsaved, saving: running || extractBusy });
   useEffect(() => {
     return () => {
       chatController.current?.abort();
@@ -336,9 +335,6 @@ export function IdeaDialogueSheet({
         signal: abort.signal,
         rates: c.app.rates,
       });
-      const turnCharges = latestMessagesRef.current
-        .map(m => m.charge)
-        .filter((x): x is NonNullable<typeof x> => !!x);
       setIdeaPreview({
         title: result.title,
         content: result.nextStep
@@ -346,7 +342,7 @@ export function IdeaDialogueSheet({
           : result.content,
         status: existingIdea?.status ?? 'spark',
         tagsText: result.tags.join('，'),
-        charges: [...turnCharges, result.charge],
+        charges: [result.charge],
       });
     } catch (e) {
       if (!abort.signal.aborted) c.setError(e instanceof Error ? e.message : '灵感整理失败');
@@ -403,6 +399,7 @@ export function IdeaDialogueSheet({
       protectChanges
       saving={c.saving || running || extractBusy}
     >
+      <DraftStatus dirty={!!input || !!ideaPreview || !!unsaved} />
       <div className="rhythm-form">
         <div className="dialogue-topbar">
           <div className="persona-strip" role="radiogroup" aria-label="选择灵感碰撞性格">
@@ -835,7 +832,12 @@ export function IdeaDetailSheet({
           )}
         </div>
 
-        {idea.charges && idea.charges.length > 0 && <UsageDetails calls={idea.charges} />}
+        <UsageDetails
+          calls={[
+            ...(idea.charges ?? []),
+            ...idea.chatHistory.flatMap(message => (message.charge ? [message.charge] : [])),
+          ]}
+        />
 
         {idea.chatHistory.length > 0 && (
           <details className="diary-snapshot">

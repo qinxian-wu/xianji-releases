@@ -1,3 +1,4 @@
+import { diaryLocalTime } from '../domain/diaryTime';
 import { z } from 'zod';
 import type { AiConfig } from './providers';
 import type {
@@ -383,7 +384,7 @@ export async function composeDiaryFromDialogue({
             ? existingDiaryContent.slice(-1200)
             : undefined,
           userStyleSamples: writingRules.useStyleSamples ? styleSamples : [],
-          daytimeFragments: fragments.map(f => ({ at: f.at.slice(11, 16), text: f.text })),
+          daytimeFragments: fragments.map(f => ({ at: diaryLocalTime(f.at), text: f.text })),
           capturedNotes: capturedNotes.map(n => n.text),
           dialogue: messages
             .filter(m => m.status === 'complete')

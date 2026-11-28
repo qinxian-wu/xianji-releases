@@ -1,3 +1,4 @@
+import { diaryLocalTime } from '../../domain/diaryTime';
 import { useEffect, useRef, useState } from 'react';
 import { SlidersHorizontal, Sparkles } from 'lucide-react';
 import { newId } from '../../domain/domain';
@@ -23,7 +24,7 @@ import { readRules } from '../../assistant/personalRules';
 import type { CallCharge } from '../../assistant/billing';
 import { ChoicePicker } from '../../ui/ChoicePicker';
 import { Sheet } from '../../ui/Sheet';
-import { useDraftStatus } from '../../ui/draftState';
+import { DraftStatus } from '../../ui/draftState';
 import { UsageDetails } from '../assistant/UsageDetails';
 import { Confirm, ErrorNotice, useRhythmActions } from '../rhythm/shared';
 
@@ -46,7 +47,9 @@ export function DiaryDialogueSheet({
 }) {
   const c = useRhythmActions();
   const personas = allDiaryPersonas(c.r);
-  const existingSession = (c.r.diaryDraftSessions ?? []).find(s => s.date === date);
+  const existingSession = (c.r.diaryDraftSessions ?? []).find(
+    s => s.date === date && s.kind !== 'idea',
+  );
   const todayEntry = (c.app.db.diaries ?? []).find(d => d.date === date);
   const todayFragments = (c.r.diaryFragments ?? []).filter(f => f.date === date);
   const writingRules = writingRulesOf(c.r);
@@ -73,6 +76,7 @@ export function DiaryDialogueSheet({
   const [captureBusy, setCaptureBusy] = useState(false);
   const [composeBusy, setComposeBusy] = useState(false);
   const [ideaBusy, setIdeaBusy] = useState(false);
+  const aiBusy = running || captureBusy || composeBusy || ideaBusy;
   const [resetConfirm, setResetConfirm] = useState(false);
   const [unsaved, setUnsaved] = useState<{
     id: string;
@@ -99,7 +103,6 @@ export function DiaryDialogueSheet({
   const latestSessionRef = useRef(session);
   latestSessionRef.current = session;
 
-  useDraftStatus({ dirty: !!input || !!draftPreview || !!unsaved, saving: running || composeBusy });
   useEffect(() => {
     return () => {
       chatController.current?.abort();
@@ -164,7 +167,7 @@ export function DiaryDialogueSheet({
   }
 
   async function sendTurn(text: string) {
-    if (chatController.current || unsaved || !text.trim()) return;
+    if (chatController.current || taskController.current || unsaved || !text.trim()) return;
     if (c.app.demo) {
       c.setError('示例模式不发送对话到 AI');
       return;
@@ -327,25 +330,21 @@ export function DiaryDialogueSheet({
         signal: abort.signal,
         rates: c.app.rates,
       });
-      if (!result.notes.length) {
-        c.app.notify('当前对话里的细节都已捕捉过了');
-      } else {
-        const existingSet = new Set(latestSessionRef.current.capturedNotes.map(n => n.text));
-        const added = result.notes
+      await c.save(db => {
+        const current = db.rhythm?.diaryDraftSessions?.find(s => s.id === session.id);
+        if (!current) throw Error('草稿已清空，未写回细节');
+        const existingSet = new Set(current.capturedNotes.map(n => n.text));
+        const added = [...new Set(result.notes)]
           .filter(text => !existingSet.has(text))
           .map(text => ({ id: newId(), text, at: new Date().toISOString() }));
-        if (added.length) {
-          await c.save(
-            db =>
-              upsertDraftSession(db, {
-                ...latestSessionRef.current,
-                capturedNotes: [...latestSessionRef.current.capturedNotes, ...added],
-                updatedAt: new Date().toISOString(),
-              }),
-            '捕捉字里行间细节',
-          );
-        }
-      }
+        return upsertDraftSession(db, {
+          ...current,
+          capturedNotes: [...current.capturedNotes, ...added],
+          charges: [...(current.charges ?? []), result.charge].slice(-100),
+          updatedAt: new Date().toISOString(),
+        });
+      }, '捕捉字里行间细节');
+      if (!result.notes.length) c.app.notify('当前对话里的细节都已捕捉过了');
     } catch (e) {
       if (!abort.signal.aborted) c.setError(e instanceof Error ? e.message : '细节捕捉失败');
     } finally {
@@ -390,7 +389,7 @@ export function DiaryDialogueSheet({
         moodScore: result.moodScore,
         tagsText: result.tags.join('，'),
         highlights: result.highlights,
-        charges: [...turnCharges, result.charge],
+        charges: [...turnCharges, ...(latestSessionRef.current.charges ?? []), result.charge],
       });
     } catch (e) {
       if (!abort.signal.aborted) c.setError(e instanceof Error ? e.message : '整理成篇失败');
@@ -515,8 +514,11 @@ export function DiaryDialogueSheet({
       title={`和 AI 聊今天 · ${date}`}
       close={close}
       protectChanges
-      saving={c.saving || running || composeBusy}
+      saving={c.saving || running || composeBusy || captureBusy || ideaBusy}
     >
+      <DraftStatus
+        dirty={!!input || !!manualNote || !!draftPreview || !!extractedIdea || !!unsaved}
+      />
       <div className="rhythm-form">
         <div className="dialogue-topbar">
           <div className="persona-strip" role="radiogroup" aria-label="选择日记对话性格">
@@ -525,7 +527,7 @@ export function DiaryDialogueSheet({
                 key={p.id}
                 type="button"
                 className={activePersona.id === p.id ? 'selected' : ''}
-                disabled={running || c.saving}
+                disabled={aiBusy || c.saving}
                 onClick={() => void switchPersona(p.id)}
               >
                 {p.name}
@@ -543,7 +545,7 @@ export function DiaryDialogueSheet({
             <div className="diary-tags">
               {todayFragments.map(f => (
                 <span key={f.id}>
-                  {f.at.slice(11, 16)} {f.text}
+                  {diaryLocalTime(f.at)} {f.text}
                 </span>
               ))}
             </div>
@@ -652,12 +654,7 @@ export function DiaryDialogueSheet({
             <button
               type="button"
               className="secondary-button"
-              disabled={
-                captureBusy ||
-                running ||
-                c.app.demo ||
-                !session.messages.some(m => m.role === 'user')
-              }
+              disabled={aiBusy || c.app.demo || !session.messages.some(m => m.role === 'user')}
               onClick={() => void runCaptureDetails()}
             >
               <Sparkles size={14} /> {captureBusy ? '正在捕捉细节…' : '从对话中捕捉新细节'}
@@ -666,13 +663,14 @@ export function DiaryDialogueSheet({
         </details>
 
         <ErrorNotice error={c.error} />
+        <UsageDetails calls={session.charges ?? []} />
 
         <div className="diary-compose">
           <label className="rhythm-check">
             <input
               type="checkbox"
               checked={c.r.diaryPrivacy}
-              disabled={running || c.saving}
+              disabled={aiBusy || c.saving}
               onChange={e =>
                 void c.act(() =>
                   c.change(r => {
@@ -695,7 +693,7 @@ export function DiaryDialogueSheet({
             <button
               type="button"
               className="primary-button"
-              disabled={running || !!unsaved || !input.trim() || c.app.demo}
+              disabled={aiBusy || !!unsaved || !input.trim() || c.app.demo}
               onClick={() => void sendTurn(input)}
             >
               发送
@@ -712,7 +710,7 @@ export function DiaryDialogueSheet({
             <button
               type="button"
               className="secondary-button"
-              disabled={running || !existingSession}
+              disabled={aiBusy || !existingSession}
               onClick={() => setResetConfirm(true)}
             >
               清空草稿
@@ -724,7 +722,7 @@ export function DiaryDialogueSheet({
           <button
             type="button"
             className="primary-button"
-            disabled={composeBusy || running || c.app.demo}
+            disabled={aiBusy || c.app.demo}
             onClick={() => void runCompose(false)}
           >
             {composeBusy ? '正在按你的语气整理成篇…' : '用我的语气整理成今日日记'}
@@ -733,7 +731,7 @@ export function DiaryDialogueSheet({
             <button
               type="button"
               className="secondary-button"
-              disabled={composeBusy || running || c.app.demo}
+              disabled={aiBusy || c.app.demo}
               onClick={() => void runCompose(true)}
             >
               生成一段追加到已有日记
@@ -742,7 +740,7 @@ export function DiaryDialogueSheet({
           <button
             type="button"
             className="text-button"
-            disabled={ideaBusy || running || c.app.demo}
+            disabled={aiBusy || c.app.demo}
             onClick={() => void runExtractIdeaFromChat()}
           >
             {ideaBusy ? '正在分离提取灵感…' : '把刚聊到的 Idea 单独存进灵感盒'}

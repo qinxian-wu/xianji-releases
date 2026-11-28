@@ -148,7 +148,17 @@ export async function streamChat(
     if (requested && options?.onCharge) {
       options.onCharge(
         chargeCall(
-          parser.usage ? { usage: parser.usage } : null,
+          parser.usage
+            ? {
+                usage: {
+                  prompt_tokens: parser.usage.input,
+                  completion_tokens: parser.usage.output,
+                  ...(parser.usage.cached !== null
+                    ? { prompt_cache_hit_tokens: parser.usage.cached }
+                    : {}),
+                },
+              }
+            : null,
           validated,
           options.rates ?? {},
           start,

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Download, Plus, Sparkles, Trash2, Upload } from 'lucide-react';
 import {
   allDiaryPersonas,
@@ -14,6 +14,7 @@ import { extractStyleMemories } from '../../assistant/diaryAi';
 import type { CallCharge } from '../../assistant/billing';
 import { exportTextFile } from '../../data/backup';
 import { Sheet } from '../../ui/Sheet';
+import { DraftStatus } from '../../ui/draftState';
 import { UsageDetails } from '../assistant/UsageDetails';
 import { Confirm, ErrorNotice, useRhythmActions } from '../rhythm/shared';
 
@@ -73,6 +74,17 @@ export function DiaryStudioSheet({
   const [extracted, setExtracted] = useState<string[]>([]);
   const [extractCharge, setExtractCharge] = useState<CallCharge | null>(null);
   const controllerRef = useRef<AbortController | null>(null);
+  useEffect(() => () => controllerRef.current?.abort(), []);
+  const rulesDirty =
+    fidelity !== savedRules.fidelity ||
+    preserveCatchphrases !== savedRules.preserveCatchphrases ||
+    avoidPreaching !== savedRules.avoidPreaching ||
+    useStyleSamples !== savedRules.useStyleSamples ||
+    usePersonalRules !== savedRules.usePersonalRules ||
+    customRulesText !== savedRules.customRules.join('\n');
+  const personaDirty =
+    !!editing &&
+    JSON.stringify(editing) !== JSON.stringify(personas.find(p => p.id === editing.id));
 
   async function selectPersona(id: string) {
     await c.act(() =>
@@ -83,8 +95,8 @@ export function DiaryStudioSheet({
   }
 
   async function savePersona(input: DiaryPersona) {
-    const parsed = diaryPersonaSchema.parse({ ...input, builtIn: false });
     await c.act(async () => {
+      const parsed = diaryPersonaSchema.parse({ ...input, builtIn: false });
       await c.change(r => {
         const list = r.diaryPersonas ?? [];
         r.diaryPersonas = [...list.filter(p => p.id !== parsed.id), parsed];
@@ -113,10 +125,12 @@ export function DiaryStudioSheet({
       c.setError('性格卡文件过大（上限 2MB）');
       return;
     }
-    const text = await file.text();
-    setImportText(text);
-    setImporting(true);
-    if (fileRef.current) fileRef.current.value = '';
+    await c.act(async () => {
+      const text = await file.text();
+      setImportText(text);
+      setImporting(true);
+      if (fileRef.current) fileRef.current.value = '';
+    });
   }
 
   async function saveRules() {
@@ -128,19 +142,20 @@ export function DiaryStudioSheet({
           .filter(Boolean),
       ),
     ];
-    const next = diaryWritingRulesSchema.parse({
-      ...savedRules,
-      fidelity,
-      preserveCatchphrases,
-      avoidPreaching,
-      useStyleSamples,
-      usePersonalRules,
-      customRules,
-    });
     await c.act(async () => {
+      const next = diaryWritingRulesSchema.parse({
+        ...savedRules,
+        fidelity,
+        preserveCatchphrases,
+        avoidPreaching,
+        useStyleSamples,
+        usePersonalRules,
+        customRules,
+      });
       await c.change(r => {
         r.diaryWritingRules = next;
       }, '保存日记成篇规则');
+      setCustomRulesText(next.customRules.join('\n'));
       setRulesSavedHint('规则已保存，下次对话和成篇时生效。');
     });
   }
@@ -148,11 +163,16 @@ export function DiaryStudioSheet({
   async function addStyleMemory(text: string) {
     const clean = text.trim();
     if (!clean) return;
-    const nextMemories = [...new Set([...savedRules.styleMemories, clean])].slice(0, 20);
-    const next = diaryWritingRulesSchema.parse({ ...savedRules, styleMemories: nextMemories });
     await c.act(async () => {
       await c.change(r => {
-        r.diaryWritingRules = next;
+        const current = writingRulesOf(r);
+        if (current.styleMemories.length >= 20 && !current.styleMemories.includes(clean)) {
+          throw Error('表达记忆最多 20 条，请先移除一条再添加');
+        }
+        r.diaryWritingRules = diaryWritingRulesSchema.parse({
+          ...current,
+          styleMemories: [...new Set([...current.styleMemories, clean])],
+        });
       }, '添加表达习惯记忆');
       setNewMemory('');
       setExtracted(prev => prev.filter(item => item !== clean));
@@ -201,6 +221,9 @@ export function DiaryStudioSheet({
 
   return (
     <Sheet title="日记性格与写作规则" close={close} protectChanges saving={c.saving || extractBusy}>
+      <DraftStatus
+        dirty={rulesDirty || personaDirty || !!importText || !!newMemory || extracted.length > 0}
+      />
       <div className="rhythm-form">
         <div className="segmented" role="tablist" aria-label="性格与规则分区">
           {(
@@ -263,11 +286,13 @@ export function DiaryStudioSheet({
                         type="button"
                         className="text-button"
                         onClick={() =>
-                          void exportTextFile(
-                            JSON.stringify(exportPersonaAsCardV3(p), null, 2),
-                            `${p.name}-chara-v3.json`,
-                            'application/json',
-                            '导出性格卡',
+                          void c.act(() =>
+                            exportTextFile(
+                              JSON.stringify(exportPersonaAsCardV3(p), null, 2),
+                              `${p.name}-chara-v3.json`,
+                              'application/json',
+                              '导出性格卡',
+                            ),
                           )
                         }
                       >
@@ -640,18 +665,22 @@ export function DiaryStudioSheet({
                     className="text-button"
                     disabled={c.saving}
                     onClick={async () => {
-                      const merged = [
-                        ...new Set([...savedRules.styleMemories, ...extracted]),
-                      ].slice(0, 20);
-                      const next = diaryWritingRulesSchema.parse({
-                        ...savedRules,
-                        styleMemories: merged,
-                      });
                       await c.act(async () => {
+                        let retained: string[] = [];
                         await c.change(r => {
-                          r.diaryWritingRules = next;
+                          const current = writingRulesOf(r);
+                          if (current.styleMemories.length >= 20)
+                            throw Error('表达记忆最多 20 条，请先移除一条再添加');
+                          retained = [...new Set([...current.styleMemories, ...extracted])].slice(
+                            0,
+                            20,
+                          );
+                          r.diaryWritingRules = diaryWritingRulesSchema.parse({
+                            ...current,
+                            styleMemories: retained,
+                          });
                         }, '批量加入表达习惯记忆');
-                        setExtracted([]);
+                        setExtracted(items => items.filter(item => !retained.includes(item)));
                       });
                     }}
                   >

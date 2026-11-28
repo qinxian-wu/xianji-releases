@@ -50,6 +50,11 @@ export function useDraftStatus(value: Draft) {
   });
   useLayoutEffect(() => () => registry?.remove(id), [registry, id]);
 }
+/** Place inside a Sheet so its close guard owns this state. */
+export function DraftStatus(value: Draft) {
+  useDraftStatus(value);
+  return null;
+}
 export function useDraftValue(value: unknown) {
   const inForm = useContext(InDraftForm);
   const registry = useContext(DraftRegistry);

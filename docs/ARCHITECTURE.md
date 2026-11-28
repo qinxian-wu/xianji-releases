@@ -15,7 +15,7 @@ React + TypeScript + Vite构建网页层，Capacitor承载Android插件。数据
 | android/app/src/main | 原生存储、加密、分享/导出、通知、计时、媒体、窗口与系统能力 |
 | android/app/src/androidTest | 隔离设备测试、升级与原生专项；数据为合成样本 |
 | public | 网页静态资源、背景、第三方声明 |
-| scripts | Android构建、身份兼容检查、验包、设备验收和桌面交付 |
+| scripts | Android构建、身份兼容检查、验包、设备验收与历史交付工具 |
 
 业务库保留原存储键并校验版本；金额使用整数分。工具执行遵循本轮查询结果、最终提交、失败回滚和冲突核对；删除需本机确认。模块关闭不删除数据，家教收款与账本关联保持一致。聊天/问题记录使用应用私有文档存储；Key使用Android安全存储，不能混入普通业务备份。
 
@@ -28,3 +28,6 @@ React + TypeScript + Vite构建网页层，Capacitor承载Android插件。数据
 `src/features/rhythm`、`src/features/diary` 复用导航、主题、Sheet、草稿保护与统一写入/撤销。异步回复和冥想完成通过 `editDatabase` 串行合并最新库，避免覆盖用户同时进行的其他操作。
 
 `src/assistant/diaryMemory.ts` 在本地按七天原文、八周摘要及更早相关片段召回；`diaryAi.ts` 复用现有模型配置与摘要传输。`AiStreamPlugin` 是 Android SSE 传输伴随插件，不提供业务工具。`MeditationClock` 与原专注计时独立，单调时钟与持久化回执保证后台完成和幂等打卡。详细边界见 [0.9.0 实现说明](development-0.9.0.md)。
+
+
+0.10.0 在原业务库增加可选性格/规则、碎片、日记草稿、灵感与用量字段；导航置顶单独使用 `daylist.navPins.v1`。新对话页在各自 Sheet 内登记草稿状态，回复合并最新业务库。日记与灵感草稿按类型隔离，聊天与整理用量分别归属，详情展示时合并。详见 [0.10.0 实现说明](development-0.10.0.md)。

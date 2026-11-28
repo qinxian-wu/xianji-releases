@@ -121,7 +121,7 @@ public class Rhythm090FlowTest extends AppFlowTest {
         button("与 AI 聊聊 / 梳理思绪");button("温和情绪梳理");waitFor("document.querySelector('.diary-chat').textContent.includes('合成流式回复') && ![...document.querySelectorAll('button')].some(b=>b.textContent==='停止回复')");
         assertEquals(2,records("diaries").getJSONObject(0).getJSONArray("chatHistory").length());
         assertEquals(Boolean.FALSE,js("return JSON.stringify(window.diaryRequests[0]).includes('netCents');"));
-        js("window.holdDiary=true;return true;");fill("textarea[aria-label='日记 AI 提问']","合成追问");button("发送");waitFor("document.querySelector('.diary-chat').textContent.includes('AI · 正在回复')");SystemClock.sleep(300);button("停止回复");
+        js("window.holdDiary=true;return true;");fill("textarea[aria-label='日记 AI 提问']","合成追问");button("发送");waitFor("document.querySelector('.diary-chat [aria-live=polite]') && [...document.querySelectorAll('button')].some(b=>b.textContent==='停止回复')");SystemClock.sleep(300);button("停止回复");
         waitFor("![...document.querySelectorAll('button')].some(b=>b.textContent==='停止回复')");
         assertEquals("interrupted",records("diaries").getJSONObject(0).getJSONArray("chatHistory").getJSONObject(3).getString("status"));
         button("清空重聊");button("确认");waitFor("document.querySelectorAll('.diary-message').length===0");

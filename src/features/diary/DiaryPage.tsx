@@ -1,3 +1,4 @@
+import { diaryLocalTime } from '../../domain/diaryTime';
 import { useEffect, useRef, useState } from 'react';
 import { Lightbulb, MessageSquareHeart, Search, SlidersHorizontal } from 'lucide-react';
 import { useApp } from '../../app/AppContext';
@@ -171,7 +172,7 @@ export function DiaryPage() {
               <div className="diary-fragment-chips">
                 {todayFragments.map(f => (
                   <span className={`fragment-chip${f.usedInDiaryId ? ' is-used' : ''}`} key={f.id}>
-                    <time>{f.at.slice(11, 16)}</time>
+                    <time>{diaryLocalTime(f.at)}</time>
                     <span>{f.text}</span>
                     <button
                       type="button"
@@ -398,7 +399,9 @@ export function DiaryPage() {
       )}
       {ideaChatTarget && (
         <IdeaDialogueSheet
-          existingIdea={ideaChatTarget === 'new' ? undefined : ideaChatTarget}
+          existingIdea={
+            ideaChatTarget === 'new' ? undefined : allIdeas.find(i => i.id === ideaChatTarget.id)
+          }
           date={app.today}
           close={() => setIdeaChatTarget(null)}
           onSavedIdea={id => {
