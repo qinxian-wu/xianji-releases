@@ -19,7 +19,7 @@ public class AiStreamPlugin extends Plugin {
         final String id=call.getString("id",""), url=call.getString("url",""), key=call.getString("key",""), body=call.getString("body","");
         try {
             URL target=new URL(url);
-            if(!"https".equals(target.getProtocol())||!HOSTS.contains(target.getHost())||id.isEmpty()||key.isEmpty()||body.length()>200000) throw new IllegalArgumentException();
+            if(!"https".equals(target.getProtocol())||!HOSTS.contains(target.getHost())||id.isEmpty()||key.isEmpty()||body.length()>800000) throw new IllegalArgumentException();
         } catch(Exception e) { call.reject("模型请求参数无效"); return; }
         workers.execute(() -> {
             HttpURLConnection connection=null;
@@ -29,7 +29,7 @@ public class AiStreamPlugin extends Plugin {
                 active.put(id,connection);
                 connection.setInstanceFollowRedirects(false);
                 connection.setRequestMethod("POST"); connection.setDoOutput(true);
-                connection.setConnectTimeout(20000); connection.setReadTimeout(60000);
+                connection.setConnectTimeout(20000); connection.setReadTimeout(120000);
                 connection.setRequestProperty("Content-Type","application/json");
                 connection.setRequestProperty("Accept","text/event-stream");
                 connection.setRequestProperty("Authorization","Bearer "+key);
@@ -37,7 +37,7 @@ public class AiStreamPlugin extends Plugin {
                 try(OutputStream out=connection.getOutputStream()) { out.write(body.getBytes(StandardCharsets.UTF_8)); }
                 int status=connection.getResponseCode();
                 if(status<200||status>=300) { call.reject("模型服务请求失败（"+status+"），请检查 Key、额度或稍后重试"); return; }
-                long deadline=android.os.SystemClock.elapsedRealtime()+120000;
+                long deadline=android.os.SystemClock.elapsedRealtime()+300000;
                 int length=0;
                 try(BufferedReader reader=new BufferedReader(new InputStreamReader(connection.getInputStream(),StandardCharsets.UTF_8))) {
                     String line;

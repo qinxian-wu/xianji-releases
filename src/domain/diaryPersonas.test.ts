@@ -9,10 +9,10 @@ import {
 import { defaultRhythm } from './rhythmTemplates';
 
 describe('日记性格卡与开源格式导入导出', () => {
-  it('内置六种差异化性格并可按默认与指定 ID 解析', () => {
+  it('内置十四种差异化性格并可按默认与指定 ID 解析', () => {
     const r = defaultRhythm();
-    expect(builtInDiaryPersonas).toHaveLength(6);
-    expect(allDiaryPersonas(r)).toHaveLength(6);
+    expect(builtInDiaryPersonas).toHaveLength(14);
+    expect(allDiaryPersonas(r)).toHaveLength(14);
     expect(resolveDiaryPersona(r).id).toBe('gentle-friend');
     expect(resolveDiaryPersona(r, 'witty-pal').name).toBe('嘴毒心软的熟人');
     expect(resolveDiaryPersona(r, 'missing-id').id).toBe('gentle-friend');

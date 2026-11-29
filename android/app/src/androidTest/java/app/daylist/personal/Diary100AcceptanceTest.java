@@ -48,25 +48,25 @@ public class Diary100AcceptanceTest extends AppFlowTest {
 
     @Test public void diaryAndIdeaDraftsStaySeparateThroughComposeAndRestart() throws Exception {
         setup(true);mockAi();ideaTab();button("与 AI 聊个新 Idea");send("灵感对话输入框","合成创意专属上下文");closeSheet();
-        diaryTab();fill("input[aria-label=随手记一句当下]","合成午后散步碎片");button("记一句");durable("合成午后散步碎片");button("与 AI 聊今天");
+        diaryTab();fill("[aria-label=随手记一句当下]","合成午后散步碎片");button("记一句");durable("合成午后散步碎片");button("与 AI 聊今天");
         assertEquals(Boolean.FALSE,js("return document.querySelector('[role=dialog]').textContent.includes('合成创意专属上下文');"));
         send("对话写日记输入框","合成日记专属上下文");assertEquals(2,drafts().length());closeSheet();restart();page("日记");mockAi();button("继续与 AI 聊今天");
         waitFor("document.querySelector('[role=dialog]').textContent.includes('合成日记专属上下文')");
         js("window.jsonReply={notes:['合成散步细节']};return true;");click(".captured-notes-tray summary");button("从对话中捕捉新细节");waitFor("document.querySelector('.captured-notes-tray').textContent.includes('合成散步细节')");
         js("window.jsonReply={content:'合成成篇正文，散步后轻松一些。',moodScore:4,tags:['散步'],highlights:['散步']};return true;");button("用我的语气整理成今日日记");waitFor("!!document.querySelector('.compose-preview-card')");
         back();waitFor("!!document.querySelector('[data-discard-confirmation]')");button("继续编辑");button("保存为新日记");waitFor("!!document.querySelector('.diary-detail')");durable("合成成篇正文");
-        assertEquals(1,drafts().length());assertEquals("idea",drafts().getJSONObject(0).getString("kind"));assertEquals(3,records("diaries").getJSONObject(0).getJSONArray("charges").length());
+        assertEquals(1,drafts().length());assertEquals("idea",drafts().getJSONObject(0).getString("kind"));assertEquals(4,records("diaries").getJSONObject(0).getJSONArray("charges").length());
         assertTrue(rhythm().getJSONArray("diaryFragments").getJSONObject(0).has("usedInDiaryId"));screenshotVisible("diary100-compose");
         closeSheet();ideaTab();button("继续聊刚才的 Idea");waitFor("document.querySelector('[role=dialog]').textContent.includes('合成创意专属上下文')");
     }
 
     @Test public void existingIdeaKeepsLiveTurnsContextAndAccurateBilling() throws Exception {
         setup(true);quickIdea();button("继续和 AI 碰撞");mockAi();send("灵感对话输入框","第一轮合成追问");send("灵感对话输入框","第二轮合成追问");
-        assertEquals(4,idea().getJSONArray("chatHistory").length());assertEquals(Boolean.TRUE,js("return JSON.stringify(window.requests[1]).includes('合成回复1完成');"));
-        assertEquals(120,idea().getJSONArray("chatHistory").getJSONObject(1).getJSONObject("charge").getJSONObject("usage").getInt("input"));
+        assertEquals(4,idea().getJSONArray("chatHistory").length());assertEquals(Boolean.TRUE,js("return JSON.stringify(window.requests[2]).includes('合成回复2完成');"));
+        assertEquals(120,idea().getJSONArray("chatHistory").getJSONObject(1).getJSONArray("charges").getJSONObject(0).getJSONObject("usage").getInt("input"));
         button("整理并更新这条灵感");waitFor("!!document.querySelector('.compose-preview-card')");button("保存更新");waitFor("!!document.querySelector('.idea-detail-actions')");
-        waitFor("document.querySelector('.usage-details')?.dataset.calls==='3'");button("继续和 AI 碰撞");button("整理并更新这条灵感");waitFor("!!document.querySelector('.compose-preview-card')");button("保存更新");
-        waitFor("document.querySelector('.idea-detail-actions') && document.querySelector('.usage-details')?.dataset.calls==='4'");
+        waitFor("document.querySelector('.usage-details')?.dataset.calls==='5'");button("继续和 AI 碰撞");button("整理并更新这条灵感");waitFor("!!document.querySelector('.compose-preview-card')");button("保存更新");
+        waitFor("document.querySelector('.idea-detail-actions') && document.querySelector('.usage-details')?.dataset.calls==='6'");
         click("[aria-label=切换灵感状态] button:nth-child(2)");waitFor("document.querySelector('.idea-status-pill').textContent==='展开中'");button("转为一条待办任务");durable("灵感落地");assertEquals(1,records("tasks").length());screenshotVisible("diary100-idea-billing");
         closeSheet();restart();page("日记");ideaTab();click(".idea-card");assertEquals(4,idea().getJSONArray("chatHistory").length());assertEquals("exploring",idea().getString("status"));
     }
@@ -103,7 +103,7 @@ public class Diary100AcceptanceTest extends AppFlowTest {
     }
 
     @Test public void characterCardFileExportAndDiary2BackupRoundTrip() throws Exception {
-        setup(false);quickIdea();closeSheet();diaryTab();fill("input[aria-label=随手记一句当下]","合成备份碎片");button("记一句");durable("合成备份碎片");click(".diary-studio-btn");
+        setup(false);quickIdea();closeSheet();diaryTab();fill("[aria-label=随手记一句当下]","合成备份碎片");button("记一句");durable("合成备份碎片");click(".diary-studio-btn");
         String card="{\"spec\":\"chara_card_v3\",\"spec_version\":\"3.0\",\"data\":{\"name\":\"合成导出卡\",\"personality\":\"保留具体事件\",\"first_mes\":\"今天看到了什么\"}}";
         js("const input=document.querySelector('input[type=file]');const files=new DataTransfer();files.items.add(new File(["+JSONObject.quote(card)+"],'synthetic-card.json',{type:'application/json'}));input.files=files.files;input.dispatchEvent(new Event('change',{bubbles:true}));return true;");
         waitFor("document.querySelector('textarea[aria-label=性格卡导入文本]')?.value.includes('合成导出卡')");button("解析并保存性格卡");durable("合成导出卡");
@@ -144,21 +144,21 @@ public class Diary100AcceptanceTest extends AppFlowTest {
         else assertEquals(expected,actual);
     }
 
-    /** Explicit optional live acceptance: exactly one native chat and one composition. */
+    /** Explicit optional live acceptance: one two-pass native chat and one composition (three requests). */
     @Test public void liveNativeDiaryCompositionAndUsage() throws Exception {
         java.io.File file=new java.io.File(context.getFilesDir(),"live-api-key");assertTrue("Authorized key required",file.isFile());
         String key;try { key=new String(java.nio.file.Files.readAllBytes(file.toPath()),java.nio.charset.StandardCharsets.UTF_8).trim(); } finally { java.nio.file.Files.deleteIfExists(file.toPath()); }
         setup(false);click("button[aria-label='打开设置']");choose("模型服务","deepseek");choose("选择模型","deepseek-flash");fill("input[type=password]",key);button("保存设置");saved();
         button("与 AI 聊今天");fill("textarea[aria-label=对话写日记输入框]","这是一份虚构软件测试样本：今天整理书桌，散步十分钟，心情平稳。请只用两句简短中文回应。");button("发送");
         waitLiveSafe("document.querySelector('.diary-message.assistant') && ![...document.querySelectorAll('button')].some(b=>b.textContent.trim()==='停止')");
-        JSONArray messages=drafts().getJSONObject(0).getJSONArray("messages");assertEquals(2,messages.length());JSONObject reply=messages.getJSONObject(1);assertEquals("complete",reply.getString("status"));assertTrue(reply.getJSONObject("charge").getJSONObject("usage").getInt("input")>0);
+        JSONArray messages=drafts().getJSONObject(0).getJSONArray("messages");assertEquals(2,messages.length());JSONObject reply=messages.getJSONObject(1);assertEquals("complete",reply.getString("status"));assertTrue(reply.getJSONArray("charges").getJSONObject(0).getJSONObject("usage").getInt("input")>0);
         button("用我的语气整理成今日日记");waitLiveSafe("!!document.querySelector('.compose-preview-card')");button("保存为新日记");waitFor("!!document.querySelector('.diary-detail')");
-        JSONObject entry=records("diaries").getJSONObject(0);assertEquals("dialogue",entry.getString("mode"));assertEquals(2,entry.getJSONArray("charges").length());assertFalse(database().toString().contains(key));
-        JSONObject evidence=new JSONObject().put("calls",2).put("charges",entry.getJSONArray("charges")).put("nativeStream",true).put("compositionSaved",true);
+        JSONObject entry=records("diaries").getJSONObject(0);assertEquals("dialogue",entry.getString("mode"));assertEquals(3,entry.getJSONArray("charges").length());assertFalse(database().toString().contains(key));
+        JSONObject evidence=new JSONObject().put("calls",3).put("charges",entry.getJSONArray("charges")).put("nativeStream",true).put("compositionSaved",true);
         java.nio.file.Files.write(new java.io.File(context.getExternalFilesDir(null),"diary100-live-result.json").toPath(),evidence.toString(2).getBytes(java.nio.charset.StandardCharsets.UTF_8));screenshotVisible("diary100-live-composed");
     }
     private void waitLiveSafe(String expression) throws Exception {
-        long end=SystemClock.elapsedRealtime()+150000;
+        long end=SystemClock.elapsedRealtime()+660000;
         while(SystemClock.elapsedRealtime()<end){if(Boolean.TRUE.equals(js("return !!("+expression+");")))return;SystemClock.sleep(250);}
         fail("Native live request did not complete; no response or credential in failure message");
     }

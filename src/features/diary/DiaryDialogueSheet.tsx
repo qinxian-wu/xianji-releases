@@ -1,3 +1,4 @@
+import { diaryLimits } from '../../domain/diaryLimits';
 import { diaryLocalTime } from '../../domain/diaryTime';
 import { useEffect, useRef, useState } from 'react';
 import { SlidersHorizontal, Sparkles } from 'lucide-react';
@@ -71,6 +72,7 @@ export function DiaryDialogueSheet({
 
   const [input, setInput] = useState('');
   const [manualNote, setManualNote] = useState('');
+  const [replyStage, setReplyStage] = useState('正在认真想一想');
   const [running, setRunning] = useState(false);
   const [partial, setPartial] = useState('');
   const [captureBusy, setCaptureBusy] = useState(false);
@@ -178,6 +180,7 @@ export function DiaryDialogueSheet({
     }
     const abort = new AbortController();
     chatController.current = abort;
+    setReplyStage(c.app.aiConfig.provider === 'deepseek' ? '正在认真想一想' : '正在回复');
     setRunning(true);
     setPartial('');
     c.setError('');
@@ -203,7 +206,7 @@ export function DiaryDialogueSheet({
     let output = '',
       lastSaved = '',
       lastCheckpoint = Date.now(),
-      latestCharge: CallCharge | undefined,
+      turnCharges: CallCharge[] = [],
       queue = Promise.resolve();
 
     const persistReply = (content: string, status: DiaryMessage['status']) =>
@@ -220,7 +223,7 @@ export function DiaryDialogueSheet({
           references: request.references,
           personaId: persona.id,
           personaName: persona.name,
-          ...(latestCharge ? { charge: latestCharge } : {}),
+          ...(turnCharges.length ? { charges: [...turnCharges] } : {}),
         };
         return upsertDraftSession(db, {
           ...current,
@@ -274,8 +277,9 @@ export function DiaryDialogueSheet({
         },
         {
           rates: c.app.rates,
+          onStage: setReplyStage,
           onCharge: charge => {
-            latestCharge = charge;
+            turnCharges.push(charge);
           },
         },
       );
@@ -285,10 +289,11 @@ export function DiaryDialogueSheet({
       await queue;
       let saved = true;
       try {
-        if (output) await persistReply(output, 'interrupted');
+        if (output || turnCharges.length)
+          await persistReply(output || '本轮未生成正文', 'interrupted');
       } catch {
         saved = false;
-        const content = output;
+        const content = output || '本轮未生成正文';
         setUnsaved({
           id: replyId,
           content,
@@ -381,9 +386,9 @@ export function DiaryDialogueSheet({
         signal: abort.signal,
         rates: c.app.rates,
       });
-      const turnCharges = latestSessionRef.current.messages
-        .map(m => m.charge)
-        .filter((x): x is NonNullable<typeof x> => !!x);
+      const turnCharges = latestSessionRef.current.messages.flatMap(
+        m => m.charges ?? (m.charge ? [m.charge] : []),
+      );
       setDraftPreview({
         content: result.content,
         moodScore: result.moodScore,
@@ -584,13 +589,15 @@ export function DiaryDialogueSheet({
                 {message.status === 'interrupted' ? ' · 未完成的回复' : ''}
               </small>
               <div className="diary-content">{message.content}</div>
-              {message.charge && <UsageDetails calls={[message.charge]} />}
+              <UsageDetails calls={message.charges ?? (message.charge ? [message.charge] : [])} />
             </article>
           ))}
 
         {running && (
           <article className="diary-message assistant">
-            <small>{activePersona.name} · 正在回复</small>
+            <small>
+              {activePersona.name} · {replyStage}
+            </small>
             <div className="diary-content" aria-live="polite">
               {partial || '正在接住你的话…'}
             </div>
@@ -637,7 +644,7 @@ export function DiaryDialogueSheet({
             <div className="diary-fragment-input">
               <input
                 aria-label="手动补记一条细节"
-                maxLength={500}
+                maxLength={diaryLimits.capturedNote}
                 placeholder="手动补一条想留进日记的原话或细节…"
                 value={manualNote}
                 onChange={e => setManualNote(e.target.value)}
@@ -685,7 +692,7 @@ export function DiaryDialogueSheet({
             aria-label="对话写日记输入框"
             placeholder={`跟「${activePersona.name}」随便说说今天发生了什么（支持语音转文字直接说大白话）…`}
             rows={3}
-            maxLength={4000}
+            maxLength={diaryLimits.question}
             value={input}
             onChange={e => setInput(e.target.value)}
           />
@@ -823,7 +830,7 @@ export function DiaryDialogueSheet({
               日记正文草稿
               <textarea
                 rows={9}
-                maxLength={50000}
+                maxLength={diaryLimits.content}
                 value={draftPreview.content}
                 onChange={e => setDraftPreview({ ...draftPreview, content: e.target.value })}
               />

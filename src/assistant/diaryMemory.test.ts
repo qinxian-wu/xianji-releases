@@ -34,7 +34,7 @@ it('三层召回选最近原文、中期摘要与最早相关事件，排除未�
   expect(context.references).toHaveLength(3);
 });
 it('大量长篇历史也遵守固定字符预算，相关历史最多5篇，告知截取', () => {
-  const current = make('2026-11-28', '散步'.repeat(20000));
+  const current = make('2026-11-28', '散步'.repeat(50000));
   const history = Array.from({ length: 100 }, (_, i) =>
     make(`2026-07-${String((i % 28) + 1).padStart(2, '0')}`, '散步'.repeat(10000)),
   );

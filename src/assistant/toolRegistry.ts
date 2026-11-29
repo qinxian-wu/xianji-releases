@@ -51,6 +51,7 @@ export const toolPolicies: Record<string, ToolPolicy> = {
   update_event: update('calendar', 'core', 'event'),
   create_transaction: create('ledger', 'core', 'transaction'),
   update_transaction: update('ledger', 'core', 'transaction'),
+  batch_reclassify_transactions: { module: 'ledger', handler: 'core', effect: 'write' },
   query_tutoring: {
     module: 'tutoring',
     handler: 'tutoring',
@@ -107,6 +108,13 @@ export function toolPolicy(name: string): ToolPolicy {
 }
 const resolveKind = (kind: Kind, args: Args) => (typeof kind === 'string' ? kind : kind(args));
 export function toolReferences(name: string, args: Args) {
+  if (name === 'batch_reclassify_transactions') {
+    if (!Array.isArray(args.ids)) throw Error('请提供已查询的账目编号');
+    return args.ids.map(id => {
+      if (typeof id !== 'string' || !id) throw Error('账目编号无效');
+      return { kind: 'transaction', id };
+    });
+  }
   const refs = (toolPolicy(name).references ?? []).map(ref => ({
     kind: resolveKind(ref.kind, args),
     id: args[ref.field],

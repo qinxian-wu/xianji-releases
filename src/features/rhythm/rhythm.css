@@ -1078,7 +1078,8 @@ html[data-theme='dark'] .duration-options button[aria-pressed='true'] {
   align-items: center;
   gap: 8px;
 }
-.diary-fragment-input input {
+.diary-fragment-input input,
+.diary-fragment-input textarea {
   flex: 1;
   min-width: 0;
   background: var(--surface-inset);
@@ -1105,6 +1106,11 @@ html[data-theme='dark'] .duration-options button[aria-pressed='true'] {
   color: var(--text-2);
   font-size: var(--fs-caption);
   line-height: 1.4;
+}
+.fragment-chip > span {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 .fragment-chip.is-used {
   opacity: 0.65;

@@ -25,14 +25,12 @@ export function FinanceBoard() {
   const c = useRhythmActions(),
     summary = financeSummary(c.app.db, c.app.today);
   const [editor, setEditor] = useState<'budget' | 'entry' | 'list' | null>(null),
-    [reset, setReset] = useState<'month' | 'week' | null>(null),
-    [savingYuan, setSavingYuan] = useState('300');
+    [reset, setReset] = useState<'month' | 'week' | null>(null);
   const last = (c.app.db.operationHistory ?? []).find(
     o => o.state === 'applied' && o.label === '节律快捷收支',
   );
   const balancePercent = Math.min(100, (summary.balanceCents / c.r.budget.safety) * 100);
   const progressPercent = Math.max(0, Math.min(100, (summary.netCents / c.r.budget.safety) * 100));
-  const hoursSaved = (Math.max(0, Number(savingYuan) || 0) * 100) / c.r.budget.hourlyRate;
   async function quick(minutes: number) {
     await c.save(
       db =>
@@ -158,35 +156,6 @@ export function FinanceBoard() {
             : summary.level === 'ideal'
               ? '已达到本周最理想赚钱区间，可以安心收尾、留时间给自己。'
               : '节奏从容，保持集中排课，留出每周 2 天纯静音日。'}
-        </p>
-      </Card>
-      <Card title="省钱换时间" subtitle="少一点开销，多一点不被打扰的时间。">
-        <label className="rhythm-inline">
-          计划少花（元）
-          <input
-            aria-label="计划少花金额"
-            type="number"
-            min="0"
-            max="100000"
-            step="1"
-            value={savingYuan}
-            onChange={e => setSavingYuan(e.target.value)}
-          />
-        </label>
-        <input
-          aria-label="省钱金额滑块"
-          type="range"
-          min="0"
-          max="3000"
-          step="50"
-          value={Math.min(3000, Number(savingYuan) || 0)}
-          onChange={e => setSavingYuan(e.target.value)}
-        />
-        <p className="finance-redeem-summary">
-          少花 <strong>¥{num(Math.max(0, Number(savingYuan) || 0))}</strong>，相当于少上{' '}
-          <strong>{num(hoursSaved)} 小时</strong>家教课；按当前 1:{c.r.budget.prepRatio}{' '}
-          备课比算，为自己赎回 <strong>{num(hoursSaved * (1 + c.r.budget.prepRatio))} 小时</strong>
-          安静时间。
         </p>
       </Card>
       {editor === 'budget' && <BudgetEditor close={() => setEditor(null)} />}

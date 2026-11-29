@@ -170,6 +170,7 @@ export function parseSavedAiConfig(saved: string | null, legacyModel: string | n
 export function providerBody(
   config: AiConfig,
   body: Record<string, unknown>,
+  options?: { diaryReasoning?: boolean },
 ): Record<string, unknown> {
   const {
     thinking: _thinking,
@@ -179,6 +180,8 @@ export function providerBody(
     ...base
   } = body;
   const request = { ...base, model: config.model };
+  if (config.provider === 'deepseek' && options?.diaryReasoning)
+    return { ...request, thinking: { type: 'enabled' }, reasoning_effort: 'high' };
   if (config.provider === 'qwen') return { ...request, enable_thinking: false };
   if (config.provider === 'minimax') return { ...request, reasoning_split: true, max_tokens: 8192 };
   if (config.provider === 'kimi' && config.model.startsWith('kimi-k3'))

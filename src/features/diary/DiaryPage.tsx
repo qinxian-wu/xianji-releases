@@ -1,3 +1,4 @@
+import { diaryLimits } from '../../domain/diaryLimits';
 import { diaryLocalTime } from '../../domain/diaryTime';
 import { useEffect, useRef, useState } from 'react';
 import { Lightbulb, MessageSquareHeart, Search, SlidersHorizontal } from 'lucide-react';
@@ -132,24 +133,13 @@ export function DiaryPage() {
           </div>
           <div className="diary-fragment-bar">
             <div className="diary-fragment-input">
-              <input
+              <textarea
                 aria-label="随手记一句当下"
-                maxLength={1000}
-                placeholder="晚上才写日记？白天先随手记一句，聊创意请切「灵感盒」…"
+                rows={3}
+                maxLength={diaryLimits.fragment}
+                placeholder="随手记一段当下，可以换行，最多 4000 字…"
                 value={fragmentText}
                 onChange={e => setFragmentText(e.target.value)}
-                onKeyDown={e => {
-                  if (e.key === 'Enter' && fragmentText.trim()) {
-                    e.preventDefault();
-                    void c.act(async () => {
-                      await c.save(
-                        db => addDiaryFragment(db, { date: app.today, text: fragmentText }).db,
-                        '记下今日碎片',
-                      );
-                      setFragmentText('');
-                    });
-                  }
-                }}
               />
               <button
                 type="button"
@@ -168,6 +158,9 @@ export function DiaryPage() {
                 记一句
               </button>
             </div>
+            <small className="field-hint">
+              {fragmentText.length} / {diaryLimits.fragment} 字 · 可分段记录
+            </small>
             {todayFragments.length > 0 && (
               <div className="diary-fragment-chips">
                 {todayFragments.map(f => (
@@ -490,7 +483,7 @@ function DiaryEditor({
           <textarea
             aria-label="日记正文"
             required
-            maxLength={50000}
+            maxLength={diaryLimits.content}
             rows={12}
             placeholder="今天发生了什么，此刻又是什么感受……"
             value={content}
@@ -710,6 +703,7 @@ function DiaryChat({ entry }: { entry: Diary }) {
     personas = allDiaryPersonas(c.r),
     [personaId, setPersonaId] = useState(() => resolveDiaryPersona(c.r, entry.personaId).id),
     [question, setQuestion] = useState(''),
+    [replyStage, setReplyStage] = useState('正在认真想一想'),
     [running, setRunning] = useState(false),
     [partial, setPartial] = useState(''),
     [clear, setClear] = useState(false),
@@ -741,6 +735,7 @@ function DiaryChat({ entry }: { entry: Diary }) {
     }
     const abort = new AbortController();
     controller.current = abort;
+    setReplyStage(c.app.aiConfig.provider === 'deepseek' ? '正在认真想一想' : '正在回复');
     setRunning(true);
     setPartial('');
     c.setError('');
@@ -762,7 +757,7 @@ function DiaryChat({ entry }: { entry: Diary }) {
     let output = '',
       lastSaved = '',
       lastCheckpoint = Date.now(),
-      latestCharge: CallCharge | undefined,
+      turnCharges: CallCharge[] = [],
       queue = Promise.resolve();
     const persist = (content: string, status: DiaryMessage['status']) =>
       c.app.editDatabase(
@@ -779,7 +774,7 @@ function DiaryChat({ entry }: { entry: Diary }) {
             references: request.references,
             personaId: persona.id,
             personaName: persona.name,
-            ...(latestCharge ? { charge: latestCharge } : {}),
+            ...(turnCharges.length ? { charges: [...turnCharges] } : {}),
           };
           return databaseSchema.parse({
             ...db,
@@ -841,8 +836,9 @@ function DiaryChat({ entry }: { entry: Diary }) {
         },
         {
           rates: c.app.rates,
+          onStage: setReplyStage,
           onCharge: charge => {
-            latestCharge = charge;
+            turnCharges.push(charge);
           },
         },
       );
@@ -852,10 +848,10 @@ function DiaryChat({ entry }: { entry: Diary }) {
       await queue;
       let saved = true;
       try {
-        if (output) await persist(output, 'interrupted');
+        if (output || turnCharges.length) await persist(output || '本轮未生成正文', 'interrupted');
       } catch {
         saved = false;
-        const content = output;
+        const content = output || '本轮未生成正文';
         setUnsaved({
           id: replyId,
           content,
@@ -949,12 +945,14 @@ function DiaryChat({ entry }: { entry: Diary }) {
               {message.status === 'interrupted' ? ' · 未完成的回复' : ''}
             </small>
             <div className="diary-content">{message.content}</div>
-            {message.charge && <UsageDetails calls={[message.charge]} />}
+            <UsageDetails calls={message.charges ?? (message.charge ? [message.charge] : [])} />
           </article>
         ))}
       {running && (
         <article className="diary-message assistant">
-          <small>{activePersona.name} · 正在回复</small>
+          <small>
+            {activePersona.name} · {replyStage}
+          </small>
           <div className="diary-content" aria-live="polite">
             {partial || '正在整理这一页与相关记忆…'}
           </div>
@@ -989,7 +987,7 @@ function DiaryChat({ entry }: { entry: Diary }) {
           aria-label="日记 AI 提问"
           placeholder="你也可以从任意话题开始……"
           rows={3}
-          maxLength={4000}
+          maxLength={diaryLimits.question}
           value={question}
           onChange={e => setQuestion(e.target.value)}
         />

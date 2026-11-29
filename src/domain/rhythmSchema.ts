@@ -1,3 +1,4 @@
+import { diaryLimits } from './diaryLimits';
 import { z } from 'zod';
 import { tutoringDay } from './tutoringSchema';
 
@@ -64,7 +65,7 @@ export const diaryFragmentSchema = z
     id,
     date: tutoringDay,
     at: z.string(),
-    text: z.string().trim().min(1).max(1000),
+    text: z.string().trim().min(1).max(diaryLimits.fragment, '每条随手记最多 4000 字'),
     moodHint: z.number().int().min(1).max(5).optional(),
     usedInDiaryId: z.string().max(100).optional(),
   })
@@ -98,12 +99,13 @@ export const diaryMessageSchema = z
     personaId: z.string().max(100).optional(),
     personaName: z.string().max(40).optional(),
     charge: diaryChargeSchema.optional(),
+    charges: z.array(diaryChargeSchema).max(4).optional(),
   })
   .strict();
 export const diaryCapturedNoteSchema = z
   .object({
     id,
-    text: z.string().trim().min(1).max(500),
+    text: z.string().trim().min(1).max(diaryLimits.capturedNote),
     sourceMessageId: z.string().max(100).optional(),
     at: z.string(),
   })
@@ -114,8 +116,8 @@ export const diaryDraftSessionSchema = z
     kind: z.enum(['diary', 'idea']).optional(),
     date: tutoringDay,
     personaId: z.string().min(1).max(100),
-    messages: z.array(diaryMessageSchema).max(1000).default([]),
-    capturedNotes: z.array(diaryCapturedNoteSchema).max(100).default([]),
+    messages: z.array(diaryMessageSchema).max(diaryLimits.messages).default([]),
+    capturedNotes: z.array(diaryCapturedNoteSchema).max(diaryLimits.capturedNotes).default([]),
     charges: z.array(diaryChargeSchema).max(100).optional(),
     createdAt: z.string(),
     updatedAt: z.string(),
@@ -200,7 +202,10 @@ export const rhythmSchema = z
     activePersonaId: z.string().max(100).optional(),
     diaryPersonas: z.array(diaryPersonaSchema).max(40).optional(),
     diaryWritingRules: diaryWritingRulesSchema.optional(),
-    diaryFragments: z.array(diaryFragmentSchema).max(2000).optional(),
+    diaryFragments: z
+      .array(diaryFragmentSchema)
+      .max(diaryLimits.fragments, '随手记已达 8000 条，请先整理或导出')
+      .optional(),
     diaryDraftSessions: z.array(diaryDraftSessionSchema).max(200).optional(),
     diaryIdeas: z.array(diaryIdeaSchema).max(2000).optional(),
   })
@@ -249,17 +254,17 @@ export const diarySchema = z
   .object({
     id,
     date: tutoringDay,
-    content: z.string().trim().min(1).max(50000),
+    content: z.string().trim().min(1).max(diaryLimits.content),
     moodScore: z.number().int().min(1).max(5),
     tags: z.array(z.string().trim().min(1).max(30)).max(20),
     dailySnapshot: dailySnapshotSchema,
     aiSummary: z.string().max(1000).default(''),
     aiKeyEvents: z.array(z.string().max(100)).max(20).default([]),
     summaryFor: z.string().max(100).default(''),
-    chatHistory: z.array(diaryMessageSchema).max(1000).default([]),
+    chatHistory: z.array(diaryMessageSchema).max(diaryLimits.messages).default([]),
     mode: z.enum(['solo', 'dialogue', 'mixed']).optional(),
     personaId: z.string().max(100).optional(),
-    sourceFragments: z.array(z.string().max(100)).max(200).optional(),
+    sourceFragments: z.array(z.string().max(100)).max(diaryLimits.sourceFragments).optional(),
     charges: z.array(diaryChargeSchema).max(200).optional(),
     createdAt: z.string(),
     updatedAt: z.string(),

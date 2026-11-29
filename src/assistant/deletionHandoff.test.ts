@@ -195,7 +195,7 @@ it('混合指令补卡成功只保留一次新增，内部补办指令不泄漏�
   expect(result.history.some(m => m.role === 'system')).toBe(false);
   expect(db.tasks).toHaveLength(1);
 });
-it('补卡不能绕过10轮上限，持续查询仍会中止且保留原数据', async () => {
+it('补卡不能绕过40轮上限，持续查询仍会中止且保留原数据', async () => {
   const { db } = fixture();
   let count = 0;
   const transport = vi
@@ -206,7 +206,7 @@ it('补卡不能绕过10轮上限，持续查询仍会中止且保留原数据',
         : call('query_records', { kind: 'task' }, 'query-' + count),
     );
   await expect(runAgent({ ...options, db, transport })).rejects.toThrow('步骤超过上限');
-  expect(transport).toHaveBeenCalledTimes(10);
+  expect(transport).toHaveBeenCalledTimes(40);
   expect(db.tasks).toHaveLength(1);
 });
 it('真实服务回归：歧义追问后沿用上一轮编号，在同一轮返回工具反馈并重新查询发卡', async () => {

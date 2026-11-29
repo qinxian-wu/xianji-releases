@@ -68,17 +68,26 @@ export async function streamChat(
   messages: { role: string; content: string }[],
   signal: AbortSignal,
   onText: (text: string) => void,
-  options?: { rates?: RateOverrides; onCharge?: (charge: CallCharge) => void },
+  options?: {
+    rates?: RateOverrides;
+    onCharge?: (charge: CallCharge) => void;
+    diaryReasoning?: boolean;
+  },
 ) {
   const validated = aiConfigSchema.parse(config),
     service = providers[validated.provider];
   if (!key.trim()) throw Error(`请先在现有助手设置中填写${service.name} API Key`);
   if (signal.aborted) throw Error('本次请求已停止');
-  const streamPayload: Record<string, unknown> = { messages, stream: true, max_tokens: 4000 };
+  const reasoning = validated.provider === 'deepseek' && options?.diaryReasoning;
+  const streamPayload: Record<string, unknown> = {
+    messages,
+    stream: true,
+    max_tokens: reasoning ? 16000 : 4000,
+  };
   if (['deepseek', 'qwen', 'kimi'].includes(validated.provider)) {
     streamPayload.stream_options = { include_usage: true };
   }
-  const body = JSON.stringify(providerBody(validated, streamPayload));
+  const body = JSON.stringify(providerBody(validated, streamPayload, options));
   const parser = new ChatStreamParser(onText);
   const start = Date.now();
   let requested = false;
@@ -112,7 +121,7 @@ export async function streamChat(
       const controller = new AbortController();
       const cancel = () => controller.abort();
       signal.addEventListener('abort', cancel, { once: true });
-      const timer = setTimeout(cancel, 120000);
+      const timer = setTimeout(cancel, reasoning ? 300000 : 120000);
       try {
         if (signal.aborted) throw Error('本次请求已停止');
         requested = true;

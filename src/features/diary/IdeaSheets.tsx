@@ -1,3 +1,4 @@
+import { diaryLimits } from '../../domain/diaryLimits';
 import { useEffect, useRef, useState } from 'react';
 import { ListPlus, MessageSquare, SlidersHorizontal, Sparkles } from 'lucide-react';
 import { newId, saveRecord } from '../../domain/domain';
@@ -72,6 +73,7 @@ export function IdeaDialogueSheet({
   };
 
   const [input, setInput] = useState('');
+  const [replyStage, setReplyStage] = useState('正在认真想一想');
   const [running, setRunning] = useState(false);
   const [partial, setPartial] = useState('');
   const [extractBusy, setExtractBusy] = useState(false);
@@ -152,6 +154,7 @@ export function IdeaDialogueSheet({
     }
     const abort = new AbortController();
     chatController.current = abort;
+    setReplyStage(c.app.aiConfig.provider === 'deepseek' ? '正在认真想一想' : '正在回复');
     setRunning(true);
     setPartial('');
     c.setError('');
@@ -175,7 +178,7 @@ export function IdeaDialogueSheet({
     let output = '',
       lastSaved = '',
       lastCheckpoint = Date.now(),
-      latestCharge: CallCharge | undefined,
+      turnCharges: CallCharge[] = [],
       queue = Promise.resolve();
 
     const persistReply = (content: string, status: DiaryMessage['status']) =>
@@ -189,7 +192,7 @@ export function IdeaDialogueSheet({
           references: [],
           personaId: persona.id,
           personaName: persona.name,
-          ...(latestCharge ? { charge: latestCharge } : {}),
+          ...(turnCharges.length ? { charges: [...turnCharges] } : {}),
         };
         if (existingIdea) {
           const target = (db.rhythm?.diaryIdeas ?? []).find(i => i.id === existingIdea.id);
@@ -276,8 +279,9 @@ export function IdeaDialogueSheet({
         },
         {
           rates: c.app.rates,
+          onStage: setReplyStage,
           onCharge: charge => {
-            latestCharge = charge;
+            turnCharges.push(charge);
           },
         },
       );
@@ -287,10 +291,11 @@ export function IdeaDialogueSheet({
       await queue;
       let saved = true;
       try {
-        if (output) await persistReply(output, 'interrupted');
+        if (output || turnCharges.length)
+          await persistReply(output || '本轮未生成正文', 'interrupted');
       } catch {
         saved = false;
-        const content = output;
+        const content = output || '本轮未生成正文';
         setUnsaved({
           id: replyId,
           content,
@@ -456,13 +461,15 @@ export function IdeaDialogueSheet({
                 {message.status === 'interrupted' ? ' · 未完成的回复' : ''}
               </small>
               <div className="diary-content">{message.content}</div>
-              {message.charge && <UsageDetails calls={[message.charge]} />}
+              <UsageDetails calls={message.charges ?? (message.charge ? [message.charge] : [])} />
             </article>
           ))}
 
         {running && (
           <article className="diary-message assistant">
-            <small>{activePersona.name} · 正在回复</small>
+            <small>
+              {activePersona.name} · {replyStage}
+            </small>
             <div className="diary-content" aria-live="polite">
               {partial || '正在接住你的点子…'}
             </div>
@@ -495,7 +502,7 @@ export function IdeaDialogueSheet({
             aria-label="灵感对话输入框"
             placeholder={`把突然冒出的点子丢给「${activePersona.name}」……`}
             rows={3}
-            maxLength={4000}
+            maxLength={diaryLimits.question}
             value={input}
             onChange={e => setInput(e.target.value)}
           />
@@ -835,7 +842,9 @@ export function IdeaDetailSheet({
         <UsageDetails
           calls={[
             ...(idea.charges ?? []),
-            ...idea.chatHistory.flatMap(message => (message.charge ? [message.charge] : [])),
+            ...idea.chatHistory.flatMap(
+              message => message.charges ?? (message.charge ? [message.charge] : []),
+            ),
           ]}
         />
 
