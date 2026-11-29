@@ -100,6 +100,7 @@ html[data-theme='dark'] .rhythm-tabs button[aria-selected='true'] {
 /* Forms inside Sheet, Settings, or Cards already receive container padding */
 .rhythm-form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   padding: 0;
 }
@@ -991,6 +992,8 @@ html[data-theme='dark'] .duration-options button[aria-pressed='true'] {
 }
 .diary-message {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   gap: 4px;
   padding: 12px 14px;
   border-radius: var(--r-lg);
@@ -1047,6 +1050,8 @@ html[data-theme='dark'] .duration-options button[aria-pressed='true'] {
 /* Diary 2.0: dual entry, fragments, personas, capture tray & preview */
 .diary-studio-btn {
   display: inline-flex;
+  flex-shrink: 0;
+  white-space: nowrap;
   align-items: center;
   gap: 5px;
   font-size: var(--fs-caption);
@@ -1101,16 +1106,27 @@ html[data-theme='dark'] .duration-options button[aria-pressed='true'] {
   max-width: 100%;
   padding: 4px 10px;
   border: 1px solid var(--line);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-md);
   background: var(--surface);
   color: var(--text-2);
   font-size: var(--fs-caption);
   line-height: 1.4;
 }
 .fragment-chip > span {
+  flex: 1;
   min-width: 0;
+  max-height: 8.4em;
+  overflow-y: auto;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+.diary-fragment-bar .fragment-chip {
+  width: 100%;
+  align-items: flex-start;
+}
+.fragment-chip > time,
+.fragment-chip > button {
+  flex-shrink: 0;
 }
 .fragment-chip.is-used {
   opacity: 0.65;

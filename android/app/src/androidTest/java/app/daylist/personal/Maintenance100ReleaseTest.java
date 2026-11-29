@@ -25,24 +25,24 @@ public class Maintenance100ReleaseTest extends Maintenance090ReleaseTest {
     }
     private void put(String name,String text)throws Exception { Files.write(new File(context.getFilesDir(),"upgrade100-"+name).toPath(),text.getBytes(StandardCharsets.UTF_8)); }
     private String get(String name)throws Exception { return new String(Files.readAllBytes(new File(context.getFilesDir(),"upgrade100-"+name).toPath()),StandardCharsets.UTF_8); }
-    private String keys() { return new JSONObject(context.getSharedPreferences("XianjiEncryptedKeys",Context.MODE_PRIVATE).getAll()).toString(); }
+    protected String keys() { return new JSONObject(context.getSharedPreferences("XianjiEncryptedKeys",Context.MODE_PRIVATE).getAll()).toString(); }
     private void hashes(File file,String name,JSONObject result)throws Exception {
         if(file.isDirectory()) { File[] children=file.listFiles();assertNotNull(children);for(File child:children)hashes(child,name+"/"+child.getName(),result); }
         else if(file.isFile()) { StringBuilder hex=new StringBuilder();for(byte b:MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file.toPath())))hex.append(String.format("%02x",b&255));result.put(name,hex.toString()); }
     }
-    private JSONObject documents()throws Exception {
+    protected JSONObject documents()throws Exception {
         JSONObject result=new JSONObject();hashes(new File(context.getFilesDir(),"documents"),"documents",result);
         String image=new JSONObject(preferences.getString("daylist.focus.config.v1","{}")).optString("customImage","");
         assertTrue("Existing synthetic background required",image.startsWith("focus-background-"));
         assertTrue(new File(context.getFilesDir(),image).isFile());hashes(new File(context.getFilesDir(),image),image,result);return result;
     }
-    private void keyReadable()throws Exception {
+    protected void keyReadable()throws Exception {
         click("button[aria-label='打开设置']");
         waitFor("document.querySelector('input[type=password]').value==='upgrade-synthetic-secret'");
         waitFor("[...document.querySelectorAll('textarea')].some(t=>t.value.includes('合成规则：回复简短并保留日期'))");
         click(".sheet-header button");saved();
     }
-    private void compareObjects(JSONObject expected,JSONObject actual)throws Exception {
+    protected void compareObjects(JSONObject expected,JSONObject actual)throws Exception {
         for(Iterator<String> names=expected.keys();names.hasNext();) { String name=names.next();assertTrue(name,actual.has(name));assertEquals(name,expected.get(name).toString(),actual.get(name).toString()); }
     }
     private void assertCurrentVersion()throws Exception {

@@ -68,6 +68,9 @@ try {
     $cases += $uiPolish
     $diary100 = @('diaryAndIdeaDraftsStaySeparateThroughComposeAndRestart', 'existingIdeaKeepsLiveTurnsContextAndAccurateBilling', 'newDialogDraftBackStopAndFailedSaveRemainRecoverable', 'studioImportRulesMemoryValidationAndDraftGuards', 'navigationPinsAndSettingsGroupsPersistWithoutDataLoss', 'rhythmActionsPrefillFocusAndMeditation', 'characterCardFileExportAndDiary2BackupRoundTrip', 'newPagesLargeTextDarkThemeNativeTouchesStayUsable')
     $cases += $diary100
+    $diary110 = @('longFragmentsAndDiaryPersistWithNewLimits','reasoningStagesBillingAndExpandedPersonas','removedSavingsCardAndNativeLongTextLayout')
+    $batch110 = @('bulkCategoriesCommitUndoAndRestart','bulkFailureDoesNotCommitPartialChanges')
+    $cases += $diary110 + $batch110
     if ($SelectedCases.Count) {
         foreach ($selected in $SelectedCases) { if ($selected -notin $cases) { throw "Unknown Android test: $selected" } }
         $cases = $SelectedCases
@@ -80,6 +83,8 @@ try {
         if ($case -in $completion070) { $class = 'app.daylist.personal.Completion070FlowTest' }
         if ($case -in $rhythm090) { $class = 'app.daylist.personal.Rhythm090FlowTest' }
         if ($case -in $diary100) { $class = 'app.daylist.personal.Diary100AcceptanceTest' }
+        if ($case -in $diary110) { $class = 'app.daylist.personal.Diary110AcceptanceTest' }
+        if ($case -in $batch110) { $class = 'app.daylist.personal.Batch110AcceptanceTest' }
         if ($case -in $uiPolish) { $class = 'app.daylist.personal.UiPolishAcceptanceTest' }
         $arguments = @('-s', $Serial, 'shell', 'am', 'instrument', '-w', '-r', '-e', 'class', "$class#$case")
         if($ExportRootLabel) { $arguments += @('-e', 'exportRootLabel', ("'" + $ExportRootLabel.Replace("'", "'\''") + "'")) }
