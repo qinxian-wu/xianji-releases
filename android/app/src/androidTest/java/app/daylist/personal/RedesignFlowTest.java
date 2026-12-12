@@ -11,7 +11,7 @@ import org.junit.Test;
 
 /**
  * 2026-10 redesign (Claude Code): Today tab and 「更多」 overflow, layered Android back,
- * record form without native selects, assistant Stop, global focus bar, immersive panels,
+ * record form without native selects, assistant Stop,
  * and chat history v2 migration. Written for the next authorized acceptance; not yet run.
  */
 public class RedesignFlowTest extends WellnessFlowTest {
@@ -31,12 +31,12 @@ public class RedesignFlowTest extends WellnessFlowTest {
     @Test public void todayTabOverflowAndLayeredBack() throws Exception {
         assertEquals("今天", js("return document.querySelector('main').getAttribute('aria-label');"));
         assertEquals("page", js("return document.querySelector(\"nav.bottom-nav button[aria-label='回到今天']\").getAttribute('aria-current');"));
-        enableModules("家教辅导", "健身", "专注");
+        enableModules("家教辅导", "健身", "日记");
         assertEquals(6, ((Number) js("return document.querySelectorAll('nav.bottom-nav button').length;")).intValue());
         assertEquals("更多", js("return [...document.querySelectorAll('nav.bottom-nav button')].pop().textContent.trim();"));
-        page("专注");
+        page("日记");
         assertEquals("page", js("return [...document.querySelectorAll('nav.bottom-nav button')].pop().getAttribute('aria-current');"));
-        screenshot("redesign-overflow-focus");
+        screenshot("redesign-overflow-diary");
         click("button[aria-label='打开设置']"); waitFor("document.querySelector('.settings-screen')!==null");
         click("button[aria-label='外观模式']"); waitFor("document.querySelector('[data-choice-dialog]')!==null");
         back(); waitFor("document.querySelector('[data-choice-dialog]')===null && document.querySelector('.settings-screen')!==null");
@@ -85,22 +85,6 @@ public class RedesignFlowTest extends WellnessFlowTest {
         waitFor("document.querySelector('.assistant-running-bar')===null");
         assertEquals(before, database().toString());
         assertEquals(2, ((Number) js("return window.stuckCalls;")).intValue());
-    }
-
-    @Test public void focusBarControlsTimerAndImmersiveBackClosesPanelFirst() throws Exception {
-        enable("专注"); focus("全局计时样本", "25");
-        page("今天"); waitFor("document.querySelector('.focus-bar')!==null");
-        screenshot("redesign-focus-bar");
-        click("button[aria-label='暂停专注']");
-        waitFor("document.querySelector(\"button[aria-label='继续专注']\")!==null");
-        assertEquals("paused", records("focusSessions").getJSONObject(0).getString("status"));
-        click(".focus-bar-main"); waitFor("document.querySelector('.focus-immersive-sheet')!==null");
-        button("背景音乐"); waitFor("document.querySelector('.focus-stage-panel')!==null");
-        back(); waitFor("document.querySelector('.focus-stage-panel')===null && document.querySelector('.focus-immersive-sheet')!==null");
-        back(); waitFor("document.querySelector('.focus-immersive-sheet')===null");
-        assertEquals(1, records("focusSessions").length());
-        assertEquals("paused", records("focusSessions").getJSONObject(0).getString("status"));
-        page("专注"); waitFor("document.querySelector('.focus-bar')===null");
     }
 
     @Test public void legacyChatArchiveMigratesOnLaunchAndStaysResumable() throws Exception {

@@ -13,7 +13,12 @@ import org.junit.Test;
 public class TaskCardsFlowTest extends AppFlowTest {
     private JSONObject task(String id,String title,String due,String priority)throws Exception{return new JSONObject().put("id",id).put("title",title).put("due",due).put("priority",priority);}
     private StatusBarNotification card(String tag){for(StatusBarNotification row:context.getSystemService(NotificationManager.class).getActiveNotifications())if(tag.equals(row.getTag()))return row;return null;}
-    private void waitCard(boolean present)throws Exception{long until=SystemClock.elapsedRealtime()+10000;while((card(TaskCards.TAG)!=null)!=present&&SystemClock.elapsedRealtime()<until)SystemClock.sleep(100);assertEquals(present,card(TaskCards.TAG)!=null);}
+    private void waitCard(boolean present)throws Exception { waitCard(TaskCards.TAG,present); }
+    private void waitCard(String tag, boolean present)throws Exception {
+        long until=SystemClock.elapsedRealtime()+10000;
+        while ((card(tag)!=null)!=present && SystemClock.elapsedRealtime()<until) SystemClock.sleep(100);
+        assertEquals(tag,present,card(tag)!=null);
+    }
     private void enable()throws Exception{click("button[aria-label='打开设置']");button("开启本机提醒");waitFor("document.querySelector('.settings-content').textContent.includes('关闭本机提醒')");click(".sheet-header button");saved();}
     private void addDue(String title,String due)throws Exception{click("button[aria-label='新建记录']");button("任务要做的事，先放进清单");form();fill("input[name=title]",title);fill("input[name=due]",due);submit();saved();}
 
@@ -40,7 +45,10 @@ public class TaskCardsFlowTest extends AppFlowTest {
         new ReminderReceiver().onReceive(context,new Intent(Intent.ACTION_BOOT_COMPLETED));assertNotNull(card(TaskCards.TAG));assertNotNull(card(CalendarCards.TAG));
         TaskCards.setMode(context,"off");waitCard(false);assertNull(card(TaskCards.TAG));assertNotNull(card(CalendarCards.TAG));TaskCards.setMode(context,"today");assertNotNull(card(TaskCards.TAG));
         ReminderScheduler.replace(context,new JSONArray(),events,new JSONArray());waitCard(false);assertNull(card(TaskCards.TAG));assertNotNull(card(CalendarCards.TAG));
-        ReminderScheduler.replace(context,new JSONArray(),events,tasks);ReminderScheduler.setEnabled(context,false);waitCard(false);assertNull(card(TaskCards.TAG));assertNull(card(CalendarCards.TAG));
+        ReminderScheduler.replace(context,new JSONArray(),events,tasks);ReminderScheduler.setEnabled(context,false);
+        // Android propagates each notification cancellation independently.
+        waitCard(false);waitCard(CalendarCards.TAG,false);
+        assertNull(card(TaskCards.TAG));assertNull(card(CalendarCards.TAG));
     }
 
     @Test public void taskCardValidationIsAtomicAndLegacySyncKeepsTasks()throws Exception{
@@ -54,7 +62,7 @@ public class TaskCardsFlowTest extends AppFlowTest {
         enable();addDue("今天的卡片任务",today);addDue("明天的任务",LocalDate.now().plusDays(1).toString());
         click("button[aria-label='打开设置']");click("button[aria-label='任务通知卡']");click("[role=option][data-value=today]");waitCard(true);click(".sheet-header button");saved();
         // Notification tap clears a stale text filter and limits the list to today's todo tasks.
-        page("任务");fill("input[aria-label='搜索任务']","不会匹配");card(TaskCards.TAG).getNotification().contentIntent.send();waitFor("document.querySelector('.task-date-filter button')?.getAttribute('aria-pressed')==='true' && document.querySelectorAll('.task-row').length===1");
+        page("任务");fill("input[aria-label='搜索任务']","不会匹配");card(TaskCards.TAG).getNotification().contentIntent.send();waitFor("document.querySelector('.task-date-filter button')?.dataset.value==='today' && document.querySelectorAll('.task-row').length===1");
         assertEquals("",js("return document.querySelector('input[aria-label=搜索任务]').value;"));click("button[aria-label='完成：今天的卡片任务']");waitCard(false);assertEquals(2,records("tasks").length());
         undoLatestManual();waitCard(true);click(".task-row .row-main");form();fill("input[name=due]",LocalDate.now().plusDays(1).toString());submit();saved();waitCard(false);
         undoLatestManual();waitCard(true);click("button[aria-label='打开设置']");click("button[aria-label='任务模块']");waitCard(false);assertEquals(2,records("tasks").length());click("button[aria-label='任务模块']");waitCard(true);click(".sheet-header button");saved();
@@ -65,7 +73,7 @@ public class TaskCardsFlowTest extends AppFlowTest {
     @Test public void taskCardClickPreservesDraftAndLaunchIdentity()throws Exception{
         enable();addDue("卡片定位任务",today);TaskCards.setMode(context,"today");waitCard(true);
         click("button[aria-label='新建记录']");button("任务要做的事，先放进清单");form();fill("input[name=title]","尚未保存的草稿");
-        card(TaskCards.TAG).getNotification().contentIntent.send();waitFor("document.querySelector('main').getAttribute('aria-label')==='任务' && document.querySelector('.task-date-filter button')?.getAttribute('aria-pressed')==='true'");
+        card(TaskCards.TAG).getNotification().contentIntent.send();waitFor("document.querySelector('main').getAttribute('aria-label')==='任务' && document.querySelector('.task-date-filter button')?.dataset.value==='today'");
         assertEquals("尚未保存的草稿",js("return document.querySelector('input[name=title]').value;"));assertEquals(1,records("tasks").length());
         scenario.onActivity(activity->assertEquals(Intent.ACTION_MAIN,activity.getIntent().getAction()));submit();saved();assertEquals(2,records("tasks").length());screenshot("task-notification-preserved-draft");
     }

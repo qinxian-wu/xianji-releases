@@ -1,4 +1,3 @@
-import { syncFocus } from '../features/focus/focusNative';
 import { allModules, loadModules } from '../domain/modules';
 import type { Modules } from '../domain/modules';
 import { Capacitor, registerPlugin } from '@capacitor/core';
@@ -78,15 +77,10 @@ export async function syncReminders(db: Database, modules?: Modules) {
   if (remindersAvailable()) {
     const enabled = modules ?? (await loadModules());
     const fromDay = offsetDay(localDay(), -1);
-    const outcomes = await Promise.allSettled([
-      Reminders.sync({
-        items: reminderItems(db, enabled),
-        cards: calendarCardItems(db, enabled, fromDay),
-        tasks: taskCardItems(db, enabled, fromDay),
-      }),
-      syncFocus(db, enabled),
-    ]);
-    const failed = outcomes.find(r => r.status === 'rejected');
-    if (failed?.status === 'rejected') throw failed.reason;
+    await Reminders.sync({
+      items: reminderItems(db, enabled),
+      cards: calendarCardItems(db, enabled, fromDay),
+      tasks: taskCardItems(db, enabled, fromDay),
+    });
   }
 }

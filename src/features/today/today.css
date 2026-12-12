@@ -1,0 +1,314 @@
+.day-cover {
+  --sky-top: #bde0eb;
+  --sky-edge: #fff0d8;
+  --sun: #ff995a;
+  --water: #b8d5ce;
+  --far: #a6bfc0;
+  --middle: #82a8a6;
+  --ridge: #446f70;
+  --near: #214d53;
+  --hut: #fff3d6;
+  --veil: #ecf5f4;
+  --caption: #406565;
+  --cover-ink: #15383d;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: space-between;
+  gap: 15px;
+  min-height: 154px;
+  margin: 8px 0 4px;
+  padding: 17px 18px 16px;
+  background: var(--veil);
+  color: var(--cover-ink);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+}
+.sky-dusk {
+  --sky-top: #f4c2aa;
+  --sky-edge: #ffdfaa;
+  --water: #edc0a5;
+  --far: #d49989;
+  --middle: #ad7775;
+  --ridge: #784d56;
+  --near: #4a3849;
+  --hut: #ffdec5;
+  --veil: #fff0df;
+  --caption: #80534b;
+  --cover-ink: #4b3033;
+  --sun: #ff7043;
+}
+.sky-night,
+html[data-theme='dark'] .day-cover {
+  --sky-top: #1c2a53;
+  --sky-edge: #827697;
+  --water: #576183;
+  --far: #62618a;
+  --middle: #465176;
+  --ridge: #303f63;
+  --near: #172643;
+  --hut: #b18f88;
+  --veil: #212e4a;
+  --caption: #c0cde4;
+  --cover-ink: #f5f6ff;
+  --sun: #ffe4a3;
+}
+html[data-theme='dark'] .sky-day {
+  --sky-top: #2c5266;
+  --sky-edge: #7c9a9d;
+  --water: #42717b;
+  --far: #547a85;
+  --middle: #325c69;
+  --ridge: #214652;
+  --near: #102d39;
+  --veil: #173640;
+  --caption: #afd4d8;
+}
+.day-scene {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.day-cover h1 {
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+  font-size: var(--fs-title1);
+  line-height: 1.25;
+}
+.day-cover h1 span {
+  color: var(--accent);
+}
+.day-cover h1 small {
+  margin-left: 10px;
+  font-size: var(--fs-footnote);
+  color: var(--caption);
+  font-weight: 550;
+}
+.day-message {
+  display: grid;
+  justify-items: start;
+  gap: 3px;
+  min-width: 0;
+  width: 100%;
+  text-align: left;
+}
+.day-message > span,
+.day-message small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--fs-caption);
+  color: var(--caption);
+}
+.day-message > span {
+  font-weight: 600;
+}
+.day-message > span i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--block-restore);
+}
+.day-message.is-overdue > span i {
+  background: var(--accent);
+}
+.day-message strong {
+  font-size: var(--fs-title3);
+  font-weight: 680;
+  line-height: 1.35;
+  max-width: 65%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.day-message small {
+  max-width: 68%;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  gap: 1px;
+}
+.day-message small svg {
+  flex: none;
+}
+.day-message:active {
+  opacity: 0.75;
+}
+.today-tiles {
+  display: grid;
+  grid-template-columns: repeat(var(--tile-columns, 2), minmax(0, 1fr));
+  gap: 12px 0;
+  padding: 14px 0;
+}
+.today-tiles[data-count='1'] {
+  --tile-columns: 1;
+}
+.today-tiles[data-count='3'] {
+  --tile-columns: 3;
+}
+.today-tiles[data-count='5'] {
+  --tile-columns: 6;
+}
+.today-tiles[data-count='5'] .today-tile {
+  grid-column: span 2;
+}
+.today-tiles[data-count='5'] .today-tile:nth-child(n + 4) {
+  grid-column: span 3;
+}
+.today-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  min-width: 0;
+  min-height: 50px;
+  padding: 0 3px;
+  text-align: center;
+}
+.today-tile:nth-child(even) {
+  border-left: 1px solid var(--line);
+}
+.today-tiles:is([data-count='3'], [data-count='5']) .today-tile {
+  border-left: none;
+}
+.today-tiles:is([data-count='3'], [data-count='5']) .today-tile:not(:nth-child(3n + 1)) {
+  border-left: 1px solid var(--line);
+}
+.today-tile:active {
+  background: var(--surface-2);
+}
+.today-tile span {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  font-size: var(--fs-caption);
+  color: var(--text-2);
+}
+.today-tile svg {
+  width: 15px;
+  height: 15px;
+}
+.today-tile strong {
+  max-width: 100%;
+  font-size: 21px;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+.today-tile strong i,
+.today-tile small {
+  margin-left: 4px;
+  color: var(--text-2);
+  font-weight: 500;
+  font-size: var(--fs-caption);
+  font-style: normal;
+  letter-spacing: 0;
+}
+.today-tile small {
+  max-width: 100%;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.day-links {
+  display: flex;
+  gap: 8px;
+  padding: 4px 0 15px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+.day-links button {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 58px;
+  font-weight: 550;
+  text-align: center;
+  font-size: var(--fs-footnote);
+}
+.day-links button span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 15px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.day-links button:nth-child(2) span {
+  background: var(--success-soft);
+  color: var(--success);
+}
+.day-links button:nth-child(3) span {
+  background: var(--paper-lilac);
+  color: #73529e;
+}
+html[data-theme='dark'] .day-links button:nth-child(3) span {
+  color: #cfb6f3;
+}
+.day-links button:last-child:not(:first-child) span {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+.day-links svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.8;
+}
+.day-links button:active span {
+  transform: scale(0.92);
+}
+.day-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-variant-numeric: tabular-nums;
+}
+.day-progress b {
+  display: inline-flex;
+  width: 40px;
+  height: 5px;
+  border-radius: 10px;
+  background: var(--surface-3);
+}
+.day-progress i {
+  background: var(--success);
+  border-radius: 10px;
+  transition: width 0.28s var(--ease);
+}
+@media (max-width: 360px) {
+  .day-cover {
+    min-height: 143px;
+    padding: 14px;
+    gap: 12px;
+  }
+  .day-message strong {
+    font-size: 18px;
+  }
+  .day-message small {
+    font-size: 11px;
+  }
+  .day-cover h1 small {
+    font-size: 12px;
+  }
+  .day-progress b {
+    display: none;
+  }
+}
+@media (min-width: 490px) {
+  .day-scene {
+    width: 82%;
+    max-width: 500px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .day-progress i {
+    transition: none;
+  }
+}

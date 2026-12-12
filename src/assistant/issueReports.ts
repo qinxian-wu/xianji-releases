@@ -23,7 +23,7 @@ const issueSchema = z.object({
   kind: z.enum(['error', 'unsupported', 'manual']),
   provider: z.string(),
   model: z.string(),
-  enabledModules: z.array(z.enum(moduleIds)).optional(),
+  enabledModules: z.array(z.enum([...moduleIds, 'focus'] as const)).optional(),
   assistantMode: z.enum(['operate', 'chat']).optional(),
   user: messageSchema,
   assistant: messageSchema.extend({

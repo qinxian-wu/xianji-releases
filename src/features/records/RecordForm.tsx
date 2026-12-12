@@ -1,8 +1,9 @@
+import type { EventDraft } from '../calendar/availability';
 import { DraftForm } from '../../ui/draftState';
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Clock3 } from 'lucide-react';
-import { conflictsFor, localDay, parseYuan, recordInput, schemas } from '../../domain/domain';
+import { conflictsFor, parseYuan, recordInput, schemas } from '../../domain/domain';
 import type { Database, Event, RecordKind, RecordValue } from '../../domain/domain';
 import { createRepeatingEvents } from '../../domain/repeatingEvents';
 import type { EventRepeat } from '../../domain/repeatingEvents';
@@ -28,6 +29,7 @@ export function RecordForm({
   record,
   db,
   defaultDay,
+  prefill,
   busy,
   onSave,
 }: {
@@ -36,10 +38,11 @@ export function RecordForm({
   record?: RecordValue;
   db: Database;
   defaultDay: string;
+  prefill?: EventDraft;
   busy: boolean;
   onSave: (input: unknown, repeat?: EventRepeat) => Promise<void>;
 }) {
-  const defaults = record ? (recordInput(record) as Record<string, unknown>) : {};
+  const defaults: Record<string, unknown> = record ? recordInput(record) : (prefill ?? {});
   const value = (key: string, fallback = '') => String(defaults[key] ?? fallback);
   const [error, setError] = useState('');
   const [conflict, setConflict] = useState('');
@@ -259,7 +262,7 @@ export function RecordForm({
       )}
       {kind === 'event' && (
         <>
-          <div className="form-grid">
+          <div className="form-grid event-dates">
             <label>
               开始时间
               <input
@@ -309,7 +312,7 @@ export function RecordForm({
             name="date"
             type="date"
             required
-            defaultValue={value('date', localDay())}
+            defaultValue={value('date', defaultDay)}
           />
         </label>
       )}

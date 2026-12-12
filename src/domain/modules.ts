@@ -8,7 +8,6 @@ export const moduleIds = [
   'ledger',
   'tutoring',
   'fitness',
-  'focus',
   'rhythm',
   'diary',
 ] as const;
@@ -19,7 +18,6 @@ export const moduleLabels: Record<ModuleId, string> = {
   ledger: '记账',
   tutoring: '家教辅导',
   fitness: '健身',
-  focus: '专注',
   rhythm: '生活节律',
   diary: '日记',
 };
@@ -30,11 +28,13 @@ export const moduleSchema = z
     ledger: z.boolean(),
     tutoring: z.boolean(),
     fitness: z.boolean().default(false),
-    focus: z.boolean().default(false),
+    // Accepted only for backups/settings written by versions through 0.11.0.
+    focus: z.boolean().optional(),
     rhythm: z.boolean().optional(),
     diary: z.boolean().optional(),
   })
-  .strict();
+  .strict()
+  .transform(({ focus: _legacy, ...current }) => current);
 export type Modules = z.infer<typeof moduleSchema>;
 export const defaultModules: Modules = {
   rhythm: true,
@@ -44,7 +44,6 @@ export const defaultModules: Modules = {
   ledger: true,
   tutoring: false,
   fitness: false,
-  focus: false,
 };
 export const allModules: Modules = {
   rhythm: true,
@@ -54,7 +53,6 @@ export const allModules: Modules = {
   ledger: true,
   tutoring: true,
   fitness: true,
-  focus: true,
 };
 export const enabledModules = (modules: Modules) => moduleIds.filter(id => modules[id]);
 export const kindModule = (kind: string): ModuleId | undefined =>
@@ -71,9 +69,6 @@ export const kindModule = (kind: string): ModuleId | undefined =>
       tutoring_source: 'tutoring',
       exercise: 'fitness',
       workout: 'fitness',
-      focus_session: 'focus',
-      focus_category: 'focus',
-      focus_template: 'focus',
     }) as Record<string, ModuleId>
   )[kind];
 const key = 'daylist.modules.v1';
@@ -129,16 +124,11 @@ export function requestedDisabledModule(text: string, modules: Modules): ModuleI
     calendar: /日程/,
     ledger: /记账|账单|账本/,
     fitness: /健身|训练记录|运动库|我的运动|运动目录/,
-    focus: /专注计时|倒计时|番茄钟|定时任务/,
     tutoring: /家教|辅导档案|辅导事项|辅导课程|辅导收入|课时|排课|学费/,
   };
   const request = text
     .split(/[，。；;,\n]/)
     .filter(part => !/^\s*(不要|不用|不必|无需|不需要|别)/.test(part))
     .join('，');
-  return moduleIds.find(
-    id =>
-      !modules[id] &&
-      names[id].test(id === 'tasks' ? request.replace(/定时任务/g, '专注') : request),
-  );
+  return moduleIds.find(id => !modules[id] && names[id].test(request));
 }

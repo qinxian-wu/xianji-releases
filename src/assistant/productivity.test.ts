@@ -122,7 +122,7 @@ it('辅导收款不重复计入收入，应收与当前待收分开，关闭模�
   expect(report.metrics.find(row => row.label === '本期实际辅导课时')?.value).toBe('0 小时');
   const closed = makeReviewReport(
     paid.db,
-    { tasks: false, calendar: false, ledger: false, tutoring: false, fitness: false, focus: false },
+    { tasks: false, calendar: false, ledger: false, tutoring: false, fitness: false },
     '2026-10-11',
   );
   expect(closed.sources).toEqual([]);

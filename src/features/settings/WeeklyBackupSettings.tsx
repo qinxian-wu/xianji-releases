@@ -169,9 +169,8 @@ export function WeeklyBackupSettings({
             {selected.db.transactions.length} 笔收支、{selected.db.tutoring.projects.length}{' '}
             份辅导档案、{selected.db.tutoring.sessions.length} 项辅导、
             {selected.db.tutoring.payments.length} 笔收款、{selected.db.workouts.length} 次训练、
-            {selected.db.exerciseCatalog.length} 个个人运动项目、{selected.db.focusSessions.length}{' '}
-            次专注、{selected.db.focusTemplates.length}{' '}
-            个常用计时。将替换全部业务记录，当前内容先另存备份。
+            {selected.db.exerciseCatalog.length}{' '}
+            个个人运动项目。将替换全部业务记录，当前内容先另存备份。
           </p>
           <button
             className="primary-button"

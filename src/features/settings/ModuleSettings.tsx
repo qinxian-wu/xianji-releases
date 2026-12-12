@@ -13,7 +13,6 @@ const descriptions = {
   ledger: '收支记录、分类与周期统计',
   tutoring: '辅导档案、排课、课时与收款',
   fitness: '运动库、训练计划、组次与统计',
-  focus: '专注倒计时、学习分类与时间统计',
 };
 export function ModuleSettings({
   modules,

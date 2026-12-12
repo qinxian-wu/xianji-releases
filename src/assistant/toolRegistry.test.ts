@@ -13,12 +13,12 @@ it('依赖工具和可选关联编号必须先查询', () => {
   expect(toolReferences('create_tutoring_session', { projectId: 'p' })).toEqual([
     { kind: 'tutoring_project', id: 'p' },
   ]);
-  expect(toolReferences('create_focus_session', { taskId: null })).toEqual([]);
+  expect(toolReferences('create_event', { taskId: null })).toEqual([]);
   expect(toolReferences('update_event', { id: 'e', changes: { taskId: 't' } })).toEqual([
     { kind: 'event', id: 'e' },
     { kind: 'task', id: 't' },
   ]);
-  expect(toolReadAreas('create_focus_session', { taskId: 't' })).toContain('tasks');
+  expect(toolReadAreas('create_event', { taskId: 't' })).toContain('tasks');
 });
 it('来源名称和实体编号使用相同新鲜编号合同', () => {
   expect(resultRecordIds('query_tutoring_sources', {}, { sources: ['自接单'] })).toEqual([

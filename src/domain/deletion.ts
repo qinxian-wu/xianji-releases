@@ -20,7 +20,14 @@ export const deletableKind = z.enum([
 export const deletionInput = z
   .object({
     items: z
-      .array(z.object({ kind: deletableKind, id: z.string().min(1) }).strict())
+      .array(
+        z
+          .object({
+            kind: deletableKind.exclude(['focus_session', 'focus_category', 'focus_template']),
+            id: z.string().min(1),
+          })
+          .strict(),
+      )
       .min(1)
       .max(20),
   })
@@ -127,7 +134,7 @@ export function confirmDeletion(db: Database, request: DeletionRequest, modules:
         : item.kind === 'focus_session' ||
             item.kind === 'focus_category' ||
             item.kind === 'focus_template'
-          ? modules.focus
+          ? false
           : item.kind === 'task'
             ? modules.tasks
             : item.kind === 'event'
@@ -135,6 +142,7 @@ export function confirmDeletion(db: Database, request: DeletionRequest, modules:
               : item.kind === 'transaction'
                 ? modules.ledger
                 : modules.tutoring;
+    if (item.kind.startsWith('focus_')) throw Error('该历史操作已停用，原记录保留');
     if (!enabled) throw Error('相关模块已关闭，请重新开启后再发起删除');
     const record = rows(db, item.kind).find(row => row.id === item.id);
     if (!record || JSON.stringify(record) !== item.snapshot)

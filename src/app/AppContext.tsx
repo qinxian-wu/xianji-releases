@@ -32,7 +32,6 @@ import { loadRememberedKey, persistRememberedKey } from '../native/secretVault';
 import { syncReminders } from '../native/reminders';
 import { pruneUnreferencedAttachments } from '../assistant/attachments';
 import { referencedAttachmentIds } from '../assistant/chatHistory';
-import { rhythmOf, updateRhythm } from '../domain/rhythm';
 
 /** Cross-cutting events; the assistant session listens instead of App owning chat state. */
 export type AppEvent = { type: 'reset-conversation' } | { type: 'operations-undone'; db: Database };
@@ -172,10 +171,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
     window.addEventListener('daylist:chat-migration-failed', migrationFailure);
     window.addEventListener('daylist:reminder-sync-failed', reminderFailure);
     window.addEventListener('daylist:backup-failed', backupFailure);
-    const timer = setInterval(() => setToday(localDay()), 60000);
+    const refreshDay = () => setToday(localDay());
+    document.addEventListener('visibilitychange', refreshDay);
+    const timer = setInterval(refreshDay, 15000);
     return () => {
       active = false;
       clearInterval(timer);
+      document.removeEventListener('visibilitychange', refreshDay);
       window.removeEventListener('daylist:chat-migration-failed', migrationFailure);
       window.removeEventListener('daylist:reminder-sync-failed', reminderFailure);
       window.removeEventListener('daylist:backup-failed', backupFailure);
@@ -271,21 +273,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
       await mutate(async () => {
         await persistModules(next);
         setModules(next);
-        if (!next.rhythm && rhythmOf(latest.current.db).meditation.session?.status === 'active') {
-          await commit(
-            updateRhythm(latest.current.db, r => {
-              r.meditation.session!.status = 'cancelled';
-            }),
-            '关闭节律，结束冥想',
-          );
-        }
         emit({ type: 'reset-conversation' });
         await syncReminders(realDbRef.current, next).catch(() =>
           setNotice('模块设置已保存，提醒同步失败，请重新打开应用'),
         );
       });
     },
-    [emit, mutate, commit],
+    [emit, mutate],
   );
   const changeNavPins = useCallback(
     async (next: ModuleId[]) => {
@@ -353,7 +347,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         if (lock.current) return;
         emit({ type: 'reset-conversation' });
         setDemoDb(demoDatabase());
-        setNotice('正在体验示例，操作不会影响你的记录');
+        // The permanent demo banner already explains privacy and contains the exit button.
+        setNotice('');
       },
       stopDemo: () => {
         if (lock.current) return;

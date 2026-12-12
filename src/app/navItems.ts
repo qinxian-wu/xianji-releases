@@ -6,7 +6,6 @@ import {
   Dumbbell,
   House,
   ListTodo,
-  Timer,
   Wallet,
   Leaf,
   NotebookPen,
@@ -22,7 +21,6 @@ export const navIcons: Record<Tab, typeof House> = {
   ledger: Wallet,
   tutoring: BookOpen,
   fitness: Dumbbell,
-  focus: Timer,
   rhythm: Leaf,
   diary: NotebookPen,
 };
@@ -48,7 +46,10 @@ export function navLayout(enabled: ModuleId[], pinned: ModuleId[] = []) {
 }
 
 const navPinsKey = 'daylist.navPins.v1';
-const navPinsSchema = z.array(z.enum(moduleIds)).max(moduleIds.length);
+const navPinsSchema = z.preprocess(
+  value => (Array.isArray(value) ? value.filter(id => id !== 'focus') : value),
+  z.array(z.enum(moduleIds)).max(moduleIds.length),
+);
 
 export async function loadNavPins(): Promise<ModuleId[]> {
   const { value } = await Preferences.get({ key: navPinsKey });

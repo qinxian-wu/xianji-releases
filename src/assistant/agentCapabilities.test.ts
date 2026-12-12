@@ -132,7 +132,6 @@ it('只有辅导开启时，跨轮收款接口始终可见，到账1000元只生
     ledger: false,
     tutoring: true,
     fitness: false,
-    focus: false,
   };
   const history: ApiMessage[] = [
     { role: 'user', content: '登记测试辅导阶段已完成，应收1000元' },

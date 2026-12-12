@@ -24,7 +24,7 @@ try {
         & '.\android\gradlew.bat' -p android :app:assembleDebug :app:assembleDebugAndroidTest -PuiTestBuild --no-daemon --console=plain
         if ($LASTEXITCODE -ne 0) { throw 'Instrumentation build failed' }
     }
-    if ($Serial.Contains(':')) { & $adb connect $Serial }
+    if ($Serial.Contains(':')) { & $adb -s $Serial connect $Serial }
     $testApkIdentity = & (Join-Path $env:ANDROID_HOME 'build-tools\36.0.0\aapt.exe') dump badging 'android\app\build\outputs\apk\debug\app-debug.apk'
     if (!(($testApkIdentity -join "`n") -match "package: name='app\.daylist\.personal\.uitest'")) { throw 'Build the isolated test application with -PuiTestBuild first' }
     & $adb -s $Serial get-state
@@ -36,8 +36,6 @@ try {
     # This suite verifies actual delivery; establish permissions only for the isolated test package.
     & $adb -s $Serial shell pm grant app.daylist.personal.uitest android.permission.POST_NOTIFICATIONS
     if ($LASTEXITCODE -ne 0) { throw 'Test notification permission setup failed' }
-    & $adb -s $Serial shell appops set app.daylist.personal.uitest SCHEDULE_EXACT_ALARM allow
-    if ($LASTEXITCODE -ne 0) { throw 'Test exact alarm permission setup failed' }
     $class = 'app.daylist.personal.AppFlowTest'
     $runner = 'app.daylist.personal.uitest.test/androidx.test.runner.AndroidJUnitRunner'
     $cases = @('taskCreateEditCompleteDeleteAndUndo', 'ledgerAmountsTotalsEditAndUndo', 'scheduleInvalidRangeConflictAndCrossDay', 'assistantSettingsAndNoKeyGuard', 'billingBalanceAndCustomPicker', 'categoryEditingAndFilters', 'assistantToolsAndRollbackWithMockService', 'nativeBackupExport', 'nightModeAndSystemAppearance', 'ledgerPeriodsAndEmptyCategories', 'tutoringAssistantLifecycleAndIncomePeriods', 'tutoringAssistantRollbackCorrectionAndUndo', 'tutoringMilestoneBackupRestoreAndRestartFixture', 'verifyTutoringPersistenceAfterRestart', 'tutoringManualConflictAndNativeBack', 'tutoringNativeTouchAndKeyboard', 'modulesNavigationPersistenceAndNoDataLoss', 'encryptedKeyNativeRoundtripAndRemoval', 'automaticRecoveryAndRepeatTaskUndo', 'historyArchiveRestoreAndClearConfirmation', 'repeatedCalendarBatchAndUndo', 'disabledModuleAgentCallRollsBackOnAndroid', 'reminderScheduleDisableAndActualDelivery', 'unsavedRecordSurvivesEveryDismissPath', 'tutoringChoicesAndPaymentDraftAreProtected', 'editingMonthlyOccurrenceKeepsMonthEndAnchor', 'exampleModeCannotChangeRealReminders', 'failedInstructionCanBeEditedWithoutResending', 'createPersistenceFixture', 'verifyPersistenceAfterProcessRestart','markdownChatHistoryAndOriginalAreConsistent','aboutContactCanBeCopiedWithoutChangingSettings','failureOutputAndFollowupContextSurvive','conversationsKeepMultipleTurnsAndResumeAfterRestart','taskCompletionAndDeletionRequireOnlyDeletionConfirmation','weeklyBackupsRotateReadAndExcludeSecrets')
@@ -55,22 +53,23 @@ try {
     $native046 = @('actualPngPickerSaveReadbackAndCancel','actualLargeTextAndJsonExportsKeepBytes','missingPhoneAppsExplainAndRecordFailure','systemCalendarCardDrawerAndAutomaticEndRefresh','calendarDrawerClickPreservesEditing','exportCancellationPreservesDataAndRemovesTemporaryPayload')
     $taskCards = @('taskCardDatesPrioritiesAndMidnight','taskCardCoexistsHidesAndUpdatesWithoutLosingCalendar','taskCardValidationIsAtomicAndLegacySyncKeepsTasks','taskCardUiCompletionRescheduleAndModuleSwitch','taskCardClickPreservesDraftAndLaunchIdentity')
     $attachments = @('attachmentImagePreviewSendAndHistoryRetainContent','attachmentLocalFailuresKeepComposerAndDoNotCallApi','attachmentPdfAndWordBecomeReviewableDraftWithoutWriting','scannedPdfRendersPreviewOffline')
-    $native050 = @('actualBackgroundAndAttachmentPickersRetainPrivateFiles','focusReviewPngNativeExportAndAllAudioDecode','allPackagedFocusAudioDecode')
+    $native050 = @('actualAttachmentPickerRetainsPrivateFile','taskReviewPngNativeExportAndReadback')
     $calendarWeeks = @('twoWeeksStayVisibleWhilePlanningNextWeek')
-    $wellness = @('workoutLibraryRecordEditStatisticsAndUndo','focusPauseResumeTemplatesCategoriesAndStatistics','immersiveOptInBackgroundAndNativeBackKeepTimer','nativeFocusCountdownActuallyEndsSilentWithoutVibration','scheduledAndCancelledAlarmsNeverLeaveStaleCard','backgroundMusicStartsAndStopsOnPause','selectiveReviewOnlyIncludesFocusAndKeepsSavedScope')
-    $refinement = @('quietTaskActionsConfirmBeforeDeleteAndUndoInHistory','personalExerciseCatalogCustomEditRemovalDoesNotCreateWorkout','immersiveChangesMusicBackgroundAndPreservesTimer','allThreeMusicFilesAreFullLengthRecordings')
-    $redesign = @('moduleSwitchCancelsWaitingTurnAndLateReplyCannotWrite','largeTextScreensAndUnsavedFormStayUsable','assistantCommitMergesUnrelatedManualWrite','assistantQueryConflictKeepsManualEditAndExplains','assistantWaitAllowsManualTaskAndStopKeepsIt','priorityOnlyDraftHasProtectionAndRevertingItIsClean','todayTabOverflowAndLayeredBack','recordFormHasNoNativeSelectAndKeepsPriorityCategoryAndLink','stoppingAssistantSavesNothingAndIsNotCollectedAsIssue','focusBarControlsTimerAndImmersiveBackClosesPanelFirst','legacyChatArchiveMigratesOnLaunchAndStaysResumable')
-    $completion070 = @('assistantCompletionWaitsForDurableReplyBeforeRestart','immersiveSurvivesBackgroundPickerRotationAndTheme','immersiveCornerCutoutHasFullBackgroundAndSafeExit','immersiveHidesSystemBarsAndKeepsScreenAwakeOnlyWhileRunning','todayNowCardPrefersUpcomingEventThenOverdueTasks','fitnessChipsFilterAndListsAreGrouped')
+    $wellness = @('workoutLibraryRecordEditStatisticsAndUndo','selectiveReviewOnlyIncludesTasksAndKeepsSavedScope')
+    $refinement = @('quietTaskActionsConfirmBeforeDeleteAndUndoInHistory','personalExerciseCatalogCustomEditRemovalDoesNotCreateWorkout')
+    $redesign = @('moduleSwitchCancelsWaitingTurnAndLateReplyCannotWrite','largeTextScreensAndUnsavedFormStayUsable','assistantCommitMergesUnrelatedManualWrite','assistantQueryConflictKeepsManualEditAndExplains','assistantWaitAllowsManualTaskAndStopKeepsIt','priorityOnlyDraftHasProtectionAndRevertingItIsClean','todayTabOverflowAndLayeredBack','recordFormHasNoNativeSelectAndKeepsPriorityCategoryAndLink','stoppingAssistantSavesNothingAndIsNotCollectedAsIssue','legacyChatArchiveMigratesOnLaunchAndStaysResumable')
+    $completion070 = @('assistantCompletionWaitsForDurableReplyBeforeRestart','todayNowCardPrefersUpcomingEventThenOverdueTasks','fitnessChipsFilterAndListsAreGrouped')
     $cases += $completion070 + $refinement + $redesign + $native050 + $wellness + $attachments + $calendarWeeks + $taskCards + $assistantEdges + $issues + $deletion + $operations + $maintenance045 + $assistantTools + $phoneIntegration + $native046
-    $rhythm090 = @('anchorsColdStartFrequencyAndThemes','financeLedgerUndoBudgetAndSafeResets','weeklyTemplatesEditCompletionAndNativeBackDraft','careCustomItemsAndNativeMeditationDeadline','diarySnapshotSearchRestartAndWeeklyBackup','diarySummaryStreamingStopAndClearAreDurable','diaryAndRhythmBackupRestore')
+    $rhythm090 = @('anchorsColdStartFrequencyAndThemes','financeLedgerUndoBudgetAndSafeResets','weeklyTemplatesEditCompletionAndNativeBackDraft','careCustomItemsPersistWithoutTimer','diarySnapshotSearchRestartAndWeeklyBackup','diarySummaryStreamingStopAndClearAreDurable','diaryAndRhythmBackupRestore')
     $cases += $rhythm090
     $uiPolish = @('allModulesThemesAndHomeTilesRemainUsable','centeredTabsAndRelocatedActionsAcceptNativeTouches','largerTextNewPagesAndNestedDraftRemainReachable')
     $cases += $uiPolish
-    $diary100 = @('diaryAndIdeaDraftsStaySeparateThroughComposeAndRestart', 'existingIdeaKeepsLiveTurnsContextAndAccurateBilling', 'newDialogDraftBackStopAndFailedSaveRemainRecoverable', 'studioImportRulesMemoryValidationAndDraftGuards', 'navigationPinsAndSettingsGroupsPersistWithoutDataLoss', 'rhythmActionsPrefillFocusAndMeditation', 'characterCardFileExportAndDiary2BackupRoundTrip', 'newPagesLargeTextDarkThemeNativeTouchesStayUsable')
+    $diary100 = @('diaryAndIdeaDraftsStaySeparateThroughComposeAndRestart', 'existingIdeaKeepsLiveTurnsContextAndAccurateBilling', 'newDialogDraftBackStopAndFailedSaveRemainRecoverable', 'studioImportRulesMemoryValidationAndDraftGuards', 'navigationPinsAndSettingsGroupsPersistWithoutDataLoss', 'legacyRhythmBlocksStayEditableWithoutTimerShortcuts', 'characterCardFileExportAndDiary2BackupRoundTrip', 'newPagesLargeTextDarkThemeNativeTouchesStayUsable')
     $cases += $diary100
     $diary110 = @('longFragmentsAndDiaryPersistWithNewLimits','reasoningStagesBillingAndExpandedPersonas','removedSavingsCardAndNativeLongTextLayout')
     $batch110 = @('bulkCategoriesCommitUndoAndRestart','bulkFailureDoesNotCommitPartialChanges')
-    $cases += $diary110 + $batch110
+    $everyday120 = @('todayScopesResetStaleFiltersAndKeepUndatedTasks', 'plannerLinksTaskChecksDraftAndSupportsUndo', 'plannerIgnoresCategoryHandlesFullRangeAndRechecksConflicts', 'ledgerExactLookupAndTrendPreservePeriodAndCents', 'fragmentHistoryAndManualComposeSurviveRestartAndUndo', 'fragmentDeleteRequiresConfirmationAndDemoKeepsDraftSeparate', 'largeTextDarkCoverPlanningAndDiaryStayInsidePhone','retiredTimersLeaveNavigationPinsAndDataIntact','retiredAlarmCleanupLeavesOrdinaryReminderAlone')
+    $cases += $diary110 + $batch110 + $everyday120
     if ($SelectedCases.Count) {
         foreach ($selected in $SelectedCases) { if ($selected -notin $cases) { throw "Unknown Android test: $selected" } }
         $cases = $SelectedCases
@@ -85,6 +84,7 @@ try {
         if ($case -in $diary100) { $class = 'app.daylist.personal.Diary100AcceptanceTest' }
         if ($case -in $diary110) { $class = 'app.daylist.personal.Diary110AcceptanceTest' }
         if ($case -in $batch110) { $class = 'app.daylist.personal.Batch110AcceptanceTest' }
+        if ($case -in $everyday120) { $class = 'app.daylist.personal.Everyday120AcceptanceTest' }
         if ($case -in $uiPolish) { $class = 'app.daylist.personal.UiPolishAcceptanceTest' }
         $arguments = @('-s', $Serial, 'shell', 'am', 'instrument', '-w', '-r', '-e', 'class', "$class#$case")
         if($ExportRootLabel) { $arguments += @('-e', 'exportRootLabel', ("'" + $ExportRootLabel.Replace("'", "'\''") + "'")) }

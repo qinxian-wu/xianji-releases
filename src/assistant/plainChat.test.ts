@@ -46,7 +46,6 @@ it('全部模块关闭仍正常聊天和询问指南，删除用语不触发补�
       ledger: false,
       tutoring: false,
       fitness: false,
-      focus: false,
     },
     transport,
   });

@@ -2,7 +2,7 @@ import type { Rhythm, RhythmBlock, RhythmKind } from './rhythmSchema';
 
 export const kindLabels = { quiet: '纯静音日', light: '轻课日', earning: '主力赚钱日' };
 export const categoryLabels = {
-  anchor: '冥想 / 锚点',
+  anchor: '日常起居',
   work: '授课 / 备课 / 复盘',
   restore: '健身 / 拍照 / 回血',
   daily: '吃饭 / 午休 / 日常',
@@ -22,13 +22,7 @@ export function templateBlocks(kind: RhythmKind, date: string): RhythmBlock[] {
   const blocks: [string, string, string, RhythmBlock['category'], string][] =
     kind === 'quiet'
       ? [
-          [
-            '08:00',
-            '08:30',
-            '起床 + 晨间冥想（15min）',
-            'anchor',
-            '看一眼醒目纸条，定下今天平稳的基调',
-          ],
+          ['08:00', '08:30', '起床 + 洗漱', 'anchor', '看一眼醒目纸条，定下今天平稳的基调'],
           [
             '09:00',
             '12:00',
@@ -51,7 +45,7 @@ export function templateBlocks(kind: RhythmKind, date: string): RhythmBlock[] {
             '18:45',
             '傍晚出门散步 · 手机随手拍光影',
             'restore',
-            '带着手机慢走，专注看云、风和街角',
+            '带着手机慢走，看看云、风和街角',
           ],
           [
             '19:00',
@@ -60,17 +54,11 @@ export function templateBlocks(kind: RhythmKind, date: string): RhythmBlock[] {
             'daily',
             '守住纯静音日边界，不回非紧急消息',
           ],
-          [
-            '22:30',
-            '23:15',
-            '晚间冥想（15min）+ 准备入睡',
-            'anchor',
-            '合上手机，让大脑安静进入睡眠',
-          ],
+          ['22:30', '23:15', '放下手机，准备入睡', 'anchor', '合上手机，让大脑安静进入睡眠'],
         ]
       : kind === 'light'
         ? [
-            ['08:00', '08:30', '起床 + 晨间冥想（15min）', 'anchor', '看一眼醒目纸条，稳住节奏'],
+            ['08:00', '08:30', '起床 + 洗漱', 'anchor', '看一眼醒目纸条，稳住节奏'],
             [
               '09:30',
               '11:30',
@@ -107,22 +95,16 @@ export function templateBlocks(kind: RhythmKind, date: string): RhythmBlock[] {
               'restore',
               '从社交输出状态平滑切回独处状态',
             ],
-            ['22:30', '23:15', '晚间冥想（15min）+ 准备入睡', 'anchor', '今天已经做得很好了'],
+            ['22:30', '23:15', '放下手机，准备入睡', 'anchor', '今天已经做得很好了'],
           ]
         : [
-            [
-              '08:00',
-              '08:30',
-              '起床 + 晨间冥想（15min）+ 扎实早饭',
-              'anchor',
-              '主力赚钱日，先给身体加满油',
-            ],
+            ['08:00', '08:30', '起床 + 洗漱+ 扎实早饭', 'anchor', '主力赚钱日，先给身体加满油'],
             [
               '09:30',
               '11:30',
               '上午家教授课（2 小时）',
               'work',
-              '专注输出，讲完顺手在看板点一下 +2h',
+              '认真讲解，讲完顺手在看板点一下 +2h',
             ],
             [
               '12:00',
@@ -154,7 +136,7 @@ export function templateBlocks(kind: RhythmKind, date: string): RhythmBlock[] {
               weekday === 0 ? 'work' : 'daily',
               weekday === 0 ? '确认现金流进度，给下周留好 2 天静音日' : '今晚不再想备课和赚钱的事',
             ],
-            ['22:30', '23:15', '晚间冥想（15min）+ 准备入睡', 'anchor', '安心入睡，辛苦了'],
+            ['22:30', '23:15', '放下手机，准备入睡', 'anchor', '安心入睡，辛苦了'],
           ];
   return blocks.map(([start, end, title, category, hint], i) => ({
     id: `${date}-${kind}-${i}`,
@@ -209,8 +191,6 @@ export function defaultRhythm(): Rhythm {
     days: [],
     checks: [],
     careItems: [
-      { id: 'care-morning', title: '晨间冥想（15 分钟）', hint: '先让思绪落回呼吸，再开始今天' },
-      { id: 'care-evening', title: '晚间冥想（15 分钟）', hint: '把今天的琐碎和焦虑温和放下' },
       {
         id: 'care-move',
         title: '身体舒展 / 健身',
@@ -230,7 +210,7 @@ export function defaultRhythm(): Rhythm {
     avoidItems: [
       '不看相机参数评测，压住买新摄影设备的冲动',
       '不为了凑数乱接跨度太大的零散家教（拒绝过度备课）',
-      '不把健身、冥想和手机拍照变成新的 KPI 考核',
+      '不把健身和手机拍照变成新的 KPI 考核',
       '下课后不陷入消耗情绪的无效闲聊',
     ].map((title, i) => ({ id: `avoid-${i}`, title, hint: '' })),
     meditation: { minutes: 15, keepAwake: true, vibrate: false, session: null, completedIds: [] },

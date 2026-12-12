@@ -14,11 +14,6 @@ import java.nio.charset.StandardCharsets;
 
 /** New feature acceptance uses synthetic records in the isolated .uitest package. */
 public class Rhythm090FlowTest extends AppFlowTest {
-    private String beforeLaunchMeditationStatus;
-    @Override @org.junit.Before public void launch() throws Exception {
-        beforeLaunchMeditationStatus=MeditationClock.state(InstrumentationRegistry.getInstrumentation().getTargetContext()).optString("status");
-        super.launch();
-    }
     private void enableNew() throws Exception {
         phonePortrait();
         click("button[aria-label='打开设置']");
@@ -76,28 +71,12 @@ public class Rhythm090FlowTest extends AppFlowTest {
         assertTrue(rhythm().getJSONArray("days").toString().contains("合成安静时段"));screenshotVisible("rhythm090-week");
         choose("套用日模板","earning");button("取消");saved();assertTrue(rhythm().getJSONArray("days").toString().contains("合成安静时段"));
     }
-    @Test public void careCustomItemsAndNativeMeditationDeadline() throws Exception {
+    @Test public void careCustomItemsPersistWithoutTimer() throws Exception {
         enableNew();page("节律");button("今日回血");
         click(".rhythm-card:first-of-type .care-row:first-of-type .care-toggle");
-        button("＋ 项目");fill("textarea[aria-label=温和清单名称]","合成休息项目");button("保存项目");saved();assertEquals(6,rhythm().getJSONArray("careItems").length());
-        button("5 分钟");button("开始冥想");waitFor("document.querySelector('[role=timer]').textContent!=='00:00'");
-        long deadline=SystemClock.elapsedRealtime()+5000;while(!"active".equals(MeditationClock.state(context).optString("status"))&&SystemClock.elapsedRealtime()<deadline)SystemClock.sleep(100);
-        JSONObject state=MeditationClock.state(context);assertEquals("active",state.getString("status"));
-        long initial=MeditationClock.remaining(context,state);assertTrue(initial>290000);
-        // Wall-clock projection changes do not change the elapsedRealtime countdown.
-        state.put("endsAt",state.getLong("endsAt")+3600000);assertTrue(Math.abs(initial-MeditationClock.remaining(context,state))<1000);
-        // Accelerate the native deadline for deterministic background delivery acceptance.
-        state.put("endElapsed",SystemClock.elapsedRealtime()+2000).put("endsAt",System.currentTimeMillis()+2000);MeditationClock.save(context,state);MeditationClock.refresh(context);
-        scenario.moveToState(Lifecycle.State.CREATED);SystemClock.sleep(3500);scenario.moveToState(Lifecycle.State.RESUMED);
-        waitFor("document.querySelector('.rhythm-card').textContent.includes('今日低刺激') && [...document.querySelectorAll('button')].some(b=>b.textContent==='开始冥想')");
-        assertEquals("done",rhythm().getJSONObject("meditation").getJSONObject("session").getString("status"));
-        assertEquals(1,rhythm().getJSONObject("meditation").getJSONArray("completedIds").length());
-        scenario.onActivity(a->assertEquals(0,a.getWindow().getAttributes().flags&WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON));
-        assertEquals("done",MeditationClock.status(context).getString("status"));
-        NotificationManager notifications=context.getSystemService(NotificationManager.class);
-        assertTrue(java.util.Arrays.stream(notifications.getActiveNotifications()).anyMatch(n->n.getId()==MeditationClock.END));
-        android.app.NotificationChannel channel=notifications.getNotificationChannel("xianji-meditation-end-quiet");
-        assertNotNull(channel.getSound());assertTrue(channel.getSound().toString().endsWith("/raw/focus_bell"));assertFalse(channel.shouldVibrate());
+        button("＋ 项目");fill("textarea[aria-label=温和清单名称]","合成休息项目");button("保存项目");saved();assertEquals(4,rhythm().getJSONArray("careItems").length());
+        assertTrue(rhythm().getJSONArray("careItems").toString().contains("合成休息项目"));
+        assertEquals(Boolean.TRUE,js("return !document.querySelector('.duration-options,.breathing-space,[role=timer]') && !document.body.textContent.includes('开始冥想');"));
         screenshotVisible("rhythm090-restore");
     }
     @Test public void diarySnapshotSearchRestartAndWeeklyBackup() throws Exception {
@@ -152,29 +131,6 @@ public class Rhythm090FlowTest extends AppFlowTest {
         JSONObject backup=new JSONObject(WeeklyBackupManager.read(context,items.getJSONObject(0).getString("id")));
         assertEquals(entry.toString(),backup.getJSONArray("diaries").getJSONObject(0).toString());
         assertEquals(original.getJSONObject("rhythm").toString(),backup.getJSONObject("rhythm").toString());
-    }
-    @Test public void seedMeditationProcessRestart() throws Exception {
-        enableNew();page("节律");button("今日回血");button("5 分钟");button("开始冥想");
-        waitFor("[...document.querySelectorAll('button')].some(b=>b.textContent==='结束本次冥想')");
-        JSONObject state=MeditationClock.state(context);
-        assertEquals("active",state.getString("status"));
-        state.put("endElapsed",SystemClock.elapsedRealtime()+20000).put("endsAt",System.currentTimeMillis()+20000);
-        MeditationClock.save(context,state);MeditationClock.refresh(context);
-        Files.write(new File(context.getFilesDir(),"meditation-restart-id").toPath(),state.getString("id").getBytes(StandardCharsets.UTF_8));
-        assertTrue(MeditationClock.remaining(context,state)>19000);
-    }
-    @Test public void verifyMeditationProcessRestart() throws Exception {
-        assertEquals("verify",InstrumentationRegistry.getArguments().getString("persistence"));
-        assertEquals("Receiver finished before Activity and JS startup", "done", beforeLaunchMeditationStatus);
-        String id=new String(Files.readAllBytes(new File(context.getFilesDir(),"meditation-restart-id").toPath()),StandardCharsets.UTF_8);
-        // The receiver completed while no Activity was open; JS now consumes its persistent receipt once.
-        assertEquals("done",MeditationClock.state(context).getString("status"));
-        page("节律");button("今日回血");waitFor("[...document.querySelectorAll('button')].some(b=>b.textContent==='开始冥想')");
-        assertEquals(id,rhythm().getJSONObject("meditation").getJSONArray("completedIds").getString(0));
-        assertEquals(1,rhythm().getJSONObject("meditation").getJSONArray("completedIds").length());
-        scenario.recreate();scenario.onActivity(a->web=a.getBridge().getWebView());waitFor("!!document.querySelector('.topbar')");
-        assertEquals(1,rhythm().getJSONObject("meditation").getJSONArray("completedIds").length());
-        Files.delete(new File(context.getFilesDir(),"meditation-restart-id").toPath());
     }
     @Test public void diaryLiveNativeStreamAndSummary() throws Exception {
         File file=new File(context.getFilesDir(),"live-api-key");assertTrue("Authorized test key required",file.isFile());

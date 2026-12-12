@@ -144,20 +144,6 @@ export function toggleCheck(db: Database, date: string, id: string, checked?: bo
     r.checks = [...r.checks.filter(x => x.date !== date), row];
   });
 }
-export function completeMeditation(db: Database, id: string, endedAt: number) {
-  const r = rhythmOf(db);
-  if (r.meditation.completedIds.includes(id)) return db;
-  if (r.meditation.session?.id !== id || r.meditation.session.status !== 'active') return db;
-  const date = new Date(endedAt),
-    care = date.getHours() < 15 ? 'care-morning' : 'care-evening';
-  const checked = r.careItems.some(x => x.id === care)
-    ? toggleCheck(db, localDay(date), care, true)
-    : db;
-  return updateRhythm(checked, next => {
-    next.meditation.completedIds.push(id);
-    if (next.meditation.session?.id === id) next.meditation.session.status = 'done';
-  });
-}
 export function dailySnapshot(db: Database, day: string) {
   const r = rhythmOf(db),
     summary = financeSummary(db, day);

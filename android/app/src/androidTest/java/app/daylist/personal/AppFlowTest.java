@@ -40,9 +40,6 @@ public class AppFlowTest {
         assertEquals("Tests must use -PuiTestBuild to protect personal records", "app.daylist.personal.uitest", context.getPackageName());
         preferences = context.getSharedPreferences("CapacitorStorage", Context.MODE_PRIVATE);
         if (!"verify".equals(InstrumentationRegistry.getArguments().getString("persistence"))) {
-            context.stopService(new android.content.Intent(context,FocusMusicService.class));
-            FocusTimer.replace(context,null,new JSONObject());
-            FocusTimer.prefs(context).edit().clear().commit();
             context.getSystemService(android.app.NotificationManager.class).cancelAll();
             ReminderScheduler.setEnabled(context,false);
             context.getSharedPreferences("XianjiEncryptedKeys",Context.MODE_PRIVATE).edit().clear().commit();
@@ -51,8 +48,6 @@ public class AppFlowTest {
             // Legacy regression scenarios deliberately keep their original module layout.
             // Rhythm090FlowTest enables and exercises the newly added modules separately.
             assertTrue(preferences.edit().putString("daylist.modules.v1", "{\"tasks\":true,\"calendar\":true,\"ledger\":true,\"tutoring\":false,\"fitness\":false,\"focus\":false,\"rhythm\":false,\"diary\":false}").commit());
-            MeditationClock.sync(context,null,false);
-            MeditationClock.prefs(context).edit().clear().commit();
             clearTestDocuments(new File(context.getFilesDir(), "documents"));
             ReminderScheduler.setEnabled(context,false);
             context.getSharedPreferences("XianjiReminders",Context.MODE_PRIVATE).edit().clear().commit();

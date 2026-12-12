@@ -12,13 +12,13 @@
   --bg: #ffffff;
   --bg-grouped: #f6f6f4;
   --surface: #ffffff;
-  --surface-2: #f5f5f3;
+  --surface-2: #f5f6f7;
   --surface-3: #eae9e5;
   --surface-inset: #ffffff;
   --card-border: rgba(22, 23, 27, 0.065);
   --text: #17181c;
   --text-2: #555861;
-  --text-3: #858894;
+  --text-3: #696e7a;
   --line: rgba(22, 23, 27, 0.08);
   --line-strong: rgba(22, 23, 27, 0.16);
   --ink: #1c1d22;
@@ -113,7 +113,7 @@ html[data-theme='dark'] {
   --card-border: rgba(255, 255, 255, 0.07);
   --text: #eceef2;
   --text-2: #b3b7c2;
-  --text-3: #838896;
+  --text-3: #a0a6b5;
   --line: rgba(255, 255, 255, 0.08);
   --line-strong: rgba(255, 255, 255, 0.16);
   --ink: #eceef2;

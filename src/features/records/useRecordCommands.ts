@@ -12,7 +12,7 @@ import { kindLabels } from './kinds';
 
 /**
  * Everyday record writes used by every page. All deletions — tasks, events, accounts,
- * tutoring, workouts, catalog entries, focus records — go through the same
+ * tutoring, workouts, catalog entries — go through the same
  * prepareDeletion/confirmDeletion rules the assistant uses, so link protections
  * (tutoring payments, used categories) are identical everywhere.
  */

@@ -10,7 +10,9 @@ import { CategoryFilter } from '../../ui/CategoryFilter';
 import { DistributionCard } from '../../ui/DistributionCard';
 import { Empty } from '../../ui/feedback';
 import { useRecordCommands } from '../records/useRecordCommands';
-import { TaskRow } from '../tasks/TaskRow';
+import { TaskItem } from '../tasks/TaskItem';
+import { lessonsOnDay } from './availability';
+import { CalendarAvailability } from './TimePlanner';
 import { CalendarWeekPicker } from './CalendarWeekPicker';
 import { EventRow } from './EventRow';
 
@@ -32,26 +34,21 @@ export function CalendarPage() {
   const events = eventsOnDay(db.events, day).filter(
     e => !view.category || e.category === view.category,
   );
-  const lessons = modules.tutoring
-    ? db.tutoring.sessions.filter(
-        s =>
-          s.status !== 'cancelled' &&
-          !!s.start &&
-          !!s.end &&
-          s.start < `${offsetDay(day, 1)}T00:00` &&
-          s.end > `${day}T00:00`,
-      )
-    : [];
+  const lessons = lessonsOnDay(db, day, !!modules.tutoring);
   const dueTasks = modules.tasks ? db.tasks.filter(t => t.due === day && t.status === 'todo') : [];
   return (
     <>
-      <PageHeader title="日程" subtitle={`${dayTitle(day, today)} · ${events.length} 项安排`} />
+      <PageHeader
+        title="日程"
+        subtitle={`${dayTitle(day, today)} · ${events.length} 项日程${lessons.length ? ` · ${lessons.length} 节辅导` : ''}`}
+      />
       <CalendarWeekPicker
         today={today}
         selectedDay={day}
         events={db.events}
         onSelect={next => setCalendar({ day: next })}
       />
+      <CalendarAvailability day={day} />
       <div className="filter-row">
         <CategoryFilter
           presets={[...eventCategories, ...db.categoryCatalog.event]}
@@ -124,21 +121,7 @@ export function CalendarPage() {
           </div>
           <div className="record-list">
             {dueTasks.map(t => (
-              <RecordActions
-                key={t.id}
-                title={t.title}
-                disabled={busy}
-                edit={() => commands.openRecord('task', t)}
-                remove={() => commands.remove('task', t.id, '已删除任务')}
-              >
-                <TaskRow
-                  task={t}
-                  today={today}
-                  busy={busy}
-                  toggle={() => void commands.toggleTask(t)}
-                  edit={() => commands.openRecord('task', t)}
-                />
-              </RecordActions>
+              <TaskItem key={t.id} task={t} day={day} />
             ))}
           </div>
         </section>

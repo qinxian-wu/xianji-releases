@@ -1,9 +1,8 @@
 import { hasOpenDialogs } from '../ui/dialog';
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { App as NativeApp } from '@capacitor/app';
-import { ClipboardList, Ellipsis, MessageCircle, Pause, Play, Plus, Square, X } from 'lucide-react';
-import { focusStatus, formatFocus, focusSeconds } from '../domain/wellness';
+import { ClipboardList, Ellipsis, MessageCircle, Plus, X } from 'lucide-react';
 import { useApp } from './AppContext';
 import { useNavigation, tabLabels } from './NavigationContext';
 import type { Tab } from './NavigationContext';
@@ -19,26 +18,25 @@ import { AssistantScreen } from '../features/assistant/AssistantScreen';
 import { useAssistantSession } from '../features/assistant/AssistantSession';
 import { TodayPage } from '../features/today/TodayPage';
 import { TasksPage } from '../features/tasks/TasksPage';
+import { TimePlanner } from '../features/calendar/TimePlanner';
 import { CalendarPage } from '../features/calendar/CalendarPage';
 import { LedgerPage } from '../features/ledger/LedgerPage';
 import { TutoringPage } from '../features/tutoring/TutoringPage';
 import { FitnessPage } from '../features/fitness/FitnessPage';
-import { FocusPage } from '../features/focus/FocusPage';
-import { FocusImmersive } from '../features/focus/FocusExperience';
-import { useFocus } from '../features/focus/FocusController';
-import { useFocusNavigation } from '../features/focus/useFocusNavigation';
 import { RhythmPage } from '../features/rhythm/RhythmPage';
 import { DiaryPage } from '../features/diary/DiaryPage';
 import { AnchorPopup } from '../features/rhythm/Anchors';
 
 export function AppShell() {
   const app = useApp();
-  const { realDb, modules, activeModules, loaded, fatal, busy, demo, notice } = app;
+  const { modules, activeModules, loaded, fatal, busy, demo, notice } = app;
   const nav = useNavigation();
   const { tab, overlay } = nav;
   const session = useAssistantSession();
-  const focus = useFocus();
   useKeyboardInset();
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [tab]);
 
   // Notification taps: calendar day / today's tasks. Open editors are kept intact.
   useEffect(() => {
@@ -49,7 +47,7 @@ export function AppShell() {
         const { day } = await Reminders.takeCalendarOpen();
         if (!active || !day) return;
         if (modules.calendar) {
-          nav.setCalendar({ day });
+          nav.setCalendar({ day, category: '' });
           nav.setTab('calendar');
           if (overlay?.type === 'record' || overlay?.type === 'import')
             app.notify('日程已定位，当前编辑内容保留；关闭编辑页后查看。');
@@ -80,7 +78,7 @@ export function AppShell() {
         const { day } = await Reminders.takeTaskOpen();
         if (!active || !day) return;
         if (modules.tasks) {
-          nav.setTasks({ todayOnly: true, filter: 'todo', category: '', search: '' });
+          nav.setTasks({ date: 'today', filter: 'todo', category: '', search: '' });
           nav.setTab('tasks');
           // Keep every open editor (including settings sub-sheets and chat drafts) intact.
           if (overlay) app.notify('今日待办已定位，当前窗口内容保留；关闭窗口后查看。');
@@ -101,20 +99,6 @@ export function AppShell() {
       void clicked.then(handle => handle.remove());
     };
   }, [loaded, busy, session.attachmentBusy, demo, modules.tasks, overlay?.type]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  useFocusNavigation({
-    db: realDb,
-    enabled: modules.focus,
-    loaded,
-    blocked: busy || session.attachmentBusy || demo || (!!overlay && overlay.type !== 'assistant'),
-    open: immersive => {
-      nav.setTab('focus');
-      if (immersive) {
-        nav.close();
-        focus.openImmersive();
-      } else if (overlay) app.notify('专注页面已定位，当前窗口内容保留。');
-    },
-  });
 
   // Android back: picker, then the top sheet or screen, then overlay, then Today, then background.
   const back = useRef(() => {});
@@ -183,12 +167,6 @@ export function AppShell() {
 
   const layout = navLayout(activeModules, app.navPins);
   const inOverflow = layout.overflow.includes(tab);
-  const showFocusBar =
-    modules.focus &&
-    !!focus.current &&
-    tab !== 'focus' &&
-    !focus.immersive &&
-    overlay?.type !== 'assistant';
   const showAssistantBar = session.running && overlay?.type !== 'assistant';
 
   return (
@@ -203,7 +181,7 @@ export function AppShell() {
           <br />
           也可以一件件来。
         </p>
-        <small>任务、日程、记账，以及按需开启的辅导、健身和专注。</small>
+        <small>任务、日程、记账、日记，以及按需开启的辅导、健身与节律。</small>
       </aside>
       <div className={`phone-surface${activeModules.length ? '' : ' no-module-nav'}`}>
         {demo && (
@@ -250,7 +228,6 @@ export function AppShell() {
           {tab === 'ledger' && modules.ledger && <LedgerPage />}
           {tab === 'tutoring' && modules.tutoring && <TutoringPage />}
           {tab === 'fitness' && modules.fitness && <FitnessPage />}
-          {tab === 'focus' && modules.focus && <FocusPage />}
           {tab === 'rhythm' && modules.rhythm && <RhythmPage />}
           {tab === 'diary' && modules.diary && <DiaryPage />}
           <p className="page-end">日子有条理，心里有余地。</p>
@@ -268,7 +245,6 @@ export function AppShell() {
               </button>
             </div>
           )}
-          {showFocusBar && focus.current && <FocusBar />}
         </div>
         {activeModules.length > 0 && (
           <nav className="bottom-nav module-nav" aria-label="主要导航">
@@ -302,14 +278,16 @@ export function AppShell() {
         </div>
       )}
       {overlay?.type === 'quick' && <QuickAddSheet />}
+      {overlay?.type === 'plan' && modules.calendar && (
+        <TimePlanner day={overlay.day} taskId={overlay.taskId} />
+      )}
       {overlay?.type === 'record' && (
-        <RecordEditorSheet kind={overlay.kind} record={overlay.record} />
+        <RecordEditorSheet kind={overlay.kind} record={overlay.record} prefill={overlay.prefill} />
       )}
       {overlay?.type === 'more' && <MoreSheet tabs={layout.overflow} />}
       {overlay?.type === 'import' && <ImportSheet data={overlay.data} />}
       {overlay?.type === 'settings' && <SettingsScreen />}
       {overlay?.type === 'assistant' && <AssistantScreen />}
-      {focus.immersive && modules.focus && <FocusImmersive />}
       <AnchorPopup />
     </div>
   );
@@ -327,62 +305,5 @@ function NavButton({ tab, active, onClick }: { tab: Tab; active: boolean; onClic
       <Icon size={22} strokeWidth={active ? 2.4 : 1.8} />
       <span>{tabLabels[tab]}</span>
     </button>
-  );
-}
-
-function FocusBar() {
-  const focus = useFocus();
-  const current = focus.current!;
-  const status = focusStatus(current, focus.now);
-  const remaining = Math.max(0, current.targetSeconds - focusSeconds(current, focus.now));
-  const detail =
-    status === 'scheduled'
-      ? `${new Date(current.segments[0].start).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })} 开始`
-      : status === 'paused'
-        ? `已暂停 · 剩余 ${formatFocus(remaining)}`
-        : `剩余 ${formatFocus(remaining)}`;
-  return (
-    <div className="focus-bar">
-      <button
-        type="button"
-        className="focus-bar-main"
-        onClick={focus.openImmersive}
-        aria-label={`打开沉浸时钟：${current.title}`}
-      >
-        <i className={status === 'active' ? 'focus-pulse' : ''} aria-hidden="true" />
-        <span>
-          <strong>{current.title}</strong>
-          <small className="num">{detail}</small>
-        </span>
-      </button>
-      {status !== 'scheduled' && (
-        <button
-          type="button"
-          className="focus-bar-control"
-          disabled={focus.busy}
-          aria-label={status === 'paused' ? '继续专注' : '暂停专注'}
-          onClick={() =>
-            void focus.act(() => focus.command(status === 'paused' ? 'resume' : 'pause'))
-          }
-        >
-          {status === 'paused' ? (
-            <Play size={18} fill="currentColor" />
-          ) : (
-            <Pause size={18} fill="currentColor" />
-          )}
-        </button>
-      )}
-      {status === 'scheduled' && (
-        <button
-          type="button"
-          className="focus-bar-control"
-          disabled={focus.busy}
-          aria-label="取消预约"
-          onClick={() => void focus.act(() => focus.command('cancel'))}
-        >
-          <Square size={16} />
-        </button>
-      )}
-    </div>
   );
 }

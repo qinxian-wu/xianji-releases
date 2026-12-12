@@ -1,7 +1,7 @@
 import { expect, it, vi } from 'vitest';
 import { databaseSchema, emptyDatabase, saveRecord } from '../domain/domain';
 import { prepareCommit } from './commit';
-import { createFocus } from '../domain/wellness';
+import { withArchivedTimer } from '../domain/legacyTimerFixture';
 it('提交入口先校验、保留旧库，成功才生成可撤销操作', () => {
   const before = emptyDatabase();
   const next = saveRecord(before, 'task', { title: '手动记录', category: '工作' }).db;
@@ -17,11 +17,7 @@ it('同一历史专注备份不因读取时钟改变是否合法', () => {
   vi.useFakeTimers();
   try {
     vi.setSystemTime(new Date('2026-10-12T01:00:00Z'));
-    const db = createFocus(emptyDatabase(), {
-      title: '历史专注',
-      category: emptyDatabase().focusCategories[0],
-      durationMinutes: 25,
-    }).db;
+    const db = withArchivedTimer(emptyDatabase());
     const raw = JSON.stringify(db);
     const first = databaseSchema.parse(JSON.parse(raw));
     vi.setSystemTime(new Date('2026-10-20T01:00:00Z'));

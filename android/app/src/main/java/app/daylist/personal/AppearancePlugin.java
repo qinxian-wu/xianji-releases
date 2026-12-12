@@ -34,17 +34,6 @@ public class AppearancePlugin extends Plugin {
             }
             WindowCompat.getInsetsController(window, window.getDecorView()).setAppearanceLightStatusBars(!dark);
             WindowCompat.getInsetsController(window, window.getDecorView()).setAppearanceLightNavigationBars(!dark);
-            // A theme change during the immersive clock must not bring back light bars.
-            if (getActivity() instanceof MainActivity && ((MainActivity) getActivity()).isFocusImmersive()) ((MainActivity) getActivity()).applyFocusImmersive();
-            call.resolve();
-        });
-    }
-    /** True full screen for the immersive focus clock; see MainActivity#setFocusImmersive. */
-    @PluginMethod public void setImmersive(PluginCall call) {
-        boolean enabled = Boolean.TRUE.equals(call.getBoolean("enabled", false));
-        boolean keepAwake = Boolean.TRUE.equals(call.getBoolean("keepAwake", false));
-        getActivity().runOnUiThread(() -> {
-            if (getActivity() instanceof MainActivity) ((MainActivity) getActivity()).setFocusImmersive(enabled, keepAwake);
             call.resolve();
         });
     }

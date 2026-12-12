@@ -83,16 +83,6 @@ export const focusCategorySchema = z
   .min(1)
   .max(500)
   .refine(v => new Set(v).size === v.length, '专注分类重复');
-export const focusInput = z
-  .object({
-    title: name,
-    category,
-    durationMinutes: z.number().positive().max(1440),
-    startAt: z.string().datetime({ offset: true }).nullable().default(null),
-    taskId: z.string().nullable().default(null),
-    note: z.string().max(2000).default(''),
-  })
-  .strict();
 export const focusSessionSchema = z
   .object({
     ...metadata,
@@ -125,7 +115,7 @@ export const focusSessionSchema = z
   });
 export type FocusSession = z.infer<typeof focusSessionSchema>;
 
-export const focusTemplateInput = z
+const focusTemplateInput = z
   .object({
     title: name,
     category,

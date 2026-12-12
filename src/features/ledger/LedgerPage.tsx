@@ -1,5 +1,6 @@
-import { useRef } from 'react';
-import { ArrowLeft, Plus, Wallet } from 'lucide-react';
+import { LedgerLookup, SpendingTrend } from './LedgerTools';
+import { useRef, useState } from 'react';
+import { ArrowLeft, Plus, Wallet, Search } from 'lucide-react';
 import { money } from '../../domain/domain';
 import type { Transaction } from '../../domain/domain';
 import { expenseCategories, incomeCategories } from '../../domain/categories';
@@ -25,7 +26,11 @@ function byDay(records: Transaction[]) {
   const groups = new Map<string, Transaction[]>();
   [...records]
     .sort((a, b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt))
-    .forEach(record => groups.set(record.date, [...(groups.get(record.date) ?? []), record]));
+    .forEach(record => {
+      const bucket = groups.get(record.date);
+      if (bucket) bucket.push(record);
+      else groups.set(record.date, [record]);
+    });
   return [...groups];
 }
 
@@ -33,6 +38,7 @@ export function LedgerPage() {
   const { db, today, busy } = useApp();
   const { ledger: view, setLedger } = useNavigation();
   const commands = useRecordCommands();
+  const [lookupOpen, setLookupOpen] = useState(false);
   const selected = periodTransactions(db.transactions, view.day, view.period);
   const overview = useRef<HTMLElement>(null);
   const detailFilters = useRef<HTMLDivElement>(null);
@@ -61,8 +67,21 @@ export function LedgerPage() {
     <>
       <PageHeader
         title="记账"
+        trailing={
+          <button className="lookup-open" onClick={() => setLookupOpen(true)}>
+            <Search size={16} />
+            查账
+          </button>
+        }
         subtitle={`${periodNames[view.period]}收支 · ${selected.length} 笔`}
       />
+      {lookupOpen && (
+        <LedgerLookup
+          selected={selected}
+          close={() => setLookupOpen(false)}
+          edit={row => commands.openRecord('transaction', row)}
+        />
+      )}
       <PeriodPicker
         period={view.period}
         day={view.day}
@@ -74,9 +93,12 @@ export function LedgerPage() {
           <span>{periodNames[view.period]}支出</span>
           <span>全部分类</span>
         </div>
-        <div className="ledger-total num">
-          <span>¥</span>
-          {money(expense)}
+        <div className="ledger-figures">
+          <div className="ledger-total num">
+            <span>¥</span>
+            {money(expense)}
+          </div>
+          <SpendingTrend />
         </div>
         <div className="ledger-bottom">
           <span>

@@ -1,5 +1,16 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import type { ReactNode } from 'react';
+import { taskView } from '../features/tasks/taskFilter';
+import type { TasksView } from '../features/tasks/taskFilter';
+import type { EventDraft } from '../features/calendar/availability';
 import { localDay } from '../domain/domain';
 import type { Database, RecordKind, RecordValue } from '../domain/domain';
 import type { ModuleId } from '../domain/modules';
@@ -14,23 +25,17 @@ export const tabLabels: Record<Tab, string> = {
   ledger: '记账',
   tutoring: '辅导',
   fitness: '健身',
-  focus: '专注',
   rhythm: '节律',
   diary: '日记',
 };
 
 export type Overlay =
-  | { type: 'record'; kind: RecordKind; record?: RecordValue }
+  | { type: 'record'; kind: RecordKind; record?: RecordValue; prefill?: EventDraft }
+  | { type: 'plan'; day: string; taskId?: string }
   | { type: 'quick' | 'settings' | 'assistant' | 'issues' | 'more' }
   | { type: 'import'; data: Database }
   | null;
 
-export type TasksView = {
-  filter: 'todo' | 'done' | 'all';
-  search: string;
-  category: string;
-  todayOnly: boolean;
-};
 export type CalendarView = { day: string; category: string };
 export type LedgerView = {
   day: string;
@@ -47,6 +52,7 @@ type Navigation = {
   rhythmSection: RhythmSection;
   setRhythmSection: (section: RhythmSection) => void;
   diarySection: DiarySection;
+  fragmentDraft: { current: string };
   setDiarySection: (section: DiarySection) => void;
   diaryQuickLaunch: 'idea' | null;
   setDiaryQuickLaunch: (launch: 'idea' | null) => void;
@@ -75,12 +81,11 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
   const [diarySection, setDiarySectionState] = useState<DiarySection>('diary');
   const [diaryQuickLaunch, setDiaryQuickLaunchState] = useState<'idea' | null>(null);
   const [overlay, setOverlay] = useState<Overlay>(null);
-  const [tasks, setTasksState] = useState<TasksView>({
-    filter: 'todo',
-    search: '',
-    category: '',
-    todayOnly: false,
-  });
+  // In-memory only. Switching to demo must never copy a private draft into it.
+  const realDraft = useRef(''),
+    demoDraft = useRef('');
+  const fragmentDraft = demo ? demoDraft : realDraft;
+  const [tasks, setTasksState] = useState<TasksView>(() => taskView());
   const [calendar, setCalendarState] = useState<CalendarView>({ day: localDay(), category: '' });
   const [ledger, setLedgerState] = useState<LedgerView>({
     day: localDay(),
@@ -94,7 +99,13 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     if (tab !== 'today' && !modules[tab]) setTabState('today');
   }, [modules, tab]);
   // Entering or leaving the demo always starts from Today.
-  useEffect(() => setTabState('today'), [demo]);
+  useEffect(() => {
+    setTabState('today');
+    demoDraft.current = '';
+    setTasksState(taskView());
+    setCalendarState({ day: localDay(), category: '' });
+    setLedgerState({ day: localDay(), period: 'month', kind: 'all', category: '' });
+  }, [demo]);
 
   const setTab = useCallback((next: Tab) => setTabState(next), []);
   const setRhythmSection = useCallback((next: RhythmSection) => setRhythmSectionState(next), []);
@@ -123,6 +134,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
       setTab,
       rhythmSection,
       setRhythmSection,
+      fragmentDraft,
       diarySection,
       setDiarySection,
       diaryQuickLaunch,
@@ -142,6 +154,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
       setTab,
       rhythmSection,
       setRhythmSection,
+      fragmentDraft,
       diarySection,
       setDiarySection,
       diaryQuickLaunch,

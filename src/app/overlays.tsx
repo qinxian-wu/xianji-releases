@@ -4,8 +4,9 @@ import {
   ChevronRight,
   Dumbbell,
   Lightbulb,
+  Leaf,
+  NotebookPen,
   ListTodo,
-  Timer,
   Wallet,
 } from 'lucide-react';
 import type { Database, RecordKind, RecordValue } from '../domain/domain';
@@ -18,6 +19,7 @@ import { Sheet } from '../ui/Sheet';
 import { RecordForm } from '../features/records/RecordForm';
 import { kindLabels } from '../features/records/kinds';
 import { useRecordCommands } from '../features/records/useRecordCommands';
+import type { EventDraft } from '../features/calendar/availability';
 import { EventPhoneActions } from '../features/calendar/EventPhoneActions';
 import { navIcons } from './navItems';
 import { useState } from 'react';
@@ -33,7 +35,6 @@ export function QuickAddSheet() {
   ] as const;
   const pages = [
     { tab: 'fitness', icon: Dumbbell, title: '健身', text: '记录训练、查找运动' },
-    { tab: 'focus', icon: Timer, title: '专注', text: '开始计时或使用常用模板' },
     { tab: 'tutoring', icon: BookOpen, title: '家教辅导', text: '建立档案、排课或记录收款' },
   ] as const;
   const go = (tab: Tab) => {
@@ -71,6 +72,40 @@ export function QuickAddSheet() {
               <ChevronRight size={18} />
             </button>
           ))}
+        {modules.rhythm && (
+          <button
+            onClick={() => {
+              nav.setRhythmSection('week');
+              go('rhythm');
+            }}
+          >
+            <span>
+              <Leaf size={22} />
+            </span>
+            <div>
+              <strong>生活节律</strong>
+              <small>安排一天的节奏</small>
+            </div>
+            <ChevronRight size={18} />
+          </button>
+        )}
+        {modules.diary && (
+          <button
+            onClick={() => {
+              nav.setDiarySection('diary');
+              go('diary');
+            }}
+          >
+            <span>
+              <NotebookPen size={22} />
+            </span>
+            <div>
+              <strong>日记与随手记</strong>
+              <small>记下此刻，或从碎片写成日记</small>
+            </div>
+            <ChevronRight size={18} />
+          </button>
+        )}
         {modules.diary && (
           <button
             onClick={() => {
@@ -95,7 +130,15 @@ export function QuickAddSheet() {
   );
 }
 
-export function RecordEditorSheet({ kind, record }: { kind: RecordKind; record?: RecordValue }) {
+export function RecordEditorSheet({
+  kind,
+  record,
+  prefill,
+}: {
+  kind: RecordKind;
+  record?: RecordValue;
+  prefill?: EventDraft;
+}) {
   const { db, modules, today, busy, demo, notify } = useApp();
   const nav = useNavigation();
   const commands = useRecordCommands();
@@ -126,9 +169,22 @@ export function RecordEditorSheet({ kind, record }: { kind: RecordKind; record?:
         kind={kind}
         record={record}
         db={db}
-        defaultDay={nav.tab === 'calendar' ? nav.calendar.day : today}
+        prefill={prefill}
+        defaultDay={
+          nav.tab === 'calendar' && kind === 'event'
+            ? nav.calendar.day
+            : kind === 'transaction' && nav.tab === 'ledger' && nav.ledger.period === 'day'
+              ? nav.ledger.day
+              : today
+        }
         busy={busy}
-        onSave={(input, repeat) => commands.saveForm(kind, input, record, repeat)}
+        onSave={async (input, repeat) => {
+          await commands.saveForm(kind, input, record, repeat);
+          if (prefill) {
+            nav.setCalendar({ day: (input as { start: string }).start.slice(0, 10), category: '' });
+            nav.setTab('calendar');
+          }
+        }}
       />
       {record && kind === 'event' && 'start' in record && (
         <EventPhoneActions key={record.id} event={record} disabled={busy || demo} />
@@ -191,8 +247,6 @@ export function ImportSheet({ data }: { data: Database }) {
           <span>{data.tutoring.payments.length} 笔辅导收款</span>
           <span>{data.workouts.length} 次训练</span>
           <span>{data.exerciseCatalog.length} 个个人运动项目</span>
-          <span>{data.focusSessions.length} 次专注</span>
-          <span>{data.focusTemplates.length} 个专注模板</span>
           <span>{data.diaries?.length ?? 0} 篇日记（含关联对话）</span>
           <span>{data.rhythm?.days.length ?? 0} 天自定义节律</span>
           <span>{data.rhythm?.anchors.length ?? 0} 张醒目纸条</span>

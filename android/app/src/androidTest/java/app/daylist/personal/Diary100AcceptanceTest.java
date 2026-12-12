@@ -8,17 +8,20 @@ import org.junit.Test;
 
 /** Synthetic native WebView regressions for diary 2.0; no real model requests. */
 public class Diary100AcceptanceTest extends AppFlowTest {
-    protected void restart() throws Exception {
+    protected void restart() throws Exception { restart(false); }
+    private void restart(boolean firstRhythmLaunch) throws Exception {
         scenario.recreate(); scenario.onActivity(a -> web=a.getBridge().getWebView());
         waitFor("!!document.querySelector('.topbar')");
-        if(Boolean.TRUE.equals(js("return !!document.querySelector('.anchor-popup');"))) {
+        // React opens the daily note after the first render. Wait for it before touching settings.
+        if(firstRhythmLaunch) waitFor("!!document.querySelector('.anchor-popup')");
+        if(firstRhythmLaunch || Boolean.TRUE.equals(js("return !!document.querySelector('.anchor-popup');"))) {
             click(".anchor-popup .primary-button"); waitFor("!document.querySelector('.anchor-popup')");
         }
     }
     protected void setup(boolean key) throws Exception {
         phonePortrait();
         preferences.edit().putString("daylist.modules.v1","{\"tasks\":true,\"calendar\":true,\"ledger\":true,\"tutoring\":true,\"fitness\":true,\"focus\":true,\"rhythm\":true,\"diary\":true}").commit();
-        restart();
+        restart(true);
         if(key) { click("button[aria-label='打开设置']"); choose("模型服务","deepseek"); choose("选择模型","deepseek-flash"); fill("input[type=password]","synthetic-diary100-key"); if(!Boolean.TRUE.equals(js("return document.querySelector('.settings-form .checkbox-setting input').checked;")))click(".settings-form .checkbox-setting input"); button("保存设置"); saved(); }
         page("日记");
     }
@@ -90,16 +93,24 @@ public class Diary100AcceptanceTest extends AppFlowTest {
 
     @Test public void navigationPinsAndSettingsGroupsPersistWithoutDataLoss() throws Exception {
         setup(false);String before=database().toString();click("button[aria-label='打开设置']");button("导航外观");assertEquals(Boolean.FALSE,js("return !!document.querySelector('input[type=password]');"));
-        for(String label:new String[]{"日记","节律","专注","健身","辅导"}){js("const b=[...document.querySelectorAll('.nav-pin-chips button')].find(b=>b.textContent.trim()==="+JSONObject.quote(label)+");if(!b)throw Error('missing pin');b.click();return true;");waitFor("![...document.querySelectorAll('.nav-pin-chips button')].some(b=>b.disabled)");}
-        assertEquals("[\"rhythm\",\"focus\",\"fitness\",\"tutoring\"]",preferences.getString("daylist.navPins.v1",""));button("AI 与性格");waitFor("!!document.querySelector('input[type=password]')");assertEquals(Boolean.FALSE,js("return !!document.querySelector('.module-switches');"));button("数据记录");waitFor("!!document.querySelector('.operation-settings')");screenshotVisible("diary100-settings-groups");closeSheet();restart();assertEquals(Boolean.TRUE,js("return document.querySelector('nav.bottom-nav').textContent.includes('节律');"));assertEquals(before,database().toString());
+        for(String label:new String[]{"日记","节律","任务","健身","辅导"}){js("const b=[...document.querySelectorAll('.nav-pin-chips button')].find(b=>b.textContent.trim()==="+JSONObject.quote(label)+");if(!b)throw Error('missing pin');b.click();return true;");waitFor("![...document.querySelectorAll('.nav-pin-chips button')].some(b=>b.disabled)");}
+        assertEquals("[\"rhythm\",\"tasks\",\"fitness\",\"tutoring\"]",preferences.getString("daylist.navPins.v1",""));button("AI 与性格");waitFor("!!document.querySelector('input[type=password]')");assertEquals(Boolean.FALSE,js("return !!document.querySelector('.module-switches');"));button("数据记录");waitFor("!!document.querySelector('.operation-settings')");screenshotVisible("diary100-settings-groups");closeSheet();restart();assertEquals(Boolean.TRUE,js("return document.querySelector('nav.bottom-nav').textContent.includes('节律');"));assertEquals(before,database().toString());
     }
 
-    @Test public void rhythmActionsPrefillFocusAndMeditation() throws Exception {
+    @Test public void legacyRhythmBlocksStayEditableWithoutTimerShortcuts() throws Exception {
         setup(false);page("节律");button("一周节律");choose("套用日模板","quiet");button("确认");saved();
         JSONObject db=database(),r=db.getJSONObject("rhythm");JSONArray blocks=new JSONArray();
         blocks.put(new JSONObject().put("id","test-meditation").put("start","08:00").put("end","08:10").put("title","合成冥想 10分钟").put("hint","").put("category","anchor").put("done",false));
         blocks.put(new JSONObject().put("id","test-work").put("start","23:00").put("end","23:45").put("title","合成授课准备").put("hint","先整理讲义").put("category","work").put("done",false));
-        r.put("days",new JSONArray().put(new JSONObject().put("date",today).put("kind","quiet").put("blocks",blocks)));preferences.edit().putString("daylist.database.v1",db.toString()).commit();restart();page("节律");button("一周节律");button("去冥想");waitFor("!!document.querySelector('.duration-options')");durable("\"minutes\":10");assertEquals(10,rhythm().getJSONObject("meditation").getInt("minutes"));button("一周节律");button("去专注");waitFor("!!document.querySelector('input[aria-label=专注名称]')");assertEquals("合成授课准备",js("return document.querySelector('input[aria-label=专注名称]').value;"));assertEquals("45",js("return document.querySelector('input[aria-label=专注分钟]').value;"));assertEquals("先整理讲义",js("return document.querySelector('textarea[name=note]').value;"));screenshotVisible("diary100-focus-prefill");
+        r.put("days",new JSONArray().put(new JSONObject().put("date",today).put("kind","quiet").put("blocks",blocks)));
+        assertTrue(preferences.edit().putString("daylist.database.v1",db.toString()).commit());
+        restart();page("节律");button("一周节律");
+        waitFor("!!document.querySelector(\"[aria-label='编辑 合成授课准备']\")");
+        assertEquals(Boolean.TRUE,js("return ![...document.querySelectorAll('button')].some(b=>/去专注|去冥想/.test(b.textContent));"));
+        click("[aria-label='编辑 合成冥想 10分钟']");
+        assertEquals("合成冥想 10分钟",js("return document.querySelector('[aria-label=日程块标题]').value;"));closeSheet();
+        button("记课时");waitFor("!!document.querySelector('.finance-primary-actions')");
+        assertTrue(rhythm().getJSONArray("days").toString().contains("先整理讲义"));
     }
 
     @Test public void characterCardFileExportAndDiary2BackupRoundTrip() throws Exception {

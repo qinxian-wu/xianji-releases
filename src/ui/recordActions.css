@@ -16,13 +16,13 @@
 .record-more {
   display: grid;
   place-items: center;
-  flex: 0 0 36px;
-  width: 36px;
+  flex: 0 0 40px;
+  width: 40px;
   height: 44px;
-  margin-right: -8px;
+  margin-right: 0;
   border-radius: var(--r-md);
   color: var(--text-3);
-  opacity: 0.8;
+  opacity: 1;
 }
 .record-more:active:not(:disabled) {
   background: var(--surface-2);

@@ -12,6 +12,7 @@ import {
   ChevronRight,
   CircleHelp,
   ListTodo,
+  NotebookPen,
   MessageCircle,
   Plus,
   Paperclip,
@@ -29,7 +30,7 @@ const chapterIcons = {
   ledger: Wallet,
   tutoring: BookOpen,
   fitness: Dumbbell,
-  focus: Timer,
+  journal: NotebookPen,
   assistant: MessageCircle,
   data: ShieldCheck,
   settings: SlidersHorizontal,
@@ -57,14 +58,23 @@ function Illustration({ id }: { id: (typeof chapters)[number]['id'] }) {
         })}
       </div>
     );
-  if (id === 'focus')
+  if (id === 'journal')
     return (
-      <div className="guide-mini-focus">
-        <Timer size={28} />
-        <small>背单词 · 专注中</small>
-        <strong>00:49:32</strong>
-        <p>实际时长 · 暂停自动扣除</p>
-        <span>沉浸时钟 · 按需开启</span>
+      <div className="guide-mini-list">
+        <small>碎片回顾 · 已选 2 条</small>
+        <div>
+          <Check size={20} />
+          <span>
+            桥下的水面像一条绸带<small>昨天 · 17:40</small>
+          </span>
+        </div>
+        <div>
+          <Check size={20} />
+          <span>
+            把票根夹进书里<small>今天 · 09:20</small>
+          </span>
+        </div>
+        <p>按时间整理成篇 · 保留原文</p>
       </div>
     );
   if (id === 'fitness')
@@ -135,7 +145,7 @@ function Illustration({ id }: { id: (typeof chapters)[number]['id'] }) {
             10:00
           </small>
           <span>
-            <b>专注工作</b>
+            <b>整理资料</b>
             <small>给重要的事留一段时间</small>
           </span>
         </div>

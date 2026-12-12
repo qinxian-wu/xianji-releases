@@ -1,12 +1,28 @@
 import { diaryLimits } from '../../domain/diaryLimits';
 import { diaryLocalTime } from '../../domain/diaryTime';
-import { useEffect, useRef, useState } from 'react';
-import { Lightbulb, MessageSquareHeart, Search, SlidersHorizontal } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { FragmentLibrary } from './FragmentLibrary';
+import { assembleFragments, saveFromFragments, usedFragmentIds } from './fragments';
+import { localMatch } from '../../domain/search';
+import {
+  ChevronRight,
+  NotebookPen,
+  Lightbulb,
+  MessageSquareHeart,
+  Search,
+  SlidersHorizontal,
+} from 'lucide-react';
 import { useApp } from '../../app/AppContext';
 import { useNavigation } from '../../app/NavigationContext';
 import { databaseSchema, money, newId } from '../../domain/domain';
 import { addDiaryFragment, removeDiaryFragment, saveDiary } from '../../domain/rhythm';
-import type { Diary, DiaryIdea, DiaryIdeaStatus, DiaryMessage } from '../../domain/rhythmSchema';
+import type {
+  Diary,
+  DiaryFragment,
+  DiaryIdea,
+  DiaryIdeaStatus,
+  DiaryMessage,
+} from '../../domain/rhythmSchema';
 import { allDiaryPersonas, resolveDiaryPersona, writingRulesOf } from '../../domain/diaryPersonas';
 import { kindLabels } from '../../domain/rhythmTemplates';
 import { diaryRequest, chatWithDiary, summarizeDiary } from '../../assistant/diaryAi';
@@ -36,7 +52,10 @@ export function DiaryPage() {
     [search, setSearch] = useState(''),
     [tag, setTag] = useState(''),
     [date, setDate] = useState(''),
-    [fragmentText, setFragmentText] = useState(''),
+    [fragmentText, setFragmentText] = useState(nav.fragmentDraft.current),
+    [library, setLibrary] = useState(false),
+    [deleting, setDeleting] = useState<DiaryFragment | null>(null),
+    [sources, setSources] = useState<DiaryFragment[]>([]),
     [ideaSearch, setIdeaSearch] = useState(''),
     [ideaStatus, setIdeaStatus] = useState<'all' | DiaryIdeaStatus>('all');
   const [selected, setSelected] = useState<string | null>(null),
@@ -53,16 +72,17 @@ export function DiaryPage() {
       nav.setDiaryQuickLaunch(null);
     }
   }, [nav.diaryQuickLaunch]);
-  const rows = [...(app.db.diaries ?? [])]
-    .filter(
-      d =>
-        (!date || d.date === date) &&
-        (!tag || d.tags.includes(tag)) &&
-        `${d.content} ${d.aiSummary} ${d.tags.join(' ')}`
-          .toLocaleLowerCase()
-          .includes(search.trim().toLocaleLowerCase()),
-    )
-    .sort((a, b) => b.date.localeCompare(a.date) || b.updatedAt.localeCompare(a.updatedAt));
+  const rows = useMemo(() => {
+    const matches = localMatch(search);
+    return (app.db.diaries ?? [])
+      .filter(
+        d =>
+          (!date || d.date === date) &&
+          (!tag || d.tags.includes(tag)) &&
+          matches(d.content, d.aiSummary, d.tags.join(' ')),
+      )
+      .sort((a, b) => b.date.localeCompare(a.date) || b.updatedAt.localeCompare(a.updatedAt));
+  }, [app.db.diaries, date, tag, search]);
   const tags = [...new Set((app.db.diaries ?? []).flatMap(d => d.tags))].sort();
   const entry = app.db.diaries?.find(d => d.id === selected);
   const allIdeas = [...(c.r.diaryIdeas ?? [])].sort((a, b) =>
@@ -80,7 +100,12 @@ export function DiaryPage() {
     s => s.id === 'draft-idea' && s.messages.length > 0,
   );
   const activePersona = resolveDiaryPersona(c.r);
-  const todayFragments = (c.r.diaryFragments ?? []).filter(f => f.date === app.today);
+  const fragments = c.r.diaryFragments ?? [];
+  const used = useMemo(
+    () => usedFragmentIds(fragments, app.db.diaries ?? []),
+    [fragments, app.db.diaries],
+  );
+  const todayFragments = fragments.filter(f => f.date === app.today);
   const hasDraft = (c.r.diaryDraftSessions ?? []).some(
     s => s.date === app.today && s.kind !== 'idea' && s.messages.length > 0,
   );
@@ -88,7 +113,11 @@ export function DiaryPage() {
     <div className="rhythm-page">
       <PageHeader
         title="日记"
-        subtitle="晚上聊几句写下今天，白天随时记个突发灵感。"
+        subtitle={
+          nav.diarySection === 'diary'
+            ? (app.db.diaries?.length ?? 0) + ' 篇日记 · ' + fragments.length + ' 条碎片'
+            : '把念头记下来，慢慢展开'
+        }
         trailing={
           <button
             type="button"
@@ -132,18 +161,37 @@ export function DiaryPage() {
             </button>
           </div>
           <div className="diary-fragment-bar">
+            <div className="fragment-title">
+              <strong>
+                <NotebookPen size={17} />
+                今日随手记
+              </strong>
+              <button type="button" onClick={() => setLibrary(true)}>
+                碎片回顾
+                <ChevronRight size={15} />
+              </button>
+            </div>
             <div className="diary-fragment-input">
               <textarea
                 aria-label="随手记一句当下"
                 rows={3}
                 maxLength={diaryLimits.fragment}
-                placeholder="随手记一段当下，可以换行，最多 4000 字…"
+                placeholder="此刻，有什么想记住的？"
                 value={fragmentText}
-                onChange={e => setFragmentText(e.target.value)}
+                disabled={c.saving}
+                onChange={e => {
+                  nav.fragmentDraft.current = e.target.value;
+                  setFragmentText(e.target.value);
+                }}
               />
+            </div>
+            <div className="fragment-composer-footer">
+              <small>
+                {fragmentText.length} / {diaryLimits.fragment} 字{fragmentText ? ' · 未保存' : ''}
+              </small>
               <button
                 type="button"
-                className="secondary-button"
+                className="black-button"
                 disabled={c.saving || !fragmentText.trim()}
                 onClick={() =>
                   void c.act(async () => {
@@ -151,31 +199,36 @@ export function DiaryPage() {
                       db => addDiaryFragment(db, { date: app.today, text: fragmentText }).db,
                       '记下今日碎片',
                     );
-                    setFragmentText('');
+                    if (nav.fragmentDraft.current === fragmentText) {
+                      nav.fragmentDraft.current = '';
+                      setFragmentText('');
+                    }
                   })
                 }
               >
                 记一句
               </button>
             </div>
-            <small className="field-hint">
-              {fragmentText.length} / {diaryLimits.fragment} 字 · 可分段记录
-            </small>
+            <ErrorNotice error={c.error} />
             {todayFragments.length > 0 && (
               <div className="diary-fragment-chips">
                 {todayFragments.map(f => (
-                  <span className={`fragment-chip${f.usedInDiaryId ? ' is-used' : ''}`} key={f.id}>
-                    <time>{diaryLocalTime(f.at)}</time>
+                  <span className={`fragment-chip${used.has(f.id) ? ' is-used' : ''}`} key={f.id}>
+                    <time>
+                      {diaryLocalTime(f.at)}
+                      {used.has(f.id) && (
+                        <>
+                          <br />
+                          已成篇
+                        </>
+                      )}
+                    </time>
                     <span>{f.text}</span>
                     <button
                       type="button"
-                      aria-label={`删除碎片 ${f.text}`}
+                      aria-label={`删除碎片 ${diaryLocalTime(f.at)}`}
                       disabled={c.saving}
-                      onClick={() =>
-                        void c.act(() =>
-                          c.save(db => removeDiaryFragment(db, f.id), '删除今日碎片'),
-                        )
-                      }
+                      onClick={() => setDeleting(f)}
                     >
                       ×
                     </button>
@@ -342,6 +395,41 @@ export function DiaryPage() {
           )}
         </>
       )}
+      {library && (
+        <FragmentLibrary
+          items={fragments}
+          used={used}
+          close={() => setLibrary(false)}
+          remove={setDeleting}
+          compose={chosen => {
+            setSources(chosen);
+            setEditing('new');
+          }}
+        />
+      )}
+      {deleting && (
+        <Confirm
+          title="删除这条碎片？"
+          busy={c.saving}
+          close={() => setDeleting(null)}
+          confirm={() =>
+            void c.act(async () => {
+              await c.save(db => removeDiaryFragment(db, deleting.id), '删除随手记碎片');
+              setDeleting(null);
+            })
+          }
+        >
+          删除后，已写好的日记仍会保留。可在操作记录中撤销。
+          <span className="fragment-snippet" style={{ display: 'block' }}>
+            {deleting.text}
+          </span>
+          {c.error && (
+            <span role="alert" className="error-text">
+              {c.error}
+            </span>
+          )}
+        </Confirm>
+      )}
       {entry && !editing && (
         <DiaryDetail
           key={entry.id}
@@ -353,9 +441,15 @@ export function DiaryPage() {
       {editing && (
         <DiaryEditor
           entry={editing === 'new' ? undefined : editing}
-          close={() => setEditing(null)}
+          sources={sources}
+          close={() => {
+            setEditing(null);
+            setSources([]);
+          }}
           saved={id => {
             setEditing(null);
+            setLibrary(false);
+            setSources([]);
             setSelected(id);
           }}
         />
@@ -410,16 +504,19 @@ export function DiaryPage() {
 }
 function DiaryEditor({
   entry,
+  sources,
   close,
   saved,
 }: {
   entry?: Diary;
+  sources: DiaryFragment[];
   close: () => void;
   saved: (id: string) => void;
 }) {
   const c = useRhythmActions(),
-    [date, setDate] = useState(entry?.date ?? c.app.today),
-    [content, setContent] = useState(entry?.content ?? ''),
+    [assembled] = useState(() => assembleFragments(sources)),
+    [date, setDate] = useState(entry?.date ?? assembled.date ?? c.app.today),
+    [content, setContent] = useState(entry?.content ?? assembled.content),
     [mood, setMood] = useState(entry?.moodScore ?? 3),
     [tags, setTags] = useState(entry?.tags.join('，') ?? '');
   return (
@@ -431,23 +528,22 @@ function DiaryEditor({
           void c.act(async () => {
             let id = '';
             await c.save(db => {
-              const result = saveDiary(
-                db,
-                {
-                  date,
-                  content,
-                  moodScore: mood,
-                  tags: [
-                    ...new Set(
-                      tags
-                        .split(/[,，\n]/)
-                        .map(t => t.trim())
-                        .filter(Boolean),
-                    ),
-                  ],
-                },
-                entry?.id,
-              );
+              const input = {
+                date,
+                content,
+                moodScore: mood,
+                tags: [
+                  ...new Set(
+                    tags
+                      .split(/[,，\n]/)
+                      .map(t => t.trim())
+                      .filter(Boolean),
+                  ),
+                ],
+              };
+              const result = sources.length
+                ? saveFromFragments(db, sources, input)
+                : saveDiary(db, input, entry?.id);
               id = result.entry.id;
               return result.db;
             }, '保存日记');
@@ -455,6 +551,14 @@ function DiaryEditor({
           });
         }}
       >
+        {sources.length > 0 && (
+          <p className="field-hint">
+            已按时间整理 {sources.length} 条碎片。
+            {c.r.autoSummary
+              ? '你已开启自动摘要，保存后将尝试调用已配置的模型。'
+              : '整理在本机完成。'}
+          </p>
+        )}
         <label>
           日记日期
           <input

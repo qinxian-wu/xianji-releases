@@ -20,7 +20,7 @@ export function demoDatabase() {
   });
   [
     {
-      title: '专注时间',
+      title: '整理读书笔记',
       category: '工作',
       start: `${today}T09:30`,
       end: `${today}T11:00`,

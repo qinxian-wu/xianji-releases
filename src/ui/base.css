@@ -416,6 +416,9 @@ input[type='range'] {
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: 12px;
 }
+.form-grid.event-dates {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 228px), 1fr));
+}
 .amount-field > div {
   display: flex;
   align-items: baseline;
@@ -461,7 +464,15 @@ input[type='range'] {
 html[data-theme='dark'] .search-field:focus-within {
   background: var(--surface-inset);
 }
+.search-field > button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  height: 40px;
+}
 .search-field input {
+  min-width: 0;
+  flex: 1;
   margin: 0 !important;
   padding: 10px 0 !important;
   background: transparent !important;
@@ -536,6 +547,9 @@ html[data-theme='dark'] .period-tabs button[aria-pressed='true'] {
   justify-content: space-between;
   gap: 12px;
   padding: 4px 0 14px;
+}
+.page-heading > div {
+  min-width: 0;
 }
 .page-heading h1 {
   font-size: var(--fs-title1);
@@ -772,7 +786,7 @@ details > summary::-webkit-details-marker {
   outline: none;
   animation: sheet-up 0.26s var(--ease);
 }
-html[data-theme='dark'] .sheet:not(.screen):not(.focus-immersive-sheet),
+html[data-theme='dark'] .sheet:not(.screen),
 html[data-theme='dark'] .choice-panel {
   border-top: 1px solid var(--line-strong);
 }
@@ -807,6 +821,7 @@ html[data-theme='dark'] .choice-panel {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* Full-bleed focus owns its safe insets, height and corners at every rotation. */
 .sheet > :not(.sheet-handle):not(.sheet-header):not(.discard-confirmation),
 .sheet-content {
   padding-left: var(--gutter);

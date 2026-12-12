@@ -6,7 +6,6 @@ export type ThemeMode = 'system' | 'light' | 'dark';
 const NativeAppearance = registerPlugin<{
   getSystemTheme(): Promise<{ dark: boolean }>;
   apply(options: { dark: boolean }): Promise<void>;
-  setImmersive(options: { enabled: boolean; keepAwake: boolean }): Promise<void>;
   addListener(
     event: 'systemThemeChanged',
     callback: (state: { dark: boolean }) => void,
@@ -64,16 +63,6 @@ export async function initializeAppearance() {
     }
   } else media.addEventListener('change', event => changed(event.matches));
   await applyTheme().catch(() => {});
-}
-
-/**
- * Immersive focus clock: hides the status and navigation bars and can keep the screen awake.
- * Leaving restores the bars and their theme colours. No-op outside the Android app.
- */
-export async function setImmersiveChrome(enabled: boolean, keepAwake = false) {
-  if (!Capacitor.isNativePlatform()) return;
-  await NativeAppearance.setImmersive({ enabled, keepAwake });
-  if (!enabled) await applyTheme();
 }
 
 export async function saveThemeMode(next: ThemeMode) {

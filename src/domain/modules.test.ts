@@ -64,7 +64,6 @@ it('只开家教时，不把“不要另建普通任务日程”的否定要求�
       ledger: false,
       tutoring: true,
       fitness: false,
-      focus: false,
     }),
   ).toBeUndefined();
 });
@@ -180,10 +179,7 @@ it('只开家教也可收款，关联账本保持完整，开启记账后只统�
   ).toMatchObject({ count: 1, incomeCents: 10000 });
 });
 
-it('专注定时任务不被普通任务开关误拦截', () => {
-  expect(
-    requestedDisabledModule('新建定时任务背单词50分钟', { ...allModules, tasks: false }),
-  ).toBeUndefined();
+it('定时任务仍受普通任务开关限制', () => {
   expect(
     requestedDisabledModule('新建定时任务，同时添加任务买菜', { ...allModules, tasks: false }),
   ).toBe('tasks');

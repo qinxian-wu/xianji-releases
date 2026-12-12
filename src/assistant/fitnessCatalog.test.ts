@@ -6,7 +6,6 @@ import type { Transport } from './agent';
 import { allModules, defaultModules } from '../domain/modules';
 import { confirmDeletion, prepareDeletion } from '../domain/deletion';
 import { recordOperation, reverseOperation } from '../domain/operations';
-import { focusConfigSchema, focusMusic } from '../features/focus/focusNative';
 
 it('旧库补20项常用目录；明确清空的目录在恢复时不重置', () => {
   const old = saveRecord(emptyDatabase(), 'task', { title: '保留旧任务' }).db;
@@ -149,15 +148,4 @@ it('助手目录删除先查询并出确认卡，确认前不写入，关闭模�
   expect(
     confirmDeletion(result.db, result.deletionRequest!, allModules).exerciseCatalog,
   ).toHaveLength(19);
-});
-it('旧音乐偏好映射完整曲目，保持音量和背景；仅提供3首', () => {
-  for (const [old, next] of [
-    ['piano', 'meditation'],
-    ['ambient', 'perspective'],
-    ['rain', 'dream'],
-  ])
-    expect(
-      focusConfigSchema.parse({ music: old, volume: 0.6, background: 'forest' }),
-    ).toMatchObject({ music: next, volume: 0.6, background: 'forest' });
-  expect(focusMusic.filter(t => t.id !== 'none')).toHaveLength(3);
 });

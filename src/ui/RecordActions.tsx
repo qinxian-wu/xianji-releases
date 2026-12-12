@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { MoreHorizontal, Pencil, Trash2 } from 'lucide-react';
+import { CalendarClock, MoreHorizontal, Pencil, Trash2 } from 'lucide-react';
 import { Sheet } from './Sheet';
 import './recordActions.css';
 
@@ -10,6 +10,7 @@ export function RecordActions({
   title,
   children,
   edit,
+  plan,
   remove,
   disabled = false,
   removeHint = '删除后可在设置的操作记录中找回。',
@@ -19,6 +20,7 @@ export function RecordActions({
   title: string;
   children: ReactNode;
   edit?: () => void;
+  plan?: () => void;
   remove: () => Promise<void>;
   disabled?: boolean;
   removeHint?: string;
@@ -128,6 +130,18 @@ export function RecordActions({
               </>
             ) : (
               <>
+                {plan && (
+                  <button
+                    className="setting-action"
+                    disabled={disabled}
+                    onClick={() => {
+                      setOpen(false);
+                      plan();
+                    }}
+                  >
+                    <CalendarClock size={18} /> 找空档安排
+                  </button>
+                )}
                 {edit && (
                   <button
                     className="setting-action"

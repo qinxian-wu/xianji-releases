@@ -12,9 +12,6 @@ export function actionRequest(text: string, history: ApiMessage[]): string {
   );
 }
 const kinds: [ActionReceipt['kind'], RegExp][] = [
-  ['focus_template', /专注模板|计时模板/],
-  ['focus_category', /专注分类/],
-  ['focus_session', /专注|倒计时|定时|计时/],
   ['exercise', /我的运动|运动目录|运动项目|运动库/],
   ['workout', /健身|训练记录|运动记录/],
   ['tutoring_project', /辅导档案|建档|档案/],

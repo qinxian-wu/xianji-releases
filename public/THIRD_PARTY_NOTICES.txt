@@ -1,20 +1,7 @@
 # 第三方素材与软件许可
 
-弦记应用源码暂未开源；第三方组件仍按各自许可使用。以下保留生产依赖许可文本（包含依赖树中可能未进入浏览器包的组件）。
 
-## 音乐
-
-作者 Kevin MacLeod (incompetech.com)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。三首完整曲目录音重新编码为128kbps MP3，未剪辑或改速：
-
-- 静思钢琴：[Meditation Impromptu 02](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100162)
-- 轻梦：[Dream Culture](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300046)
-- 远空：[Infinite Perspective](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500024)
-
-## 背景照片
-
-- 山景：Simon Berger，[原作品](https://www.pexels.com/photo/silhouette-of-mountains-1323550/)，[Pexels许可](https://www.pexels.com/license/)。
-- 森林：Luis del Río，[原作品及CC0记录](https://commons.wikimedia.org/wiki/File:Pexels-luisdelrio-15286.jpg)。
-- 图片压缩至最长1920像素；显示时可能裁切、叠加暗色或色调。
+弦记源码已公开，使用条款见仓库 LICENSE.md。旧版专注音乐与背景照片自 0.12.0 起不再随包分发，历史署名与授权保留在 docs/focus-media-credits.md。
 
 ## Android 组件
 

@@ -136,7 +136,7 @@ public class Maintenance090ReleaseTest extends AssistantFlowTest {
         page("节律");button("今日回血");
         if(Boolean.TRUE.equals(js("return [...document.querySelectorAll('button')].some(b=>b.textContent==='结束本次冥想');"))){button("结束本次冥想");button("确认");waitFor("[...document.querySelectorAll('button')].some(b=>b.textContent==='开始冥想')");}
         button("5 分钟");button("开始冥想");waitFor("[...document.querySelectorAll('button')].some(b=>b.textContent==='结束本次冥想')");
-        assertEquals("active",MeditationClock.state(context).getString("status"));button("结束本次冥想");button("确认");waitFor("[...document.querySelectorAll('button')].some(b=>b.textContent==='开始冥想')");
+        assertEquals("active",new JSONObject(context.getSharedPreferences("XianjiMeditation", Context.MODE_PRIVATE).getString("state","{}")).getString("status"));button("结束本次冥想");button("确认");waitFor("[...document.querySelectorAll('button')].some(b=>b.textContent==='开始冥想')");
         assertEquals("cancelled",database().getJSONObject("rhythm").getJSONObject("meditation").getJSONObject("session").getString("status"));
     }
 }

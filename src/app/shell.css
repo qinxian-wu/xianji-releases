@@ -154,11 +154,12 @@
   gap: 8px;
   margin-left: auto;
 }
-.new-record-button {
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--card-border);
-  background: var(--surface-2);
+.topbar .new-record-button {
+  width: 38px;
+  height: 38px;
+  border: none;
+  color: var(--on-ink);
+  background: var(--ink);
 }
 .assistant-button {
   display: inline-flex;
@@ -319,15 +320,25 @@ html[data-theme='dark'] .demo-bar {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  color: var(--text-3);
+  gap: 4px;
+  position: relative;
+  color: var(--text-2);
   font-size: 11px;
   font-weight: 500;
   text-align: center;
   border-radius: var(--r-md);
 }
+.bottom-nav > button.active::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  width: 24px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 0 0 5px 5px;
+}
 .bottom-nav > button.active {
-  color: var(--text);
+  color: var(--accent-text);
   font-weight: 650;
 }
 .bottom-nav > button > span {
@@ -337,7 +348,7 @@ html[data-theme='dark'] .demo-bar {
   white-space: nowrap;
 }
 
-/* ---------- Floating bars (focus timer, assistant in progress) ---------- */
+/* ---------- Assistant in progress ---------- */
 .floating-bars {
   position: fixed;
   left: 0;
@@ -355,71 +366,6 @@ html[data-theme='dark'] .demo-bar {
 }
 .floating-bars > * {
   pointer-events: auto;
-}
-.focus-bar {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 56px;
-  padding: 6px 6px 6px 14px;
-  border: 1px solid var(--emphasis-border);
-  border-radius: var(--r-lg);
-  background: var(--emphasis);
-  color: var(--on-emphasis);
-  box-shadow: var(--shadow-2);
-  animation: bar-in 0.25s var(--ease);
-}
-@keyframes bar-in {
-  from {
-    transform: translateY(8px);
-    opacity: 0;
-  }
-}
-.focus-bar-main {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-align: left;
-}
-.focus-bar-main i {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-  flex-shrink: 0;
-}
-.focus-bar-main span {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-.focus-bar-main strong {
-  font-size: var(--fs-footnote);
-  font-weight: 600;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.focus-bar-main small {
-  font-size: var(--fs-caption);
-  opacity: 0.72;
-}
-.focus-bar-control {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.14);
-  color: inherit;
-}
-html[data-theme='dark'] .focus-bar-control {
-  background: rgba(0, 0, 0, 0.1);
-}
-.focus-pulse {
-  animation: pulse 1.6s ease-in-out infinite;
 }
 @keyframes pulse {
   50% {
@@ -464,140 +410,6 @@ html[data-theme='dark'] .focus-bar-control {
 }
 
 /* ---------- Today ---------- */
-.day-stamp {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-size: var(--fs-display);
-  font-weight: 750;
-  line-height: 1;
-  letter-spacing: -0.03em;
-}
-.day-stamp small {
-  margin-top: 4px;
-  color: var(--text-3);
-  font-size: var(--fs-caption);
-  font-weight: 500;
-  letter-spacing: 0;
-}
-/* 「此刻」: the one thing happening now, starting soon, or overdue. */
-.now-card {
-  position: relative;
-  display: grid;
-  gap: 3px;
-  width: 100%;
-  margin-bottom: 12px;
-  padding: 14px 44px 14px 16px;
-  border: 1px solid var(--emphasis-border);
-  border-radius: var(--r-lg);
-  background: var(--emphasis);
-  color: var(--on-emphasis);
-  text-align: left;
-}
-.now-card:active {
-  opacity: 0.9;
-}
-.now-card-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: var(--fs-caption);
-  font-weight: 600;
-  opacity: 0.78;
-}
-.now-card-label i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-.now-card.is-ongoing .now-card-label i {
-  animation: pulse 1.6s ease-in-out infinite;
-}
-.now-card.is-soon .now-card-label i {
-  background: currentColor;
-  opacity: 0.6;
-}
-.now-card strong {
-  font-size: var(--fs-headline);
-  font-weight: 650;
-  line-height: 1.3;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.now-card small {
-  font-size: var(--fs-footnote);
-  opacity: 0.72;
-  overflow-wrap: anywhere;
-}
-.now-card-chevron {
-  position: absolute;
-  top: 50%;
-  right: 14px;
-  transform: translateY(-50%);
-  opacity: 0.6;
-}
-.today-tiles {
-  display: grid;
-  grid-template-columns: repeat(var(--tile-columns, 2), minmax(0, 1fr));
-  gap: 8px;
-  margin-bottom: 24px;
-}
-.today-tiles[data-count='1'] {
-  --tile-columns: 1;
-}
-.today-tiles[data-count='3'],
-.today-tiles[data-count='6'] {
-  --tile-columns: 3;
-}
-.today-tiles[data-count='5'] .today-tile:last-child {
-  grid-column: span 2;
-}
-.today-tile {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  min-width: 0;
-  min-height: 88px;
-  padding: 12px;
-  border: 1px solid var(--card-border);
-  border-radius: var(--r-lg);
-  background: var(--surface-2);
-  text-align: left;
-}
-.today-tile:active {
-  background: var(--surface-3);
-}
-.today-tile-icon {
-  display: grid;
-  margin-bottom: 6px;
-  color: var(--text-3);
-}
-.today-tile strong {
-  max-width: 100%;
-  font-size: var(--fs-title3);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.today-tile strong i {
-  margin-left: 2px;
-  color: var(--text-3);
-  font-size: var(--fs-caption);
-  font-style: normal;
-  font-weight: 500;
-}
-.today-tile > span:last-child {
-  color: var(--text-3);
-  font-size: var(--fs-caption);
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-}
 .welcome-card,
 .modules-empty {
   display: grid;
@@ -670,6 +482,7 @@ html[data-theme='dark'] .focus-bar-control {
 /* ---------- Record lists ---------- */
 .record-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 .record-list > * + * {
   border-top: 1px solid var(--line);
@@ -712,6 +525,7 @@ html[data-theme='dark'] .focus-bar-control {
   text-align: left;
 }
 .row-title {
+  font-weight: 550;
   font-size: var(--fs-body);
   line-height: 1.4;
   display: -webkit-box;
@@ -786,7 +600,7 @@ html[data-theme='dark'] .focus-bar-control {
   width: 3px;
   min-height: 34px;
   border-radius: 2px;
-  background: var(--line-strong);
+  background: var(--block-restore);
 }
 .event-body,
 .tutor-calendar-link > span:last-child {
@@ -937,7 +751,7 @@ html[data-theme='dark'] .focus-bar-control {
   font-size: var(--fs-caption);
 }
 
-/* ---------- Period picker (ledger, focus, fitness, tutoring) ---------- */
+/* ---------- Period picker (ledger, fitness, tutoring) ---------- */
 .ledger-period {
   margin-bottom: 16px;
 }
@@ -999,8 +813,8 @@ html[data-theme='dark'] .focus-bar-control {
   padding: 18px 18px 16px;
   border: 1px solid var(--emphasis-border);
   border-radius: var(--r-lg);
-  background: var(--emphasis);
-  color: var(--on-emphasis);
+  background: linear-gradient(112deg, #18252c, #204347);
+  color: #f3f9f8;
 }
 .ledger-top {
   display: flex;
@@ -1010,6 +824,8 @@ html[data-theme='dark'] .focus-bar-control {
   opacity: 0.72;
 }
 .ledger-total {
+  min-width: 0;
+  max-width: 100%;
   font-size: 34px;
   font-weight: 700;
   line-height: 1.15;

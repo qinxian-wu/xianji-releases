@@ -1,11 +1,11 @@
-# 专注媒体来源
+# 历史版本专注媒体来源
 
-2026-10-12更新：以下资产为本轮源码使用的媒体，尚未进行安卓播放与界面验收。已交付0.5.0的旧媒体说明留在Git历史；本轮不替换桌面APK。
+以下记录保留旧版的素材署名，0.12.0 起不再分发对应音频与背景图片。
 
 ## 完整音乐（3首，离线循环）
 
 作者均为 **Kevin MacLeod (incompetech.com)**。Licensed under Creative Commons: By Attribution 4.0 License. https://creativecommons.org/licenses/by/4.0/
-作者许可入口：https://incompetech.com/music/royalty-free/licenses/ 。应用专注偏好和沉浸音乐面板同时显示曲名、作者、曲目来源及许可链接。
+作者许可入口：https://incompetech.com/music/royalty-free/licenses/ 。原应用专注偏好和沉浸音乐面板同时显示曲名、作者、曲目来源及许可链接。
 
 | 应用名称 | 原曲 / 作者曲目页 | 文件与来源 | 文件时长 | 字节数 / SHA256 |
 | --- | --- | --- | --- | --- |

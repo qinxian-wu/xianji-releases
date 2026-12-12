@@ -11,7 +11,7 @@ public class UiPolishAcceptanceTest extends AppFlowTest {
     private void enableAll() throws Exception {
         phonePortrait();
         click("button[aria-label='打开设置']");
-        for (String name : new String[]{"家教辅导", "健身", "专注", "日记", "生活节律"}) {
+        for (String name : new String[]{"家教辅导", "健身", "日记", "生活节律"}) {
             String selector = "button[aria-label='" + name + "模块']";
             click(selector);
             waitFor("document.querySelector("+JSONObject.quote(selector)+").getAttribute('aria-checked')==='true' && !document.querySelector("+JSONObject.quote(selector)+").disabled");
@@ -47,12 +47,12 @@ public class UiPolishAcceptanceTest extends AppFlowTest {
     @Test public void allModulesThemesAndHomeTilesRemainUsable() throws Exception {
         enableAll(); newTask("合成界面验收：保留任务与新增模块的阅读层次");
         page("今天");
-        assertEquals(6, ((Number)js("return document.querySelectorAll('.today-tile').length;")).intValue());
-        assertEquals("6", js("return document.querySelector('.today-tiles').dataset.count;"));
-        assertEquals(Boolean.TRUE, js("const r=[...document.querySelectorAll('.today-tile')].map(e=>e.getBoundingClientRect());return r[0].top===r[1].top&&r[1].top===r[2].top&&r[3].top>r[0].top;"));
+        assertEquals(5, ((Number)js("return document.querySelectorAll('.today-tile').length;")).intValue());
+        assertEquals("5", js("return document.querySelector('.today-tiles').dataset.count;"));
+        assertEquals(Boolean.TRUE, js("const r=[...document.querySelectorAll('.today-tile')].map(e=>e.getBoundingClientRect());return r[0].top===r[1].top&&r[1].top===r[2].top&&r[3].top>r[0].top&&r[3].top===r[4].top&&Math.abs(r[3].width-r[4].width)<1;"));
         String before=database().toString();
-        String[] pages={"今天","任务","日程","记账","辅导","健身","专注","节律","日记"};
-        String[] names={"today","tasks","calendar","ledger","tutoring","fitness","focus","rhythm","diary"};
+        String[] pages={"今天","任务","日程","记账","辅导","健身","节律","日记"};
+        String[] names={"today","tasks","calendar","ledger","tutoring","fitness","rhythm","diary"};
         for(String appearance:new String[]{"light","dark"}) {
             theme(appearance);
             for(int i=0;i<pages.length;i++) {
@@ -85,9 +85,6 @@ public class UiPolishAcceptanceTest extends AppFlowTest {
         waitFor("document.querySelector('.care-list .care-row:first-child .care-toggle').getAttribute('aria-pressed')==='true'");
         nativeTap(".care-list .care-row:first-child .care-toggle");
         waitFor("document.querySelector('.care-list .care-row:first-child .care-toggle').getAttribute('aria-pressed')==='false'");
-        nativeTap(".duration-options button:first-child");
-        waitFor("document.querySelector('.duration-options button:first-child').getAttribute('aria-pressed')==='true'");
-        screenshotVisible("ui-polish-meditation-controls");
         nativeTap(".rhythm-tabs button:first-child");
         waitFor("!!document.querySelector('.finance-primary-actions')");
         nativeTap(".finance-primary-actions button:first-child");

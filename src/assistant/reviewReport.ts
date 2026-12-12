@@ -1,5 +1,4 @@
 import { moduleIds, moduleLabels } from '../domain/modules';
-import { focusSummary } from '../domain/wellness';
 import { z } from 'zod';
 import { localDay, money, offsetDay } from '../domain/domain';
 import type { Database } from '../domain/domain';
@@ -15,7 +14,10 @@ const barSchema = z.object({
   unit: z.string().max(10),
 });
 export const reviewReportSchema = z.object({
-  scope: z.array(z.enum(moduleIds)).max(6).optional(),
+  scope: z
+    .array(z.enum([...moduleIds, 'focus'] as const))
+    .max(6)
+    .optional(),
   sections: z
     .array(z.object({ title: z.string().max(80), rows: z.array(barSchema).max(6) }))
     .max(7)
@@ -179,24 +181,6 @@ export function makeReviewReport(
       ),
     );
   }
-  if (modules.focus) {
-    const result = focusSummary(db, start, end);
-    metrics.push(
-      { label: '本期实际专注', value: `${(result.seconds / 60).toFixed(1)} 分钟` },
-      { label: '本期专注结束', value: `${result.completed} 次` },
-    );
-    notes.push(
-      '专注按实际计时时段归期，扣除暂停并裁剪跨日；提前结束和取消前计时保留，不表示关联任务已完成。',
-    );
-    result.rows.forEach(({ session, seconds }) =>
-      add(
-        session.id,
-        '专注',
-        session.title,
-        `${session.category} · 本期 ${(seconds / 60).toFixed(1)} 分钟`,
-      ),
-    );
-  }
   const sections: NonNullable<ReviewReport['sections']> = [];
   if (modules.tasks) {
     const tasks = db.tasks.filter(t => inRange(t.due));
@@ -248,25 +232,6 @@ export function makeReviewReport(
         '项',
       ),
     });
-  }
-  if (modules.focus) {
-    const result = focusSummary(db, start, end);
-    sections.push(
-      {
-        title: '专注分类 · 实际计时',
-        rows: compact(
-          result.categories.map(r => ({ label: r.label, value: r.value / 60 })),
-          '分钟',
-        ),
-      },
-      {
-        title: '各任务专注时长',
-        rows: compact(
-          result.tasks.map(r => ({ label: r.label, value: r.value / 60 })),
-          '分钟',
-        ),
-      },
-    );
   }
   const scope = reviewModuleIds.filter(id => modules[id]);
   if (!metrics.length) notes.push('当前所有业务模块均关闭，本报告没有统计业务内容。');
@@ -320,7 +285,9 @@ export function reviewSvg(report: ReviewReport): string {
   body += text(
     72,
     157,
-    '复盘范围：' + (report.scope?.map(id => moduleLabels[id]).join('、') ?? '生成时全部已开启模块'),
+    '复盘范围：' +
+      (report.scope?.map(id => (id === 'focus' ? '历史计时' : moduleLabels[id])).join('、') ??
+        '生成时全部已开启模块'),
     16,
     '#767782',
   );

@@ -4,7 +4,6 @@ import {
   addDiaryFragment,
   addRhythmEntry,
   applyDayTemplate,
-  completeMeditation,
   dailySnapshot,
   dayPlan,
   financeSummary,
@@ -171,7 +170,7 @@ describe('日模板、每日打卡与日记', () => {
       databaseSchema.parse(JSON.parse(JSON.stringify(db))).rhythm?.days[0].blocks[0].done,
     ).toBe(true);
   });
-  it('打卡按自然日隔离，重复完成冥想不会重复打卡', () => {
+  it('保留旧计时数据，跨日读取不会新增打卡', () => {
     let db = toggleCheck(emptyDatabase(), day, 'care-photo');
     expect(rhythmOf(db).checks.find(x => x.date === '2026-11-29')).toBeUndefined();
     const end = new Date(`${day}T15:00:00`).getTime();
@@ -183,22 +182,9 @@ describe('日模板、每日打卡与日记', () => {
         status: 'active',
       };
     });
-    db = completeMeditation(db, 'session', end);
-    expect(rhythmOf(db).checks[0].ids).toEqual(['care-photo', 'care-evening']);
-    expect(completeMeditation(db, 'session', end)).toBe(db);
-  });
-  it('跨午夜冥想按结束日期打卡，取消的冥想不自动打卡', () => {
-    const end = new Date('2026-11-29T00:02:00').getTime();
-    const db = updateRhythm(emptyDatabase(), r => {
-      r.meditation.session = { id: 's', startedAt: end - 900000, endsAt: end, status: 'active' };
-    });
-    expect(rhythmOf(completeMeditation(db, 's', end)).checks).toEqual([
-      { date: '2026-11-29', ids: ['care-morning'] },
-    ]);
-    const cancelled = updateRhythm(db, r => {
-      r.meditation.session!.status = 'cancelled';
-    });
-    expect(completeMeditation(cancelled, 's', end)).toBe(cancelled);
+    const restored = databaseSchema.parse(JSON.parse(JSON.stringify(db)));
+    expect(rhythmOf(restored).meditation.session?.id).toBe('session');
+    expect(rhythmOf(restored).checks).toEqual([{ date: day, ids: ['care-photo'] }]);
   });
   it('日记快照、摘要、聊天完整备份；之后的财务变化不篡改快照', () => {
     const before = entry();

@@ -87,18 +87,6 @@ export const toolPolicies: Record<string, ToolPolicy> = {
   create_workout: create('fitness', 'wellness', 'workout'),
   update_workout: update('fitness', 'wellness', 'workout'),
   query_fitness_summary: { module: 'fitness', handler: 'wellness', effect: 'query' },
-  query_focus_sessions: query('focus', 'wellness', 'focus_session'),
-  create_focus_session: create('focus', 'wellness', 'focus_session', [
-    { kind: 'task', field: 'taskId' },
-  ]),
-  update_focus_session: update('focus', 'wellness', 'focus_session'),
-  query_focus_templates: query('focus', 'wellness', 'focus_template'),
-  create_focus_template: create('focus', 'wellness', 'focus_template'),
-  update_focus_template: update('focus', 'wellness', 'focus_template'),
-  query_focus_categories: query('focus', 'wellness', 'focus_category'),
-  create_focus_category: create('focus', 'wellness', 'focus_category'),
-  update_focus_category: update('focus', 'wellness', 'focus_category'),
-  query_focus_summary: { module: 'focus', handler: 'wellness', effect: 'query' },
 };
 
 export function toolPolicy(name: string): ToolPolicy {
@@ -154,7 +142,6 @@ const moduleAreas: Record<ModuleId, OperationArea[]> = {
   ledger: ['transactions', 'expenseCategories', 'incomeCategories'],
   tutoring: ['projects', 'sessions', 'payments', 'sources', 'transactions'],
   fitness: ['workouts', 'exerciseCatalog'],
-  focus: ['focusSessions', 'focusCategories', 'focusTemplates'],
 };
 const kindAreas: Record<string, OperationArea[]> = {
   task: ['tasks'],
@@ -166,9 +153,6 @@ const kindAreas: Record<string, OperationArea[]> = {
   tutoring_source: ['sources'],
   exercise: ['exerciseCatalog'],
   workout: ['workouts'],
-  focus_session: ['focusSessions'],
-  focus_template: ['focusTemplates'],
-  focus_category: ['focusCategories'],
 };
 /** Conservative read-set: a changed queried collection requires fresh model reasoning. */
 export function toolReadAreas(name: string, args: Args): OperationArea[] {
