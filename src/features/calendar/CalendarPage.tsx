@@ -1,12 +1,10 @@
+import { useLayoutEffect } from 'react';
 import { CalendarDays, Plus } from 'lucide-react';
 import { conflictsFor, eventsOnDay, offsetDay } from '../../domain/domain';
-import { eventCategories } from '../../domain/categories';
 import { calendarDistribution } from '../../domain/statistics';
 import { useApp } from '../../app/AppContext';
 import { useNavigation } from '../../app/NavigationContext';
-import { PageHeader } from '../../ui/PageHeader';
 import { RecordActions } from '../../ui/RecordActions';
-import { CategoryFilter } from '../../ui/CategoryFilter';
 import { DistributionCard } from '../../ui/DistributionCard';
 import { Empty } from '../../ui/feedback';
 import { useRecordCommands } from '../records/useRecordCommands';
@@ -14,6 +12,8 @@ import { TaskItem } from '../tasks/TaskItem';
 import { lessonsOnDay } from './availability';
 import { CalendarAvailability } from './TimePlanner';
 import { CalendarWeekPicker } from './CalendarWeekPicker';
+import { CalendarFilter, CalendarHeader } from './CalendarControls';
+import { WeekTimetable } from './WeekTimetable';
 import { EventRow } from './EventRow';
 
 const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
@@ -30,6 +30,10 @@ export function CalendarPage() {
   const { db, modules, today, busy } = useApp();
   const { calendar: view, setCalendar, setTab } = useNavigation();
   const commands = useRecordCommands();
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [view.mode]);
+  if (view.mode === 'week') return <WeekTimetable />;
   const day = view.day;
   const events = eventsOnDay(db.events, day).filter(
     e => !view.category || e.category === view.category,
@@ -38,8 +42,7 @@ export function CalendarPage() {
   const dueTasks = modules.tasks ? db.tasks.filter(t => t.due === day && t.status === 'todo') : [];
   return (
     <>
-      <PageHeader
-        title="日程"
+      <CalendarHeader
         subtitle={`${dayTitle(day, today)} · ${events.length} 项日程${lessons.length ? ` · ${lessons.length} 节辅导` : ''}`}
       />
       <CalendarWeekPicker
@@ -50,13 +53,7 @@ export function CalendarPage() {
       />
       <CalendarAvailability day={day} />
       <div className="filter-row">
-        <CategoryFilter
-          presets={[...eventCategories, ...db.categoryCatalog.event]}
-          records={db.events}
-          value={view.category}
-          onChange={category => setCalendar({ category })}
-          label="筛选日程分类"
-        />
+        <CalendarFilter />
       </div>
       <section className="feed-section">
         <div className="section-heading">
@@ -102,8 +99,8 @@ export function CalendarPage() {
             {lessons.map(s => (
               <button className="tutor-calendar-link" key={s.id} onClick={() => setTab('tutoring')}>
                 <span className="event-time num">
-                  {s.start!.slice(0, 10) < day ? '00:00' : s.start!.slice(11)}
-                  <small>{s.end!.slice(0, 10) > day ? '跨日' : s.end!.slice(11)}</small>
+                  {s.start.slice(0, 10) < day ? '00:00' : s.start.slice(11)}
+                  <small>{s.end.slice(0, 10) > day ? '跨日' : s.end.slice(11)}</small>
                 </span>
                 <span>
                   <strong>{s.title}</strong>

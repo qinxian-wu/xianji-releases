@@ -69,7 +69,7 @@ public class Everyday120AcceptanceTest extends Diary100AcceptanceTest {
         assertEquals(0,records("events").length());assertEquals(1,records("tasks").length());
     }
     @Test public void plannerIgnoresCategoryHandlesFullRangeAndRechecksConflicts() throws Exception {
-        phonePortrait();page("日程");
+        phonePortrait();page("日程");button("列表");
         String tomorrow=LocalDate.now().plusDays(1).toString();
         fill("[aria-label=选择日程日期]",tomorrow);button("添加日程");form();
         fill("input[name=title]","已有安排");fill("input[name=start]",tomorrow+"T08:00");
@@ -85,7 +85,7 @@ public class Everyday120AcceptanceTest extends Diary100AcceptanceTest {
         click(".sheet-header button");button("放弃更改");saved();
         page("今天");click(".today-tile:nth-child(2)");
         waitFor("document.querySelector('[aria-label=筛选日程分类]').dataset.value===''");
-        assertEquals(LocalDate.now().toString(),js("return document.querySelector('[aria-label=选择日程日期]').value;"));
+        assertEquals(LocalDate.now().toString(),js("return document.querySelector('.timetable-column.is-today').dataset.day;"));
     }
     @Test public void ledgerExactLookupAndTrendPreservePeriodAndCents() throws Exception {
         phonePortrait();newTransaction("合成 Coffee", "12.30",false);newTransaction("合成收入","12.30",true);

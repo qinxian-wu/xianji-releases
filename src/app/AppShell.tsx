@@ -47,8 +47,7 @@ export function AppShell() {
         const { day } = await Reminders.takeCalendarOpen();
         if (!active || !day) return;
         if (modules.calendar) {
-          nav.setCalendar({ day, category: '' });
-          nav.setTab('calendar');
+          nav.setTab('calendar', { day, category: '', mode: 'list' });
           if (overlay?.type === 'record' || overlay?.type === 'import')
             app.notify('日程已定位，当前编辑内容保留；关闭编辑页后查看。');
           else nav.close();

@@ -110,9 +110,8 @@ export function TodayPage() {
     nav.setTasks(taskView(scope, scope === 'all' ? 'all' : 'todo'));
     nav.setTab('tasks');
   };
-  const calendar = (day = today) => {
-    nav.setCalendar({ day, category: '' });
-    nav.setTab('calendar');
+  const calendar = (day = today, mode: 'week' | 'list' = 'week') => {
+    nav.setTab('calendar', { day, category: '', mode });
   };
   const goNow = () => {
     if (now?.kind === 'overdue') openTasks('overdue');
@@ -120,7 +119,8 @@ export function TodayPage() {
     else if (now?.kind === 'rhythm') {
       nav.setRhythmSection('week');
       nav.setTab('rhythm');
-    } else if (now) calendar(now.start.slice(0, 10) < today ? today : now.start.slice(0, 10));
+    } else if (now)
+      calendar(now.start.slice(0, 10) < today ? today : now.start.slice(0, 10), 'list');
     else if (tasks.todo) openTasks('inbox');
     else if (modules.calendar) nav.open({ type: 'plan', day: today });
     else nav.open({ type: 'quick' });

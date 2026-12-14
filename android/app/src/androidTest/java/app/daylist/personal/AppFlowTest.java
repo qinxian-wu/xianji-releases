@@ -248,7 +248,7 @@ public class AppFlowTest {
     }
 
     @Test public void scheduleInvalidRangeConflictAndCrossDay() throws Exception {
-        page("日程"); button("添加日程"); form();
+        page("日程"); button("列表"); button("添加日程"); form();
         fill("input[name=title]", "自动化跨日阅读"); fill("input[name=start]", today+"T23:00"); fill("input[name=end]", today+"T22:00"); submit();
         waitFor("document.querySelector('[role=alert]')!==null"); assertEquals(0, records("events").length());
         String tomorrow = LocalDate.now().plusDays(1).toString();
@@ -352,7 +352,7 @@ public class AppFlowTest {
         assertTrue(js("return document.querySelector('.ledger-bottom').innerText;").toString().contains("100.00"));
         assertFalse(js("return document.querySelector('.ledger-subtotal').innerText;").toString().contains("100.00"));
         screenshot("ledger-category-passed");
-        page("日程"); button("添加日程"); form(); fill("input[name=title]","跑步"); fill("input[name=category]","运动"); fill("input[name=start]",today+"T19:00");fill("input[name=end]",today+"T20:00");submit();saved();
+        page("日程"); button("列表"); button("添加日程"); form(); fill("input[name=title]","跑步"); fill("input[name=category]","运动"); fill("input[name=start]",today+"T19:00");fill("input[name=end]",today+"T20:00");submit();saved();
         button("添加日程"); form(); fill("input[name=title]","开会"); fill("input[name=category]","工作");fill("input[name=start]",today+"T09:00");fill("input[name=end]",today+"T10:00");submit();saved();
         choose("筛选日程分类","运动"); waitFor("document.querySelectorAll('.event-row').length===1");
         assertTrue(js("return document.querySelector('.event-row').innerText;").toString().contains("跑步")); screenshot("schedule-category-passed");

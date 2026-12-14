@@ -9,7 +9,7 @@ import {
   ListTodo,
   Wallet,
 } from 'lucide-react';
-import type { Database, RecordKind, RecordValue } from '../domain/domain';
+import type { Database, Event, RecordKind, RecordValue } from '../domain/domain';
 import { kindModule } from '../domain/modules';
 import { useApp } from './AppContext';
 import { useNavigation } from './NavigationContext';
@@ -20,6 +20,7 @@ import { RecordForm } from '../features/records/RecordForm';
 import { kindLabels } from '../features/records/kinds';
 import { useRecordCommands } from '../features/records/useRecordCommands';
 import type { EventDraft } from '../features/calendar/availability';
+import { timetableDestination } from '../features/calendar/timetable';
 import { EventPhoneActions } from '../features/calendar/EventPhoneActions';
 import { navIcons } from './navItems';
 import { useState } from 'react';
@@ -180,9 +181,16 @@ export function RecordEditorSheet({
         busy={busy}
         onSave={async (input, repeat) => {
           await commands.saveForm(kind, input, record, repeat);
-          if (prefill) {
-            nav.setCalendar({ day: (input as { start: string }).start.slice(0, 10), category: '' });
-            nav.setTab('calendar');
+          if (kind === 'event' && nav.tab === 'calendar' && nav.calendar.mode === 'week') {
+            nav.setCalendar(
+              timetableDestination(input as Event, nav.calendar.day, nav.calendar.category),
+            );
+          } else if (prefill) {
+            nav.setTab('calendar', {
+              day: (input as Event).start.slice(0, 10),
+              category: '',
+              mode: 'list',
+            });
           }
         }}
       />

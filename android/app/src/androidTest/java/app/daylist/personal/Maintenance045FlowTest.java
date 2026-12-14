@@ -38,7 +38,7 @@ public class Maintenance045FlowTest extends AppFlowTest {
         click("button[aria-label='下一月']");assertEquals("¥0.00",total("支出分类分布"));assertFalse(js("return document.querySelector('main').innerHTML;").toString().contains("NaN"));
         click("button[aria-label='上一月']");chartShot("支出分类分布","distribution-ledger-light");
         page("任务");ring("任务完成分布");assertEquals("2 件",total("任务完成分布"));legend("任务完成分布","已完成");waitFor("document.querySelector('.task-list').textContent.includes('合成完成')&&!document.querySelector('.task-list').textContent.includes('合成待办')");
-        page("日程");ring("日程时间分布");assertEquals("1.5 小时",total("日程时间分布"));
+        page("日程");button("列表");ring("日程时间分布");assertEquals("1.5 小时",total("日程时间分布"));
         click("button[aria-label='打开设置']");choose("外观模式","dark");click(".sheet-header button");saved();chartShot("日程时间分布","distribution-calendar-dark");
     }
     @Test public void tutoringDistributionsOnlyCountMinutesAndReceivedIncome()throws Exception{

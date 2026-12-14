@@ -36,7 +36,8 @@ export type Overlay =
   | { type: 'import'; data: Database }
   | null;
 
-export type CalendarView = { day: string; category: string };
+export type CalendarView = { day: string; category: string; mode: 'list' | 'week' };
+const initialCalendar = (): CalendarView => ({ day: localDay(), category: '', mode: 'week' });
 export type LedgerView = {
   day: string;
   period: LedgerPeriod;
@@ -48,7 +49,7 @@ export type DiarySection = 'diary' | 'ideas';
 
 type Navigation = {
   tab: Tab;
-  setTab: (tab: Tab) => void;
+  setTab: (tab: Tab, calendarTarget?: CalendarView) => void;
   rhythmSection: RhythmSection;
   setRhythmSection: (section: RhythmSection) => void;
   diarySection: DiarySection;
@@ -86,7 +87,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     demoDraft = useRef('');
   const fragmentDraft = demo ? demoDraft : realDraft;
   const [tasks, setTasksState] = useState<TasksView>(() => taskView());
-  const [calendar, setCalendarState] = useState<CalendarView>({ day: localDay(), category: '' });
+  const [calendar, setCalendarState] = useState<CalendarView>(initialCalendar);
   const [ledger, setLedgerState] = useState<LedgerView>({
     day: localDay(),
     period: 'month',
@@ -103,11 +104,17 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     setTabState('today');
     demoDraft.current = '';
     setTasksState(taskView());
-    setCalendarState({ day: localDay(), category: '' });
+    setCalendarState(initialCalendar());
     setLedgerState({ day: localDay(), period: 'month', kind: 'all', category: '' });
   }, [demo]);
 
-  const setTab = useCallback((next: Tab) => setTabState(next), []);
+  const setTab = useCallback((next: Tab, calendarTarget?: CalendarView) => {
+    // Normal navigation opens the week. A notification may point to a night-only event.
+    if (next === 'calendar') {
+      setCalendarState(old => calendarTarget ?? { ...old, mode: 'week' });
+    }
+    setTabState(next);
+  }, []);
   const setRhythmSection = useCallback((next: RhythmSection) => setRhythmSectionState(next), []);
   const setDiarySection = useCallback((next: DiarySection) => setDiarySectionState(next), []);
   const setDiaryQuickLaunch = useCallback(

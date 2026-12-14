@@ -106,7 +106,7 @@ public class UnifiedFlowTest extends AppFlowTest {
         button("清空已保存的助手历史");assertTrue(chatHistory().length()>0);button("确认清空？再次点击删除全部历史");waitFor("document.querySelectorAll('.history-entry').length===0");assertEquals(0,chatHistory().length());assertEquals(1,tutoring().getJSONArray("projects").length());
     }
     @Test public void repeatedCalendarBatchAndUndo() throws Exception {
-        page("日程");button("添加日程");form();fill("input[name=title]","每周复盘");choose("重复安排","weekly");fill("input[name=repeatCount]","3");submit();saved();
+        page("日程");button("列表");button("添加日程");form();fill("input[name=title]","每周复盘");choose("重复安排","weekly");fill("input[name=repeatCount]","3");submit();saved();
         assertEquals(3,records("events").length());String series=records("events").getJSONObject(0).getString("seriesId");assertFalse(series.isEmpty());for(int i=1;i<3;i++)assertEquals(series,records("events").getJSONObject(i).getString("seriesId"));
         undoLatestManual();waitFor("document.querySelectorAll('.event-row').length===0");assertEquals(0,records("events").length());
     }

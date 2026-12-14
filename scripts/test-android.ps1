@@ -54,7 +54,7 @@ try {
     $taskCards = @('taskCardDatesPrioritiesAndMidnight','taskCardCoexistsHidesAndUpdatesWithoutLosingCalendar','taskCardValidationIsAtomicAndLegacySyncKeepsTasks','taskCardUiCompletionRescheduleAndModuleSwitch','taskCardClickPreservesDraftAndLaunchIdentity')
     $attachments = @('attachmentImagePreviewSendAndHistoryRetainContent','attachmentLocalFailuresKeepComposerAndDoNotCallApi','attachmentPdfAndWordBecomeReviewableDraftWithoutWriting','scannedPdfRendersPreviewOffline')
     $native050 = @('actualAttachmentPickerRetainsPrivateFile','taskReviewPngNativeExportAndReadback')
-    $calendarWeeks = @('twoWeeksStayVisibleWhilePlanningNextWeek')
+    $calendarWeeks = @('twoWeeksStayVisibleWhilePlanningNextWeek','defaultWeekGridAddsOpensAndKeepsNightInList')
     $wellness = @('workoutLibraryRecordEditStatisticsAndUndo','selectiveReviewOnlyIncludesTasksAndKeepsSavedScope')
     $refinement = @('quietTaskActionsConfirmBeforeDeleteAndUndoInHistory','personalExerciseCatalogCustomEditRemovalDoesNotCreateWorkout')
     $redesign = @('moduleSwitchCancelsWaitingTurnAndLateReplyCannotWrite','largeTextScreensAndUnsavedFormStayUsable','assistantCommitMergesUnrelatedManualWrite','assistantQueryConflictKeepsManualEditAndExplains','assistantWaitAllowsManualTaskAndStopKeepsIt','priorityOnlyDraftHasProtectionAndRevertingItIsClean','todayTabOverflowAndLayeredBack','recordFormHasNoNativeSelectAndKeepsPriorityCategoryAndLink','stoppingAssistantSavesNothingAndIsNotCollectedAsIssue','legacyChatArchiveMigratesOnLaunchAndStaysResumable')

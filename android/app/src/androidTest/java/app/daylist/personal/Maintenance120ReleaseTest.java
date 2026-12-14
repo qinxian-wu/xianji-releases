@@ -10,15 +10,15 @@ import org.junit.Test;
 
 /** Existing marked, synthetic release installation only. Inherited guard forbids seeding. */
 public class Maintenance120ReleaseTest extends Maintenance100ReleaseTest {
-    private File captureFile(String name) {
+    protected File captureFile(String name) {
         return new File(context.getFilesDir(), "upgrade120-"+name+".json");
     }
-    private void capture(String name) throws Exception {
+    protected void capture(String name) throws Exception {
         JSONObject value=new JSONObject().put("db",database()).put("prefs",new JSONObject(preferences.getAll()))
             .put("keys",keys()).put("documents",documents());
         Files.write(captureFile(name).toPath(), value.toString().getBytes(StandardCharsets.UTF_8));
     }
-    private void checkVersion(String version,long code) throws Exception {
+    protected void checkVersion(String version,long code) throws Exception {
         android.content.pm.PackageInfo info=context.getPackageManager().getPackageInfo(context.getPackageName(),0);
         assertEquals(version,info.versionName);assertEquals(code,info.getLongVersionCode());
         assertEquals(0,context.getApplicationInfo().flags&ApplicationInfo.FLAG_DEBUGGABLE);
@@ -28,6 +28,9 @@ public class Maintenance120ReleaseTest extends Maintenance100ReleaseTest {
         android.app.NotificationManager nm=context.getSystemService(android.app.NotificationManager.class);
         assertFalse(nm.getNotificationChannels().stream().anyMatch(ch->ch.getId().startsWith("xianji-focus-")||ch.getId().startsWith("xianji-meditation-end-")));
         assertTrue(java.util.Arrays.stream(nm.getActiveNotifications()).noneMatch(n->n.getId()==6301||n.getId()==6302||n.getId()==6303||n.getId()==6401));
+        compareSnapshot(name,upgrade);
+    }
+    protected void compareSnapshot(String name,boolean upgrade) throws Exception {
         JSONObject old=new JSONObject(new String(Files.readAllBytes(captureFile(name).toPath()), StandardCharsets.UTF_8));
         assertTrue("Synthetic business database changed",old.getJSONObject("db").toString().equals(database().toString()));
         assertTrue("Encrypted settings changed",old.getString("keys").equals(keys()));

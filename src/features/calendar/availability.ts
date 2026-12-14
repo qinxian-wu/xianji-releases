@@ -1,5 +1,6 @@
 import type { Database, Event, Task } from '../../domain/domain';
 import { offsetDay } from '../../domain/domain';
+import type { TutoringSession } from '../../domain/tutoringSchema';
 
 export type EventDraft = Pick<Event, 'start' | 'end'> &
   Partial<Pick<Event, 'taskId' | 'title' | 'category'>>;
@@ -8,19 +9,19 @@ export const minutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(
 export const hhmm = (value: number) =>
   [Math.floor(value / 60), value % 60].map(part => String(part).padStart(2, '0')).join(':');
 
+export type TimedLesson = TutoringSession & { start: string; end: string };
+export function isTimedLesson(session: TutoringSession): session is TimedLesson {
+  return session.status !== 'cancelled' && !!session.start && !!session.end;
+}
+
 export function lessonsOnDay(db: Database, day: string, enabled: boolean) {
   const tomorrow = offsetDay(day, 1) + 'T00:00';
   return enabled
     ? db.tutoring.sessions
         .filter(
-          s =>
-            s.status !== 'cancelled' &&
-            !!s.start &&
-            !!s.end &&
-            s.start < tomorrow &&
-            s.end > day + 'T00:00',
+          (s): s is TimedLesson => isTimedLesson(s) && s.start < tomorrow && s.end > day + 'T00:00',
         )
-        .sort((a, b) => a.start!.localeCompare(b.start!))
+        .sort((a, b) => a.start.localeCompare(b.start))
     : [];
 }
 
